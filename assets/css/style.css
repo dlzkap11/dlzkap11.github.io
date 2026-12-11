@@ -512,11 +512,10 @@ ol, ul { padding: 0; list-style: none; }
 /* ---------- Footer ---------- */
 .footer {
   background: #111318; color: #eceef1;
-  padding: 112px 0 40px;
+  padding: 80px 0 40px;
 }
 .footer__kicker { font-family: var(--mono); font-size: 13px; color: #ff7247; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
-.footer__title { margin-top: 16px; font-size: clamp(32px, 4.6vw, 56px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
-.footer__grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px; }
+.footer__grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 20px; }
 .footer__contact > div { display: flex; align-items: center; gap: 20px; padding: 8px 0; }
 .footer__contact dt { width: 48px; color: #7d828d; font-size: 14px; }
 .footer__contact dd { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
@@ -535,7 +534,7 @@ ol, ul { padding: 0; list-style: none; }
 .footer__links a:hover { border-color: #6c717c; background: #181b21; }
 .footer__bottom {
   display: flex; justify-content: space-between; align-items: center;
-  margin-top: 80px; padding-top: 24px; border-top: 1px solid #23262d;
+  margin-top: 56px; padding-top: 24px; border-top: 1px solid #23262d;
   font-size: 14px; color: #7d828d;
 }
 .to-top:hover { color: #fff; }
