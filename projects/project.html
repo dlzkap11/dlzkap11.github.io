@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>프로젝트 상세 | 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="detail-page">
+  <!--
+    ※ 프로젝트 상세 템플릿
+    - 프로젝트마다 이 파일을 복사해서 사용하세요. (예: projects/my-game.html)
+    - index.html의 카드 링크(href="projects/project.html")도 새 파일 이름으로 바꿔 주세요.
+  -->
+
+  <header class="nav is-scrolled">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo">
+        <span class="nav__mark">v1.1</span>
+        <span class="nav__name"><span class="todo todo--sm">이름</span></span>
+      </a>
+      <nav class="nav__links nav__links--detail" aria-label="상세 메뉴">
+        <a href="#overview">개요</a>
+        <a href="#features">구현</a>
+        <a href="#patch">불편 → 개선</a>
+        <a href="#retro">회고</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="../index.html#projects">← 목록</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 헤더 ===== -->
+    <section class="d-hero">
+      <div class="container">
+        <a class="d-back reveal" href="../index.html#projects">← 프로젝트 목록</a>
+        <p class="eyebrow reveal"><span class="dot"></span><span class="todo todo--sm">장르</span><span class="todo todo--sm">플랫폼</span></p>
+        <h1 class="d-title reveal"><span class="todo">프로젝트 이름</span></h1>
+        <p class="d-summary reveal"><span class="todo">이 게임을 한 문장으로 — 플레이어가 무엇을 하는 게임인지</span></p>
+
+        <dl class="d-meta reveal">
+          <div><dt>기간</dt><dd><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></dd></div>
+          <div><dt>인원</dt><dd><span class="todo todo--sm">N인 (구성)</span></dd></div>
+          <div><dt>내 역할</dt><dd><span class="todo todo--sm">담당 파트</span></dd></div>
+          <div><dt>엔진 · 언어</dt><dd><span class="todo todo--sm">엔진 / 언어</span></dd></div>
+          <div><dt>주요 기술</dt><dd><span class="todo todo--sm">라이브러리 · 패턴</span></dd></div>
+          <div><dt>링크</dt><dd class="d-links">
+            <a href="#">영상 <span class="todo todo--sm">링크</span></a>
+            <a href="#">GitHub <span class="todo todo--sm">링크</span></a>
+            <a href="#">플레이 <span class="todo todo--sm">링크</span></a>
+          </dd></div>
+        </dl>
+
+        <div class="d-cover reveal">
+          <div class="ph-media" data-label="플레이 영상 또는 대표 이미지 (16:9)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 본문 ===== -->
+    <div class="container d-layout">
+      <aside class="d-toc" aria-label="목차">
+        <p class="d-toc__title">목차</p>
+        <ol>
+          <li><a href="#overview">개요</a></li>
+          <li><a href="#features">담당 구현</a></li>
+          <li><a href="#patch">불편 → 개선</a></li>
+          <li><a href="#retro">회고</a></li>
+        </ol>
+      </aside>
+
+      <div class="d-content">
+        <!-- 개요 -->
+        <section class="d-sec" id="overview">
+          <h2 class="d-sec__title"><span class="section__no">01</span>개요</h2>
+          <div class="todo-block">
+            <b>채워야 할 내용 · 프로젝트 개요</b>
+            <p>게임 소개 · 핵심 재미 · 프로젝트 목표 · 팀 구성 (3~5문장)</p>
+          </div>
+        </section>
+
+        <!-- 담당 구현 -->
+        <section class="d-sec" id="features">
+          <h2 class="d-sec__title"><span class="section__no">02</span>담당 구현</h2>
+          <p class="d-sec__desc">v1.0 — 내가 맡아서 만든 것들.</p>
+
+          <article class="feature reveal">
+            <div class="feature__media"><div class="ph-media" data-label="기능 GIF / 이미지"></div></div>
+            <div class="feature__body">
+              <h3><span class="todo todo--sm">기능 이름</span></h3>
+              <div class="todo-block todo-block--sm">
+                <b>채워야 할 내용</b>
+                <p>무엇을 · 어떤 구조로 구현했는지 (핵심 클래스/패턴, 2~3줄)</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__media"><div class="ph-media" data-label="기능 GIF / 이미지"></div></div>
+            <div class="feature__body">
+              <h3><span class="todo todo--sm">기능 이름</span></h3>
+              <div class="todo-block todo-block--sm">
+                <b>채워야 할 내용</b>
+                <p>무엇을 · 어떤 구조로 구현했는지 (핵심 클래스/패턴, 2~3줄)</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 불편 → 개선 (트러블슈팅) -->
+        <section class="d-sec" id="patch">
+          <h2 class="d-sec__title"><span class="section__no">03</span>불편 → 개선</h2>
+          <p class="d-sec__desc">구현이 끝난 뒤 발견한 불편과, 그걸 어떻게 줄였는지.</p>
+
+          <article class="pn reveal">
+            <header class="pn__head">
+              <span class="pn__ver">v1.1</span>
+              <h3><span class="todo todo--sm">개선 제목 (예: OO 상황에서 생기던 입력 끊김 해결)</span></h3>
+              <span class="pn__who">For. <span class="todo todo--sm">Player / Team / Future me</span></span>
+            </header>
+
+            <ol class="pn__steps">
+              <li class="pn__step">
+                <span class="pn__label">상황</span>
+                <div><span class="todo todo--sm">v1.0에서 어떻게 동작하고 있었나</span></div>
+              </li>
+              <li class="pn__step pn__step--warn">
+                <span class="pn__label">불편</span>
+                <div><span class="todo todo--sm">누가, 언제, 어떤 불편을 겪었나</span></div>
+              </li>
+              <li class="pn__step">
+                <span class="pn__label">원인</span>
+                <div><span class="todo todo--sm">왜 그런 일이 생겼나 (분석 과정)</span></div>
+              </li>
+              <li class="pn__step pn__step--fix">
+                <span class="pn__label">개선</span>
+                <div><span class="todo todo--sm">무엇을 바꿨나 (코드 / 구조 / 툴)</span></div>
+              </li>
+              <li class="pn__step pn__step--ok">
+                <span class="pn__label">결과</span>
+                <div><span class="todo todo--sm">무엇이 나아졌나 — 가능하면 수치로</span></div>
+              </li>
+            </ol>
+
+            <div class="pn__compare">
+              <figure><div class="ph-media" data-label="Before"></div><figcaption>Before</figcaption></figure>
+              <figure><div class="ph-media" data-label="After"></div><figcaption>After</figcaption></figure>
+            </div>
+          </article>
+
+          <article class="pn reveal">
+            <header class="pn__head">
+              <span class="pn__ver">v1.2</span>
+              <h3><span class="todo todo--sm">개선 제목</span></h3>
+              <span class="pn__who">For. <span class="todo todo--sm">대상</span></span>
+            </header>
+            <ol class="pn__steps">
+              <li class="pn__step"><span class="pn__label">상황</span><div><span class="todo todo--sm">내용</span></div></li>
+              <li class="pn__step pn__step--warn"><span class="pn__label">불편</span><div><span class="todo todo--sm">내용</span></div></li>
+              <li class="pn__step"><span class="pn__label">원인</span><div><span class="todo todo--sm">내용</span></div></li>
+              <li class="pn__step pn__step--fix"><span class="pn__label">개선</span><div><span class="todo todo--sm">내용</span></div></li>
+              <li class="pn__step pn__step--ok"><span class="pn__label">결과</span><div><span class="todo todo--sm">내용</span></div></li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- 회고 -->
+        <section class="d-sec" id="retro">
+          <h2 class="d-sec__title"><span class="section__no">04</span>회고</h2>
+          <div class="retro">
+            <div class="retro__item">
+              <span class="retro__k">잘한 점</span>
+              <span class="todo todo--sm">내용</span>
+            </div>
+            <div class="retro__item">
+              <span class="retro__k">아쉬운 점</span>
+              <span class="todo todo--sm">내용</span>
+            </div>
+            <div class="retro__item">
+              <span class="retro__k">다음 버전에서는</span>
+              <span class="todo todo--sm">내용</span>
+            </div>
+          </div>
+        </section>
+
+        <nav class="d-pager" aria-label="다른 프로젝트">
+          <a href="#" class="d-pager__item"><small>← 이전 프로젝트</small><span class="todo todo--sm">프로젝트 이름</span></a>
+          <a href="#" class="d-pager__item d-pager__item--next"><small>다음 프로젝트 →</small><span class="todo todo--sm">프로젝트 이름</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer--compact">
+    <div class="container footer__bottom">
+      <span>© 2026 <span class="todo todo--dark todo--sm">이름</span></span>
+      <a href="../index.html" class="to-top">홈으로 ↑</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
