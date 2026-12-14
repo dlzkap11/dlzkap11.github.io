@@ -62,10 +62,33 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ---------- 오른쪽 프로젝트 바로가기 ---------- */
+  /* ---------- 프로젝트 목록 (assets/js/projects.js) ---------- */
   var list = window.PROJECTS || [];
+  var base = document.body.getAttribute('data-root') || '';
+  var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var orTodo = function (v, label) { return v ? esc(v) : '<span class="todo todo--sm">' + label + '</span>'; };
+  var thumbHtml = function (p, i, cls) {
+    return p.thumb
+      ? '<span class="' + cls + '"><img src="' + base + esc(p.thumb) + '" alt="" loading="lazy" /></span>'
+      : '<span class="' + cls + ' is-empty"><span class="' + cls + '__no">' + String(i + 1).padStart(2, '0') + '</span></span>';
+  };
+
+  /* About me > 학력 · 교육 > 프로젝트 */
+  var rows = document.querySelector('[data-project-rows]');
+  if (rows && list.length) {
+    rows.innerHTML = list.map(function (p, i) {
+      return '<li><a class="prow" href="' + base + esc(p.href) + '">' +
+        thumbHtml(p, i, 'pthumb') +
+        '<span class="prow__date">' + orTodo(p.period, 'YYYY.MM – YYYY.MM') + '</span>' +
+        '<span class="prow__body"><strong>' + orTodo(p.title, '프로젝트 이름') + '</strong>' +
+        '<span class="prow__desc">' + orTodo(p.summary, '한 줄 소개') + '</span></span>' +
+        '<span class="prow__go">포트폴리오 보기 <i aria-hidden="true">→</i></span>' +
+        '</a></li>';
+    }).join('');
+  }
+
+  /* ---------- 오른쪽 프로젝트 바로가기 ---------- */
   if (list.length) {
-    var base = document.body.getAttribute('data-root') || '';
     var current = document.body.getAttribute('data-project') || '';
     var dock = document.createElement('nav');
     dock.className = 'quicknav';
@@ -76,9 +99,9 @@
     list.forEach(function (p, i) {
       var id = (p.href.split('/').pop() || '').replace('.html', '');
       var thumb = p.thumb
-        ? '<img src="' + base + p.thumb + '" alt="" loading="lazy" />'
+        ? '<img src="' + base + esc(p.thumb) + '" alt="" loading="lazy" />'
         : '<span class="quicknav__ph">' + String(i + 1).padStart(2, '0') + '</span>';
-      var title = p.title ? p.title : '<span class="todo todo--sm">이름</span>';
+      var title = orTodo(p.title, '이름');
       html += '<li><a class="quicknav__item' + (id === current ? ' is-current' : '') + '" href="' + base + p.href + '"' +
         (id === current ? ' aria-current="page"' : '') + '>' +
         '<span class="quicknav__thumb">' + thumb + '</span>' +

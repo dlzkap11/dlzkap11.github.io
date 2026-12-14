@@ -19,14 +19,14 @@ index.html               About me — 메인 (인적사항 · 학력/교육 · �
 projects.html            프로젝트 목록
 cover-letter.html        자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
 projects/project-1.html  프로젝트 상세 (2, 3 동일 구조)
-assets/js/projects.js    오른쪽 "프로젝트 바로가기" 목록 (이름 · 썸네일 · 링크)
+assets/js/projects.js    프로젝트 목록 (이름 · 기간 · 한 줄 소개 · 썸네일 · 링크)
 assets/js/main.js        테마 전환, 스크롤 애니메이션, 목차 강조, 바로가기, 뒤로가기
 assets/css/style.css     전체 스타일 (라이트/다크 테마 변수 포함)
 assets/fonts/pretendard  Pretendard 폰트 (OFL)
 assets/img/              이미지·GIF를 넣을 폴더
 ```
 
-- 오른쪽 프로젝트 바로가기는 `assets/js/projects.js` 한 곳만 고치면 모든 페이지에 반영됩니다. (화면 폭 1400px 이상에서 표시)
+- `assets/js/projects.js` 한 곳만 고치면 **오른쪽 프로젝트 바로가기**(모든 페이지, 화면 폭 1400px 이상)와 **About me > 학력 · 교육 > 프로젝트 목록**에 함께 반영됩니다.
 - 상단 메뉴와 연락처(footer)는 페이지마다 들어 있으므로, 수정할 때는 모든 HTML 파일에서 함께 바꿔 주세요.
 
 ## 자기소개서

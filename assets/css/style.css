@@ -396,6 +396,36 @@ ol, ul { padding: 0; list-style: none; }
 .edu__body strong { display: block; font-weight: 700; }
 .edu__body p { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
 
+/* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
+.edu-proj { margin-top: 20px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.edu-proj__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.edu-proj__head h3 { font-size: 18px; font-weight: 800; }
+.edu-proj__head a { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.edu-proj__head a:hover { color: var(--ink); }
+.prow {
+  display: grid; grid-template-columns: 148px 170px minmax(0, 1fr) auto; gap: 20px; align-items: center;
+  padding: 14px 10px; margin: 0 -10px; border-top: 1px solid var(--line); border-radius: 12px;
+  transition: background-color .2s ease;
+}
+.prows li:first-child .prow { border-top: 0; }
+.prow:hover { background: var(--tint); }
+.prow__date { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+.prow__body { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.prow__body strong { font-weight: 700; }
+.prow__desc { font-size: 14.5px; color: var(--ink-2); }
+.prow__go { font-size: 13.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.prow__go i { font-style: normal; display: inline-block; transition: transform .2s ease; }
+.prow:hover .prow__go { color: var(--accent); }
+.prow:hover .prow__go i { transform: translateX(3px); }
+.pthumb {
+  display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+  outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s ease;
+}
+.pthumb img { width: 100%; height: 100%; object-fit: cover; }
+.pthumb.is-empty { background: repeating-linear-gradient(135deg, var(--todo-stripe) 0 8px, transparent 8px 16px), var(--tint); border: 1px dashed var(--todo); }
+.pthumb__no { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--todo); }
+.prow:hover .pthumb { outline-color: var(--accent); }
+
 /* 일하는 방식: 패치노트 단계 */
 .process { border-radius: var(--radius); background: var(--term-bg); color: var(--term-ink); box-shadow: var(--shadow-lg); overflow: hidden; }
 [data-theme="dark"] .process { border: 1px solid #262a32; }
@@ -611,6 +641,10 @@ ol, ul { padding: 0; list-style: none; }
   .section__desc { grid-column: 1; }
   .skill-group li { grid-template-columns: 1fr; gap: 6px; }
   .edu__item { grid-template-columns: 1fr; gap: 6px; }
+  .edu-proj { padding: 22px 20px; }
+  .prow { grid-template-columns: 112px minmax(0, 1fr); row-gap: 6px; column-gap: 14px; }
+  .prow .pthumb { grid-row: 1 / 4; align-self: start; }
+  .prow__date, .prow__body, .prow__go { grid-column: 2; }
   .process__row { grid-template-columns: 1fr; }
   .process__desc { grid-column: 1; }
   .footer__bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
@@ -868,7 +902,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
   .section__title { font-size: 18pt; }
   .l-sec + .l-sec { margin-top: 0; break-before: page; }
   .essay { margin-top: 18px; }
-  .essay, .mini, .match__row, .plan__item, .stepper__item, .identity, .pn, .approach__card, .skill-group, .edu__group, .project { break-inside: avoid; }
+  .prow, .essay, .mini, .match__row, .plan__item, .stepper__item, .identity, .pn, .approach__card, .skill-group, .edu__group, .project { break-inside: avoid; }
   .identity, .essay--main, .mini, .match__row, .plan__item { box-shadow: none; }
   .hero::before { display: none; }
   * { box-shadow: none !important; }
