@@ -107,7 +107,10 @@ def footer(root):
       </div>
 
       <div class="footer__bottom">
-        <span>© 2026 {T('이름', dark=True)}</span>
+        <div class="footer__credit">
+          <span>© 2026 {T('이름', dark=True)}</span>
+          <span class="footer__made">이 사이트는 Claude Code와 함께 만들었습니다.</span>
+        </div>
         <a href="#top" class="to-top">맨 위로 ↑</a>
       </div>
     </div>
