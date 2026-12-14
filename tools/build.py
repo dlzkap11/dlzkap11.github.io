@@ -158,19 +158,14 @@ def page_index():
 
     cards = ''.join(f'''
             <article class="approach__card reveal">
-              <span class="approach__who">{who}</span>
+              <span class="approach__step">{no}</span>
               <h3>{h}</h3>
-              <p class="approach__q">{q}</p>
-              <div class="todo-block todo-block--sm">
-                <b>채워야 할 내용</b>
-                <p>{hint}</p>
-              </div>
-              <!-- 링크 대상: 이 사례가 있는 프로젝트 상세 페이지의 작업 (예: projects/udtt.html#work-2) -->
-              <a class="approach__link" href="projects/pomunculus.html#work-1">관련 작업 보기 <span aria-hidden="true">→</span> {T('프로젝트 · 작업')}</a>
-            </article>''' for who, h, q, hint in [
-        ('For. Player', '플레이어의 불편', '“조작이 생각대로 되는가?<br />다음에 뭘 해야 하는지 알 수 있는가?”', '이 관점으로 개선한 실제 사례 한두 줄 (예: 입력 반응, UI 흐름, 피드백 연출)'),
-        ('For. Team', '팀원의 불편', '“기획자가 코드 없이 수정할 수 있는가?<br />다른 사람이 내 코드를 바로 쓸 수 있는가?”', '이 관점으로 개선한 실제 사례 한두 줄 (예: 데이터 툴, 에디터 확장, 문서화)'),
-        ('For. Future me', '다음의 나의 불편', '“기능이 하나 더 늘어도 버티는 구조인가?<br />문제가 생기면 원인을 빨리 찾을 수 있는가?”', '이 관점으로 개선한 실제 사례 한두 줄 (예: 구조 리팩터링, 디버그 도구, 최적화)'),
+              <p class="approach__desc">{desc}</p>
+            </article>''' for no, h, desc in [
+        ('01', '직접 써 보며 확인', '구현이 끝나면 직접 플레이하며 테스트하고, 의도와 다르게 동작하는 곳을 찾습니다.'),
+        ('02', '원인을 나눠서 찾기', '문제는 증상별로 나눠 원인을 하나씩 확인합니다. 모르는 부분은 AI와 분석하되, 원리를 이해한 뒤 적용합니다.'),
+        ('03', '함께 쓰는 코드 다듬기', '올리기 전에 팀 컨벤션과 버그를 AI 코드 리뷰로 점검합니다. 팀원이 쓰는 기능은 한 곳에서 쓸 수 있게 모읍니다.'),
+        ('04', '정리하고 기록하기', '작업을 마치면 문서로 정리하며 다른 방법은 없었는지 다시 확인하고, 한계와 다음 단계를 남깁니다.'),
     ])
 
     main = f'''
@@ -224,7 +219,7 @@ def page_index():
         <ol>
           <li><a href="#education">학력 · 교육</a></li>
           <li><a href="#skills">기술</a></li>
-          <li><a href="#approach">일하는 방식</a></li>
+          <li><a href="#approach">업무 방식</a></li>
         </ol>
       </aside>
 
@@ -266,12 +261,12 @@ def page_index():
           </div>
         </section>
 
-        <!-- 03 일하는 방식 -->
+        <!-- 03 업무 방식 -->
         <section class="a-sec" id="approach">
           <div class="section__head reveal">
             <span class="section__no">03</span>
-            <h2 class="section__title">일하는 방식</h2>
-            <p class="section__desc">구현이 끝난 뒤, 세 사람의 입장에서 한 번 더 봅니다.</p>
+            <h2 class="section__title">업무 방식</h2>
+            <p class="section__desc">기능 하나를 맡았을 때 실제로 일하는 순서입니다.</p>
           </div>
 
           <div class="approach">{cards}

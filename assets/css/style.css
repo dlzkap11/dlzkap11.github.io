@@ -407,7 +407,7 @@ ol, ul { padding: 0; list-style: none; }
 .prow:hover .pthumb { outline-color: var(--accent); }
 
 /* ---------- Approach ---------- */
-.approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.approach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .approach__card {
   position: relative;
   padding: 32px 28px 28px;
@@ -418,21 +418,14 @@ ol, ul { padding: 0; list-style: none; }
   transition: transform .3s ease, box-shadow .3s ease;
 }
 .approach__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.approach__who {
-  display: inline-block; align-self: flex-start;
-  font-family: var(--mono); font-size: 12px; font-weight: 700;
+.approach__step {
+  align-self: flex-start;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
   padding: 4px 10px; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent);
 }
-.approach__card h3 { margin-top: 20px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
-.approach__q { margin-top: 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
-.approach__card .todo-block { margin-top: 20px; }
-.approach__link {
-  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-  margin-top: auto; padding-top: 20px;
-  font-size: 14px; font-weight: 700; color: var(--ink-2);
-}
-.approach__link:hover { color: var(--accent); }
+.approach__card h3 { margin-top: 18px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+.approach__desc { margin-top: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; }
 
 /* ---------- Projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -859,7 +852,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
     --line: #cfcfcf; --line-strong: #111;
   }
   body { background: #fff; color: #111; font-size: 10.5pt; }
-  .nav, .footer, .quicknav, .side-toc, .letter-tools, .toast, .d-actions, .copy-btn, .lq__link, .approach__link, .lightbox, .d-banner__btns { display: none !important; }
+  .nav, .footer, .quicknav, .side-toc, .letter-tools, .toast, .d-actions, .copy-btn, .lq__link, .lightbox, .d-banner__btns { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   * { box-shadow: none !important; }
   a { text-decoration: none; }

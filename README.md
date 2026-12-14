@@ -15,7 +15,7 @@
 ## 구조
 
 ```
-index.html                 About me — 메인 (인적사항 · 학력/교육 · 기술 · 일하는 방식)
+index.html                 About me — 메인 (인적사항 · 학력/교육 · 기술 · 업무 방식)
 projects.html              프로젝트 목록 (최신순)
 cover-letter.html          자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
 projects/pomunculus.html   프로젝트 상세 — Pomunculus
