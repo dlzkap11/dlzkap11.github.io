@@ -43,12 +43,14 @@ class Ctx:
         name = src.rsplit('/', 1)[-1].rsplit('.', 1)[0]
         url = f'{self.root}assets/img/projects/{self.slug}/{name}.webp'
         cls = 'w-img is-diagram' if name in DIAGRAMS else 'w-img'
+        dims = ''
         if IMG_DIR:
             from PIL import Image
             w, h = Image.open(f'{IMG_DIR}/{self.slug}/{name}.webp').size
             if h > w: cls += ' is-tall'
+            dims = f' width="{w}" height="{h}"'  # 이미지가 늦게 로드돼도 자리를 미리 잡아 #링크 위치가 밀리지 않게
         return (f'<a class="{cls}" href="{url}" data-zoom>'
-                f'<img src="{url}" alt="{html.escape(alt)}" loading="lazy" /></a>')
+                f'<img src="{url}" alt="{html.escape(alt)}"{dims} loading="lazy" /></a>')
 
 
 def highlight_cs(code):

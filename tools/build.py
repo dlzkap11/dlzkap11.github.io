@@ -136,12 +136,17 @@ def page_index():
                 </div>
               </li>''' for _ in range(2))
 
+    # 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
+    P1, P2 = 'projects/pomunculus.html', 'projects/udtt.html'
     def skill_group(title, rows):
-        lis = ''.join(f'''
+        lis = ''
+        for n, u, where in rows:
+            chips = ''.join(f'<a href="{href}">{label}</a>' for label, href in where)
+            lis += f'''
                 <li>
-                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span>{T(n)}</span>
-                  <span class="skill__use">{T(u)}</span>
-                </li>''' for n, u in rows)
+                  <div class="skill__top"><strong class="skill__name">{n}</strong><span class="skill__where">{chips}</span></div>
+                  <p class="skill__use">{u}</p>
+                </li>'''
         return f'''
             <div class="skill-group reveal">
               <h3>{title}</h3>
@@ -150,10 +155,26 @@ def page_index():
             </div>'''
 
     skills = ''.join([
-        skill_group('Engine', [('엔진', '이걸로 무엇을 만들고 해결했는지 한 줄'), ('엔진 기능 (예: 물리, 애니메이션)', '한 줄')]),
-        skill_group('Language', [('언어', '한 줄'), ('언어', '한 줄')]),
-        skill_group('Network · Backend', [('기술', '한 줄'), ('기술', '한 줄')]),
-        skill_group('Tools · Collaboration', [('도구 (예: Git)', '한 줄'), ('도구', '한 줄')]),
+        skill_group('Engine', [
+            ('Unity 6', '두 프로젝트의 클라이언트 개발. 플레이어 조작 · 포션 시스템, 맵 에디터 · 맵 시스템을 만들었습니다.', [('Pomunculus', P1), ('U.D.T.T', P2)]),
+            ('에디터 확장', '인스펙터에서 포션 효과를 골라 조합하는 [효과 추가] 메뉴를 만들어, 포션 52종 중 51종을 코드 수정 없이 완성했습니다.', [('Pomunculus 01', P1 + '#work-1')]),
+            ('물리 (Rigidbody · SphereCast)', '포물선 투척과 조준선. 조준선과 실제 착탄 지점의 오차를 원인별로 보정했습니다.', [('Pomunculus 03', P1 + '#work-3')]),
+            ('Tilemap · Rule Tile', '규칙 타일맵과 그림 타일맵을 나눠, 칸 종류는 규칙 타일로 판단하고 그림은 룰 타일이 고르게 했습니다.', [('U.D.T.T 02', P2 + '#work-2')]),
+        ]),
+        skill_group('Language · Design', [
+            ('C#', '추상 클래스와 SerializeReference로, 효과를 클래스 하나씩 추가하는 포션 효과 구조를 만들었습니다.', [('Pomunculus 01', P1 + '#work-1')]),
+            ('제네릭 FSM', '플레이어 6개 상태를 상태 머신으로 나누고, 그 위에 선입력과 후딜레이 캔슬을 얹었습니다.', [('Pomunculus 02', P1 + '#work-2')]),
+            ('MVP 패턴', '플레이어와 HUD를 분리해, UI를 고치거나 추가해도 플레이어 코드는 그대로 두게 했습니다.', [('Pomunculus 04', P1 + '#work-4')]),
+            ('A* 경로 탐색', '시작점에서 도착점까지 경로를 찾고, 꺾이는 지점만 남겨 적 이동에 썼습니다.', [('U.D.T.T 02', P2 + '#work-2')]),
+        ]),
+        skill_group('Network · Backend', [
+            ('Photon PUN 2', '방장이 고른 맵을 방 속성으로 모든 플레이어에게 맞추고, 투사체는 발사 값만 보내 각 화면이 같은 궤적을 계산하게 했습니다.', [('U.D.T.T 01', P2 + '#work-1'), ('Pomunculus 03', P1 + '#work-3')]),
+            ('Firebase', 'Authentication으로 이메일 가입 · 로그인 · 인증을 만들고, 유저가 만든 맵을 문자열로 저장 · 게시했습니다.', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
+        ]),
+        skill_group('Tools · Collaboration', [
+            (T('도구 (예: Git)'), T('어떻게 썼는지 한 줄'), []),
+            (T('도구'), T('어떻게 썼는지 한 줄'), []),
+        ]),
     ])
 
 
