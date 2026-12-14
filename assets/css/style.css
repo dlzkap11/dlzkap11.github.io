@@ -456,13 +456,6 @@ ol, ul { padding: 0; list-style: none; }
 .project__period b { margin-right: 6px; color: var(--ink-3); font-weight: 600; }
 .project__summary { color: var(--ink-2); font-size: 15px; }
 
-.fix-note {
-  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
-  padding: 12px 14px; border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-}
-.fix-note__label { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
 .tags li { font-size: 12.5px; }
