@@ -345,6 +345,9 @@ ol, ul { padding: 0; list-style: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
 
+.hero--compact { min-height: auto; padding: 96px 0 40px; }
+.section.section--after-hero { padding-top: 72px; }
+
 /* ---------- Page head (서브 페이지 제목) ---------- */
 .page-head { padding: 88px 0 0; }
 .page-head__kicker { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
@@ -583,6 +586,7 @@ ol, ul { padding: 0; list-style: none; }
   .page-head { padding-top: 56px; }
   .nav__name { display: none; }
   .hero { padding: 48px 0 96px; }
+  .hero--compact { padding: 48px 0 24px; }
   .projects { grid-template-columns: 1fr; }
   .project--featured .project__body { padding: 24px 22px; }
   .info { grid-template-columns: 1fr; }

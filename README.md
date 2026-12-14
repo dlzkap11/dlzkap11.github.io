@@ -2,7 +2,7 @@
 
 > 구현 다음의 불편까지 고민하는 개발자
 
-GitHub Pages로 배포되는 정적 포트폴리오 사이트입니다. 빌드 과정 없이 HTML/CSS/JS만으로 구성되어 있습니다.
+입사지원서를 홈페이지로 옮긴 포트폴리오 사이트입니다. GitHub Pages로 배포됩니다. 빌드 과정 없이 HTML/CSS/JS만으로 구성되어 있습니다.
 
 ## 컨셉 — 패치노트
 
@@ -15,8 +15,7 @@ GitHub Pages로 배포되는 정적 포트폴리오 사이트입니다. 빌드 �
 ## 구조
 
 ```
-index.html              홈 (첫 화면 소개 + 연락처)
-about.html              About me (소개 · 일하는 방식 · 기술 · 경험)
+index.html              About me — 메인 (한 줄 소개 · 인적사항 · 일하는 방식 · 기술 · 경력/교육)
 projects.html           프로젝트 목록 (팀/개인 필터)
 projects/project.html   프로젝트 상세 템플릿 (프로젝트마다 복사해서 사용)
 assets/css/style.css    전체 스타일 (라이트/다크 테마 변수 포함)
