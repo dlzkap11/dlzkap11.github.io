@@ -27,10 +27,27 @@ assets/css/style.css       전체 스타일 (라이트/다크 테마 변수 포�
 assets/img/projects/       프로젝트 이미지 (프로젝트별 폴더)
 assets/pdf/                프로젝트별 포트폴리오 PDF
 assets/fonts/pretendard    Pretendard 폰트 (OFL)
+tools/build.py             모든 HTML을 만드는 스크립트 (공통 메뉴 · footer 포함)
+tools/mdpage.py            포트폴리오 md → 프로젝트 상세 페이지 변환
+tools/src/                 프로젝트 포트폴리오 원문 (md)
+CLAUDE.md                  작업 규칙
 ```
 
 - `assets/js/projects.js` 한 곳만 고치면 **오른쪽 프로젝트 바로가기**(모든 페이지, 화면 폭 1400px 이상)와 **About me > 학력 · 교육 > 프로젝트 목록**에 함께 반영됩니다.
-- 상단 메뉴와 연락처(footer)는 페이지마다 들어 있으므로, 수정할 때는 모든 HTML 파일에서 함께 바꿔 주세요.
+- 상단 메뉴와 연락처(footer)는 모든 페이지에 들어갑니다. `tools/build.py`에서 고친 뒤 다시 만들면 한 번에 바뀝니다.
+
+## 페이지 다시 만들기
+
+```bash
+pip install pillow
+```
+
+```bash
+python3 tools/build.py .
+```
+
+- `python3 tools/build.py . projects`처럼 일부만 만들 수 있습니다 (`about`, `letter`, `projects`).
+- 다시 만든 페이지는 HTML을 직접 고친 내용이 덮어써집니다. HTML에 직접 채운 페이지는 스크립트의 같은 자리도 함께 고치거나, 그 페이지는 빼고 실행해 주세요.
 
 ## 프로젝트 페이지
 
