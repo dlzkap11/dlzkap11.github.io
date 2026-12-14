@@ -98,6 +98,54 @@
     });
   });
 
+  /* ---------- 자기소개서: 글자 수 ---------- */
+  var countables = document.querySelectorAll('[data-count]');
+  if (countables.length) {
+    // '채워야 할 내용' 표시는 빼고, 실제로 쓴 글만 셉니다.
+    var measure = function (el) {
+      var text = '';
+      el.querySelectorAll('.essay__body').forEach(function (body) {
+        var clone = body.cloneNode(true);
+        clone.querySelectorAll('.todo, .todo-block, .count').forEach(function (n) { n.remove(); });
+        text += ' ' + clone.textContent;
+      });
+      return {
+        withSpace: text.replace(/\s+/g, ' ').trim().length,
+        noSpace: text.replace(/\s/g, '').length
+      };
+    };
+    var fmt = function (c) { return '공백 포함 ' + c.withSpace.toLocaleString() + '자 · 제외 ' + c.noSpace.toLocaleString() + '자'; };
+    var total = { withSpace: 0, noSpace: 0 };
+    countables.forEach(function (el) {
+      var c = measure(el);
+      el._count = c;
+      var slot = el.querySelector('.count');
+      if (slot) slot.textContent = fmt(c);
+      total.withSpace += c.withSpace; total.noSpace += c.noSpace;
+    });
+    document.querySelectorAll('[data-section]').forEach(function (sec) {
+      var sum = { withSpace: 0, noSpace: 0 };
+      sec.querySelectorAll('[data-count]').forEach(function (el) { sum.withSpace += el._count.withSpace; sum.noSpace += el._count.noSpace; });
+      var slot = sec.querySelector('[data-section-count]');
+      if (slot) slot.textContent = '(' + fmt(sum) + ')';
+    });
+    var totalSlot = document.getElementById('totalCount');
+    if (totalSlot) totalSlot.textContent = '전체 ' + fmt(total);
+
+    var toggle = document.getElementById('countToggle');
+    var setCount = function (on) {
+      document.body.classList.toggle('show-count', on);
+      if (toggle) toggle.setAttribute('aria-pressed', String(on));
+      localStorage.setItem('showCount', on ? '1' : '0');
+    };
+    setCount(localStorage.getItem('showCount') === '1');
+    if (toggle) toggle.addEventListener('click', function () { setCount(!document.body.classList.contains('show-count')); });
+  }
+
+  /* ---------- 인쇄 / PDF 저장 ---------- */
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
   /* ---------- 이메일 복사 ---------- */
   var toast = document.getElementById('toast');
   function showToast(msg) {
