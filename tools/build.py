@@ -181,8 +181,8 @@ def page_index():
             ('Firebase', '회원가입 · 로그인, 유저 맵 저장', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
         ]),
         skill_group('Tools · Collaboration', [
-            ('Git · GitHub', '버전 관리 · 이 사이트 배포', []),
-            ('Claude Code', '코드 리뷰 · 원인 분석 · 이 사이트 제작', []),
+            ('Git · GitHub', '버전 관리', []),
+            ('Claude Code', '코드 리뷰 · 원인 분석', []),
         ]),
     ])
 
