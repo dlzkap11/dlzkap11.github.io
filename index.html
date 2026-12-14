@@ -17,13 +17,13 @@
     })();
   </script>
 </head>
-<body>
+<body data-root="" data-page="about">
   <!--
     ※ 편집 안내
     - 보라색 점선 상자(class="todo", "todo-block", "ph-media")가 채워야 할 자리입니다.
     - 내용을 채운 뒤에는 todo 관련 class를 지우고 일반 텍스트/이미지로 바꿔 주세요.
+    - 오른쪽 프로젝트 바로가기는 assets/js/projects.js 한 곳에서 관리합니다.
   -->
-
   <!-- ===== 상단 내비게이션 ===== -->
   <header class="nav">
     <div class="nav__inner container">
@@ -42,24 +42,17 @@
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a class="btn btn--dark btn--sm" href="#" aria-disabled="true" title="채워야 할 내용: 포트폴리오 PDF 링크">
-          포트폴리오 PDF
-        </a>
+        <a class="btn btn--dark btn--sm" href="#" aria-disabled="true" title="채워야 할 내용: 포트폴리오 PDF 링크">포트폴리오 PDF</a>
       </div>
     </div>
   </header>
 
-
-  <main>
-    <!-- ===== HERO ===== -->
-    <section class="hero hero--compact" id="home">
+  <main id="top">
+    <!-- ===== HERO: 인적사항 ===== -->
+    <section class="hero hero--profile" id="home">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow reveal">
-            <span class="dot"></span>
-            <span class="todo todo--sm">엔진 (예: Unity)</span>
-            <span>게임 클라이언트 프로그래머</span>
-          </p>
+          <p class="eyebrow reveal"><span class="dot"></span><span>게임 개발자 포트폴리오</span></p>
 
           <h1 class="hero__title reveal">
             <span class="line"><span class="done">구현</span> 다음의</span>
@@ -67,211 +60,234 @@
             <span class="line">고민하는 개발자</span>
           </h1>
 
+          <p class="hero__who reveal"><span class="todo">이름</span> <span class="hero__role">/ 게임 개발자</span></p>
           <p class="hero__lead reveal">
             기능이 동작하는 것에서 멈추지 않고,<br />
             그 기능을 <strong>쓰는 사람</strong>이 어디서 멈칫하는지까지 봅니다.
           </p>
 
-          <div class="hero__name reveal">
-            <span class="hero__name-label">안녕하세요,</span>
-            <span class="todo">이름 (한글 / 영문)</span>
-            <span class="hero__name-label">입니다.</span>
-          </div>
+          <dl class="profile reveal">
+            <div><dt>이메일</dt><dd><span class="todo todo--sm">이메일 주소</span> <button class="copy-btn copy-btn--light" type="button" data-copy="" aria-label="이메일 복사">복사</button></dd></div>
+            <div><dt>전화</dt><dd><span class="todo todo--sm">전화번호</span></dd></div>
+          </dl>
 
           <ul class="link-row reveal" aria-label="외부 링크">
             <li><a class="chip-link" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .4 1 .2 1.9.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub <span class="todo todo--sm">링크</span></a></li>
-            <li><a class="chip-link" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2"/></svg>기술 블로그 <span class="todo todo--sm">링크</span></a></li>
-            <li><a class="chip-link" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이메일 <span class="todo todo--sm">주소</span></a></li>
+            <li><a class="chip-link" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2"/></svg>블로그 <span class="todo todo--sm">링크</span></a></li>
           </ul>
         </div>
 
-        <!-- 컨셉 시각화: 패치노트 카드 -->
-        <aside class="patch reveal" aria-label="일하는 순서">
-          <div class="patch__head">
-            <span class="patch__dots"><i></i><i></i><i></i></span>
-            <span class="patch__file">patch_note.md</span>
-          </div>
-          <ol class="patch__body">
-            <li class="patch__row is-done">
-              <span class="ver">v1.0</span>
-              <span class="txt">기능 구현</span>
-              <span class="tag tag--ok">완료</span>
-            </li>
-            <li class="patch__note">// 여기서 끝내지 않습니다.</li>
-            <li class="patch__row is-active">
-              <span class="ver">v1.0.1</span>
-              <span class="txt">직접 써 보며 <b>불편</b> 찾기</span>
-              <span class="tag tag--warn">발견</span>
-            </li>
-            <li class="patch__row">
-              <span class="ver">v1.1</span>
-              <span class="txt">불편을 줄이는 개선</span>
-              <span class="tag tag--fix">개선</span>
-            </li>
-            <li class="patch__row is-muted">
-              <span class="ver">v1.2</span>
-              <span class="txt">다음 사람을 위한 정리</span>
-              <span class="cursor" aria-hidden="true"></span>
-            </li>
-          </ol>
-        </aside>
+        <!-- 증명사진 -->
+        <figure class="photo reveal">
+          <span class="photo__sticker">v1.1</span>
+          <div class="ph-media ph-media--portrait" data-label="증명사진 (3:4)"></div>
+          <figcaption>
+            <strong><span class="todo todo--sm">이름</span></strong>
+            <span>GAME DEVELOPER</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="section section--after-hero" id="intro">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__no">01</span>
-          <h2 class="section__title">소개</h2>
-        </div>
-
-        <div class="about">
-          <div class="about__photo reveal">
-            <div class="ph-media ph-media--portrait" data-label="프로필 사진 (3:4)"></div>
-          </div>
-
-          <div class="about__body reveal">
-            <h3 class="about__headline">
-              <span class="todo">한 줄 자기소개 — 컨셉 문구를 내 경험으로 풀어 쓴 문장</span>
-            </h3>
-            <div class="todo-block">
-              <b>채워야 할 내용 · 소개 본문 (3~5문장)</b>
-              <p>개발을 시작한 계기 → "구현 다음의 불편"을 고민하게 된 구체적인 경험 → 지금 어떤 개발자가 되려 하는지</p>
-            </div>
-
-            <dl class="info">
-              <div><dt>이메일</dt><dd><span class="todo todo--sm">이메일</span></dd></div>
-              <div><dt>학력</dt><dd><span class="todo todo--sm">학교 · 전공</span></dd></div>
-              <div><dt>교육</dt><dd><span class="todo todo--sm">교육 과정 (선택)</span></dd></div>
-              <div><dt>위치</dt><dd><span class="todo todo--sm">거주 지역 (선택)</span></dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== APPROACH: 세 가지 불편 ===== -->
-    <section class="section section--tint" id="approach">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__no">02</span>
-          <h2 class="section__title">일하는 방식</h2>
-          <p class="section__desc">구현이 끝난 뒤, 세 사람의 입장에서 한 번 더 봅니다.</p>
-        </div>
-
-        <div class="approach">
-          <article class="approach__card reveal">
-            <span class="approach__who">For. Player</span>
-            <h3>플레이어의 불편</h3>
-            <p class="approach__q">“조작이 생각대로 되는가?<br />다음에 뭘 해야 하는지 알 수 있는가?”</p>
-            <div class="todo-block todo-block--sm">
-              <b>채워야 할 내용</b>
-              <p>이 관점으로 개선한 실제 사례 1개 (예: 입력 반응, UI 흐름, 피드백 연출)</p>
-            </div>
-          </article>
-
-          <article class="approach__card reveal">
-            <span class="approach__who">For. Team</span>
-            <h3>팀원의 불편</h3>
-            <p class="approach__q">“기획자가 코드 없이 수정할 수 있는가?<br />다른 사람이 내 코드를 바로 쓸 수 있는가?”</p>
-            <div class="todo-block todo-block--sm">
-              <b>채워야 할 내용</b>
-              <p>이 관점으로 개선한 실제 사례 1개 (예: 데이터 툴, 에디터 확장, 문서화)</p>
-            </div>
-          </article>
-
-          <article class="approach__card reveal">
-            <span class="approach__who">For. Future me</span>
-            <h3>다음의 나의 불편</h3>
-            <p class="approach__q">“기능이 하나 더 늘어도 버티는 구조인가?<br />문제가 생기면 원인을 빨리 찾을 수 있는가?”</p>
-            <div class="todo-block todo-block--sm">
-              <b>채워야 할 내용</b>
-              <p>이 관점으로 개선한 실제 사례 1개 (예: 구조 리팩터링, 디버그 도구, 최적화)</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SKILLS ===== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__no">03</span>
-          <h2 class="section__title">기술</h2>
-          <p class="section__desc">써 본 것보다, 써서 무엇을 해결했는지를 함께 적습니다.</p>
-        </div>
-
-        <div class="skills">
-          <div class="skill-group reveal">
-            <h3>Engine</h3>
-            <ul>
-              <li><span class="skill__name"><span class="todo todo--sm">엔진</span></span><span class="skill__use"><span class="todo todo--sm">이걸로 해결한 것 한 줄</span></span></li>
-              <li><span class="skill__name"><span class="todo todo--sm">엔진 기능 (예: 물리, 애니메이션)</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Language</h3>
-            <ul>
-              <li><span class="skill__name"><span class="todo todo--sm">언어</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-              <li><span class="skill__name"><span class="todo todo--sm">언어</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Network · Backend</h3>
-            <ul>
-              <li><span class="skill__name"><span class="todo todo--sm">기술</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-              <li><span class="skill__name"><span class="todo todo--sm">기술</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Tools · Collaboration</h3>
-            <ul>
-              <li><span class="skill__name"><span class="todo todo--sm">도구 (예: Git)</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-              <li><span class="skill__name"><span class="todo todo--sm">도구</span></span><span class="skill__use"><span class="todo todo--sm">한 줄</span></span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== EXPERIENCE ===== -->
-    <section class="section section--tint" id="experience">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__no">04</span>
-          <h2 class="section__title">경력 · 교육</h2>
-          <p class="section__desc">경력, 교육, 대외활동을 버전 기록처럼 정리했습니다.</p>
-        </div>
-
-        <ol class="timeline">
-          <li class="timeline__item reveal">
-            <span class="timeline__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
-            <div class="timeline__body">
-              <h3><span class="todo todo--sm">활동 / 교육 / 경력 이름</span></h3>
-              <p><span class="todo todo--sm">한 줄 설명 · 무엇을 배우거나 만들었는지</span></p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <span class="timeline__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
-            <div class="timeline__body">
-              <h3><span class="todo todo--sm">활동 / 교육 / 경력 이름</span></h3>
-              <p><span class="todo todo--sm">한 줄 설명</span></p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <span class="timeline__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
-            <div class="timeline__body">
-              <h3><span class="todo todo--sm">활동 / 교육 / 경력 이름</span></h3>
-              <p><span class="todo todo--sm">한 줄 설명</span></p>
-            </div>
-          </li>
+    <!-- ===== 본문 + 왼쪽 목차 ===== -->
+    <div class="container about-layout">
+      <aside class="side-toc" aria-label="목차">
+        <p class="side-toc__title">목차</p>
+        <ol>
+          <li><a href="#education">학력 · 교육</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#approach">일하는 방식</a></li>
         </ol>
-      </div>
-    </section>
-  </main>
+      </aside>
 
+      <div class="about-content">
+        <!-- 01 학력 · 교육 -->
+        <section class="a-sec" id="education">
+          <div class="section__head reveal">
+            <span class="section__no">01</span>
+            <h2 class="section__title">학력 · 교육</h2>
+          </div>
+          <div class="edu">
+            <div class="edu__group reveal">
+              <h3>학력</h3>
+              <ol>
+              <li class="edu__item">
+                <span class="edu__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
+                <div class="edu__body">
+                  <strong><span class="todo todo--sm">학교 이름 · 전공</span></strong>
+                  <p><span class="todo todo--sm">졸업 / 재학 상태</span></p>
+                </div>
+              </li>
+              </ol>
+            </div>
+            <div class="edu__group reveal">
+              <h3>교육</h3>
+              <ol>
+              <li class="edu__item">
+                <span class="edu__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
+                <div class="edu__body">
+                  <strong><span class="todo todo--sm">교육 과정 이름</span></strong>
+                  <p><span class="todo todo--sm">기관 · 무엇을 배웠고 만들었는지 한 줄</span></p>
+                </div>
+              </li>
+              <li class="edu__item">
+                <span class="edu__date"><span class="todo todo--sm">YYYY.MM – YYYY.MM</span></span>
+                <div class="edu__body">
+                  <strong><span class="todo todo--sm">교육 과정 이름</span></strong>
+                  <p><span class="todo todo--sm">기관 · 무엇을 배웠고 만들었는지 한 줄</span></p>
+                </div>
+              </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 기술 -->
+        <section class="a-sec" id="skills">
+          <div class="section__head reveal">
+            <span class="section__no">02</span>
+            <h2 class="section__title">기술</h2>
+            <p class="section__desc">써 본 것보다, 써서 무엇을 해결했는지를 함께 적습니다.</p>
+          </div>
+          <div class="skills">
+            <div class="skill-group reveal">
+              <h3>Engine</h3>
+              <ul>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">엔진</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">이걸로 무엇을 만들고 해결했는지 한 줄</span></span>
+                </li>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">엔진 기능 (예: 물리, 애니메이션)</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Language</h3>
+              <ul>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">언어</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">언어</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Network · Backend</h3>
+              <ul>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">기술</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">기술</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Tools · Collaboration</h3>
+              <ul>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">도구 (예: Git)</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+                <li>
+                  <span class="skill__name"><span class="skill__icon" aria-hidden="true"></span><span class="todo todo--sm">도구</span></span>
+                  <span class="skill__use"><span class="todo todo--sm">한 줄</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 일하는 방식 -->
+        <section class="a-sec" id="approach">
+          <div class="section__head reveal">
+            <span class="section__no">03</span>
+            <h2 class="section__title">일하는 방식</h2>
+            <p class="section__desc">구현이 끝나도 패치노트는 계속됩니다.</p>
+          </div>
+
+          <div class="process reveal">
+            <div class="patch__head">
+              <span class="patch__dots"><i></i><i></i><i></i></span>
+              <span class="patch__file">patch_note.md</span>
+            </div>
+            <ol class="process__list">
+              <li class="process__row process__row--ok">
+                <span class="process__ver">v1.0</span>
+                <div class="process__main">
+                  <strong>기능 구현</strong>
+                  <span class="tag tag--ok">완료</span>
+                </div>
+                <p class="process__desc"><span class="todo todo--sm todo--dark">이 단계에서 실제로 하는 일 (1~2문장)</span></p>
+              </li>
+              <li class="process__row process__row--warn">
+                <span class="process__ver">v1.0.1</span>
+                <div class="process__main">
+                  <strong>직접 써 보며 <b>불편</b> 찾기</strong>
+                  <span class="tag tag--warn">발견</span>
+                </div>
+                <p class="process__desc"><span class="todo todo--sm todo--dark">이 단계에서 실제로 하는 일 (1~2문장)</span></p>
+              </li>
+              <li class="process__row process__row--fix">
+                <span class="process__ver">v1.1</span>
+                <div class="process__main">
+                  <strong>불편을 줄이는 개선</strong>
+                  <span class="tag tag--fix">개선</span>
+                </div>
+                <p class="process__desc"><span class="todo todo--sm todo--dark">이 단계에서 실제로 하는 일 (1~2문장)</span></p>
+              </li>
+              <li class="process__row process__row--muted">
+                <span class="process__ver">v1.2</span>
+                <div class="process__main">
+                  <strong>다음 사람을 위한 정리</strong>
+                  <span class="tag tag--dim">정리</span>
+                </div>
+                <p class="process__desc"><span class="todo todo--sm todo--dark">이 단계에서 실제로 하는 일 (1~2문장)</span></p>
+              </li>
+            </ol>
+          </div>
+
+          <h3 class="a-sub reveal">구현이 끝난 뒤, 세 사람의 입장에서 한 번 더 봅니다.</h3>
+          <div class="approach">
+            <article class="approach__card reveal">
+              <span class="approach__who">For. Player</span>
+              <h3>플레이어의 불편</h3>
+              <p class="approach__q">“조작이 생각대로 되는가?<br />다음에 뭘 해야 하는지 알 수 있는가?”</p>
+              <div class="todo-block todo-block--sm">
+                <b>채워야 할 내용</b>
+                <p>이 관점으로 개선한 실제 사례 1개 (예: 입력 반응, UI 흐름, 피드백 연출)</p>
+              </div>
+            </article>
+            <article class="approach__card reveal">
+              <span class="approach__who">For. Team</span>
+              <h3>팀원의 불편</h3>
+              <p class="approach__q">“기획자가 코드 없이 수정할 수 있는가?<br />다른 사람이 내 코드를 바로 쓸 수 있는가?”</p>
+              <div class="todo-block todo-block--sm">
+                <b>채워야 할 내용</b>
+                <p>이 관점으로 개선한 실제 사례 1개 (예: 데이터 툴, 에디터 확장, 문서화)</p>
+              </div>
+            </article>
+            <article class="approach__card reveal">
+              <span class="approach__who">For. Future me</span>
+              <h3>다음의 나의 불편</h3>
+              <p class="approach__q">“기능이 하나 더 늘어도 버티는 구조인가?<br />문제가 생기면 원인을 빨리 찾을 수 있는가?”</p>
+              <div class="todo-block todo-block--sm">
+                <b>채워야 할 내용</b>
+                <p>이 관점으로 개선한 실제 사례 1개 (예: 구조 리팩터링, 디버그 도구, 최적화)</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
 
   <!-- ===== CONTACT / FOOTER ===== -->
   <footer class="footer" id="contact">
@@ -281,23 +297,24 @@
       <div class="footer__grid">
         <dl class="footer__contact">
           <div><dt>이메일</dt><dd><span class="todo todo--dark">이메일 주소</span> <button class="copy-btn" type="button" data-copy="" aria-label="이메일 복사">복사</button></dd></div>
-          <div><dt>전화</dt><dd><span class="todo todo--dark">전화번호 (선택)</span></dd></div>
+          <div><dt>전화</dt><dd><span class="todo todo--dark">전화번호</span></dd></div>
         </dl>
         <ul class="footer__links">
-          <li><a href="#">GitHub <span class="todo todo--dark todo--sm">링크</span></a></li>
-          <li><a href="#">블로그 <span class="todo todo--dark todo--sm">링크</span></a></li>
-          <li><a href="#">이력서 PDF <span class="todo todo--dark todo--sm">링크</span></a></li>
+          <li><a href="#">GitHub <span class="todo todo--sm todo--dark">링크</span></a></li>
+          <li><a href="#">블로그 <span class="todo todo--sm todo--dark">링크</span></a></li>
+          <li><a href="#">포트폴리오 PDF <span class="todo todo--sm todo--dark">링크</span></a></li>
         </ul>
       </div>
 
       <div class="footer__bottom">
-        <span>© 2026 <span class="todo todo--dark todo--sm">이름</span></span>
-        <a href="#home" class="to-top">맨 위로 ↑</a>
+        <span>© 2026 <span class="todo todo--sm todo--dark">이름</span></span>
+        <a href="#top" class="to-top">맨 위로 ↑</a>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/projects.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

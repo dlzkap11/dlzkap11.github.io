@@ -22,7 +22,7 @@
   onScroll();
 
   /* ---------- 현재 섹션 메뉴 강조 ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"], .d-toc a[href^="#"]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.side-toc a[href^="#"]'));
   var sections = navLinks
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
@@ -62,18 +62,39 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ---------- 프로젝트 필터 ---------- */
-  var filters = document.querySelectorAll('.filter');
-  var projects = document.querySelectorAll('.project[data-type]');
-  filters.forEach(function (btn) {
+  /* ---------- 오른쪽 프로젝트 바로가기 ---------- */
+  var list = window.PROJECTS || [];
+  if (list.length) {
+    var base = document.body.getAttribute('data-root') || '';
+    var current = document.body.getAttribute('data-project') || '';
+    var dock = document.createElement('nav');
+    dock.className = 'quicknav';
+    dock.setAttribute('aria-label', '프로젝트 바로가기');
+    var html = '<a class="quicknav__head" href="' + base + 'projects.html">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' +
+      '<span>프로젝트</span></a><ul>';
+    list.forEach(function (p, i) {
+      var id = (p.href.split('/').pop() || '').replace('.html', '');
+      var thumb = p.thumb
+        ? '<img src="' + base + p.thumb + '" alt="" loading="lazy" />'
+        : '<span class="quicknav__ph">' + String(i + 1).padStart(2, '0') + '</span>';
+      var title = p.title ? p.title : '<span class="todo todo--sm">이름</span>';
+      html += '<li><a class="quicknav__item' + (id === current ? ' is-current' : '') + '" href="' + base + p.href + '"' +
+        (id === current ? ' aria-current="page"' : '') + '>' +
+        '<span class="quicknav__thumb">' + thumb + '</span>' +
+        '<span class="quicknav__title">' + title + '</span></a></li>';
+    });
+    dock.innerHTML = html + '</ul>';
+    document.body.appendChild(dock);
+  }
+
+  /* ---------- 뒤로가기 ---------- */
+  document.querySelectorAll('[data-back]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      filters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      projects.forEach(function (p) {
-        var show = f === 'all' || p.getAttribute('data-type') === f;
-        p.classList.toggle('is-hidden', !show);
-        if (show) p.classList.add('is-visible');
-      });
+      // 이 사이트 안에서 넘어왔으면 이전 페이지로, 아니면 프로젝트 목록으로
+      var fromSite = document.referrer && document.referrer.indexOf(location.host) !== -1;
+      if (fromSite && history.length > 1) history.back();
+      else location.href = btn.getAttribute('data-fallback') || '../index.html';
     });
   });
 
