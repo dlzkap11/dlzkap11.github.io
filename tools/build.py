@@ -130,22 +130,20 @@ BLOG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" 
 # =====================================================================
 def page_index():
     root = ''
+    # 학력 · 교육: 한 카드에 함께. (구분, 이름, 설명)
     edu_rows = ''.join(f'''
               <li class="edu__item">
                 <span class="edu__date">{T('YYYY.MM – YYYY.MM')}</span>
                 <div class="edu__body">
+                  <span class="edu__kind">{kind}</span>
                   <strong>{T(name)}</strong>
                   <p>{T(desc)}</p>
                 </div>
-              </li>''' for name, desc in [('학교 이름 · 전공', '졸업 / 재학 상태')])
-    course_rows = ''.join(f'''
-              <li class="edu__item">
-                <span class="edu__date">{T('YYYY.MM – YYYY.MM')}</span>
-                <div class="edu__body">
-                  <strong>{T('교육 과정 이름')}</strong>
-                  <p>{T('기관 · 무엇을 배웠는지 한 줄')}</p>
-                </div>
-              </li>''' for _ in range(2))
+              </li>''' for kind, name, desc in [
+        ('학력', '학교 이름 · 전공', '졸업 / 재학 상태'),
+        ('교육', '교육 과정 이름', '기관 · 무엇을 배웠는지 한 줄'),
+        ('교육', '교육 과정 이름', '기관 · 무엇을 배웠는지 한 줄'),
+    ])
 
     # 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
     P1, P2 = 'projects/pomunculus.html', 'projects/udtt.html'
@@ -251,17 +249,9 @@ def page_index():
             <span class="section__no">01</span>
             <h2 class="section__title">학력 · 교육</h2>
           </div>
-          <div class="edu">
-            <div class="edu__group reveal">
-              <h3>학력</h3>
-              <ol>{edu_rows}
-              </ol>
-            </div>
-            <div class="edu__group reveal">
-              <h3>교육</h3>
-              <ol>{course_rows}
-              </ol>
-            </div>
+          <div class="edu reveal">
+            <ol>{edu_rows}
+            </ol>
           </div>
         </section>
 
