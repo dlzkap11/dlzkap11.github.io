@@ -54,13 +54,6 @@
         <p class="page-head__kicker reveal">Cover Letter</p>
         <h1 class="page-head__title reveal">자기소개서</h1>
 
-        <!-- 전체 흐름: 누르면 각 섹션으로 이동 -->
-        <ol class="story reveal" aria-label="자기소개서 흐름">
-          <li><a href="#intro-me"><span class="story__no">01</span><span class="story__txt">이런 개발자가</span></a></li>
-          <li><a href="#motivation"><span class="story__no">02</span><span class="story__txt">이런 팀에서 이렇게 기여하고 성장하고 싶고</span></a></li>
-          <li><a href="#competency"><span class="story__no">03</span><span class="story__txt">실제로 그럴 수 있다는 근거가 이것입니다</span></a></li>
-        </ol>
-
         <!-- 작성 도구 -->
         <div class="letter-tools reveal">
           <button class="tool-btn" type="button" id="countToggle" aria-pressed="false">
@@ -86,243 +79,57 @@
         </ol>
       </aside>
 
-      <div class="letter">
-        <!-- ===== 01 자기소개 ===== -->
-        <section class="l-sec" id="intro-me" data-section>
-          <div class="section__head reveal">
-            <span class="section__no">01</span>
-            <h2 class="section__title">자기소개</h2>
-            <p class="section__desc">나는 어떤 개발자인가 <span class="count count--section" data-section-count></span></p>
-          </div>
-
-          <figure class="identity reveal" data-count>
-            <figcaption class="identity__label">한 줄 정체성 <span class="count"></span></figcaption>
-            <blockquote class="essay__body">
-              <div class="todo-block"><b>채워야 할 내용</b><p>내가 어떤 관점으로 개발하는 사람인지 보여 주는 문장 하나 (About me 첫 화면 문구와 맞춰 주세요)</p></div>
-            </blockquote>
-            <div class="kw-row"><span class="kw-row__note">이 키워드가 03 역량까지 이어집니다</span><span class="kw kw--1"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 1</span></span><span class="kw kw--2"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 2</span></span><span class="kw kw--3"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 3</span></span></div>
-          </figure>
-
-            <article class="essay reveal" data-count>
-              <header class="essay__head">
-                <h3 class="essay__title"><span class="essay__label">Scene</span>게임 개발 동기</h3>
-                <span class="count" aria-live="polite"></span>
-              </header>
-              <div class="essay__body">
-                <div class="todo-block">
-                  <b>채워야 할 내용</b>
-                  <p>이 정체성이 생긴 계기를 <strong>장면 위주로</strong> 짧게 — 언제, 어디서, 무엇을 보고 느꼈는지</p>
-                </div>
-              </div>
-            </article>
-
-          <div class="essay essay--group reveal">
-            <header class="essay__head"><h3 class="essay__title">현재 위치</h3></header>
-            <div class="minis minis--3">
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>주력 분야</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>지금 가장 자신 있는 개발 분야</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>주로 쓰는 기술</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>엔진 · 언어 · 도구</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>지금 파고 있는 것</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>요즘 공부하거나 실험 중인 것</p></div>
-                </div>
-              </div>
+      <!-- 문항마다 하나의 글: 작성할 때는 todo-block을 <p>문단</p> 여러 개로 바꿔 넣으세요 -->
+      <article class="letter-paper">
+        <section class="lq reveal" id="intro-me" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title"><span class="lq__no">01</span>자기소개</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <p class="lq__question">나는 어떤 개발자인가</p>
+          <div class="lq__body essay__body">
+            <p class="lq__subtitle"><span class="todo">[소제목] 이 글을 한 줄로 요약하는 제목</span></p>
+            <div class="todo-block">
+              <b>채워야 할 내용 · 아래 순서로 문단을 나눠 이어서 작성</b>
+              <ol class="guide"><li><b>한 줄 정체성</b> — 내가 어떤 관점으로 개발하는 사람인지</li><li><b>게임 개발 동기</b> — 이 정체성이 생긴 계기를 장면 위주로 짧게</li><li><b>현재 위치</b> — 주력 분야, 주로 쓰는 기술, 지금 파고 있는 것</li></ol>
+              <p class="todo-block__note">여기서 내세운 키워드가 03 개발자로서의 역량까지 이어지게 써 주세요.</p>
             </div>
           </div>
         </section>
 
-        <!-- ===== 02 지원동기 (일반형: 회사 이름 없이) ===== -->
-        <section class="l-sec" id="motivation" data-section>
-          <div class="section__head reveal">
-            <span class="section__no">02</span>
-            <h2 class="section__title">지원동기</h2>
-            <p class="section__desc">왜 이런 회사인가 <span class="count count--section" data-section-count></span></p>
-          </div>
-          <p class="l-note reveal">회사 이름 없이, 내가 찾는 회사·팀의 모습으로 씁니다.</p>
-
-          <div class="essay essay--group reveal">
-            <header class="essay__head"><h3 class="essay__title">이런 회사를 찾는 이유</h3></header>
-            <div class="minis minis--2">
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>좋아하는 게임 · 장르</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>직접 해 보고 빠져든 게임과 장르, 그 이유</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>공감하는 개발 방식</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>플레이어 피드백, 라이브 운영, 툴 문화 등 일하고 싶은 방식</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>관심 있는 기술</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>더 깊게 다뤄 보고 싶은 기술 분야</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>함께하고 싶은 팀</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>어떤 사람들과 어떻게 일하고 싶은지</p></div>
-                </div>
-              </div>
-            </div>
-            <p class="essay__tip">쓸 근거만 남기고 나머지 칸은 지워도 됩니다.</p>
-          </div>
-
-          <div class="essay essay--group reveal">
-            <header class="essay__head"><h3 class="essay__title">기여할 수 있는 지점</h3></header>
-            <ul class="match">
-              <li class="match__row" data-count>
-                <div class="match__from"><span class="match__k">내 강점</span><div class="essay__body"><span class="todo todo--sm">강점</span></div></div>
-                <span class="match__arrow" aria-hidden="true">→</span>
-                <div class="match__to"><span class="match__k">이렇게 쓰일 수 있음 <span class="count"></span></span><div class="essay__body"><span class="todo todo--sm">팀의 어떤 일에 도움이 되는지</span></div></div>
-              </li>
-              <li class="match__row" data-count>
-                <div class="match__from"><span class="match__k">내 강점</span><div class="essay__body"><span class="todo todo--sm">강점</span></div></div>
-                <span class="match__arrow" aria-hidden="true">→</span>
-                <div class="match__to"><span class="match__k">이렇게 쓰일 수 있음 <span class="count"></span></span><div class="essay__body"><span class="todo todo--sm">팀의 어떤 일에 도움이 되는지</span></div></div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="essay essay--group reveal">
-            <header class="essay__head"><h3 class="essay__title">입사 후 포부</h3></header>
-            <ol class="plan">
-              <li class="plan__item" data-count>
-                <div class="plan__head"><span class="plan__ver">v1.0</span><h4>단기 · 적응하고 기여하기</h4><span class="count"></span></div>
-                <div class="essay__body"><div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>입사 초기에 빠르게 적응하고 기여할 것</p></div></div>
-              </li>
-              <li class="plan__item" data-count>
-                <div class="plan__head"><span class="plan__ver">v2.0</span><h4>장기 · 성장할 방향</h4><span class="count"></span></div>
-                <div class="essay__body"><div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>몇 년 뒤 어떤 개발자가 되어 있고 싶은지</p></div></div>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- ===== 03 개발자로서의 역량 ===== -->
-        <section class="l-sec" id="competency" data-section>
-          <div class="section__head reveal">
-            <span class="section__no">03</span>
-            <h2 class="section__title">개발자로서의 역량</h2>
-            <p class="section__desc">무엇을 할 수 있는가 <span class="count count--section" data-section-count></span></p>
-          </div>
-
-          <figure class="identity identity--strength reveal" data-count>
-            <figcaption class="identity__label">강점 한 줄 <span class="count"></span></figcaption>
-            <blockquote class="essay__body">
-              <div class="todo-block"><b>채워야 할 내용</b><p>01 자기소개의 정체성과 이어지는 강점 한 문장</p></div>
-            </blockquote>
-            <div class="kw-row"><span class="kw-row__note">01 자기소개에서 이어진 키워드</span><span class="kw kw--1"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 1</span></span><span class="kw kw--2"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 2</span></span><span class="kw kw--3"><i aria-hidden="true"></i><span class="todo todo--sm">키워드 3</span></span></div>
-          </figure>
-
-          <div class="essay essay--group essay--main reveal">
-            <header class="essay__head">
-              <h3 class="essay__title"><span class="essay__label">핵심 사례</span>문제 해결 사례</h3>
-            </header>
-            <ol class="stepper">
-                <li class="stepper__item stepper__item--warn" data-count>
-                  <span class="stepper__no">01</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>문제 상황</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>어떤 프로젝트의 어떤 상황에서, 무엇이 문제였나</p></div>
-                    </div>
-                  </div>
-                </li>
-                <li class="stepper__item" data-count>
-                  <span class="stepper__no">02</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>가설</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>처음에 원인을 무엇이라고 생각했나, 왜 그렇게 봤나</p></div>
-                    </div>
-                  </div>
-                </li>
-                <li class="stepper__item" data-count>
-                  <span class="stepper__no">03</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>시도</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>가설을 확인하려고 무엇을 해 봤나 (실패한 시도 포함)</p></div>
-                    </div>
-                  </div>
-                </li>
-                <li class="stepper__item" data-count>
-                  <span class="stepper__no">04</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>원인 발견</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>실제 원인은 무엇이었고, 어떻게 알아냈나</p></div>
-                    </div>
-                  </div>
-                </li>
-                <li class="stepper__item stepper__item--ok" data-count>
-                  <span class="stepper__no">05</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>해결과 결과</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>어떻게 고쳤고, 무엇이 얼마나 나아졌나 (가능하면 수치)</p></div>
-                    </div>
-                  </div>
-                </li>
-                <li class="stepper__item" data-count>
-                  <span class="stepper__no">06</span>
-                  <div class="stepper__main">
-                    <div class="stepper__head"><h4>배운 점</h4><span class="count"></span></div>
-                    <div class="essay__body">
-                      <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>이 경험으로 바뀐 생각이나 일하는 방식</p></div>
-                    </div>
-                  </div>
-                </li>
-            </ol>
-            <a class="btn btn--dark btn--sm case-link" href="projects/project-1.html#work-1">포트폴리오에서 자세히 보기 → <span class="todo todo--sm">연결할 프로젝트 · 작업</span></a>
-          </div>
-
-            <article class="essay reveal" data-count>
-              <header class="essay__head">
-                <h3 class="essay__title"><span class="essay__label">보조 사례</span>협업 · AI 활용</h3>
-                <span class="count" aria-live="polite"></span>
-              </header>
-              <div class="essay__body">
-                <div class="todo-block">
-                  <b>채워야 할 내용</b>
-                  <p>위 사례 안에 녹이거나 짧은 보조 사례로. AI를 썼다면 <strong>결과를 어떻게 검증하고, 무엇을 직접 판단했는지</strong>가 드러나게</p>
-                </div>
-              </div>
-            </article>
-
-          <div class="essay essay--group reveal">
-            <header class="essay__head"><h3 class="essay__title">약점과 보완 노력</h3></header>
-            <div class="minis minis--2">
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>약점</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>짧고 솔직하게</p></div>
-                </div>
-              </div>
-              <div class="mini" data-count>
-                <div class="mini__head"><h4>지금 하고 있는 노력</h4><span class="count"></span></div>
-                <div class="essay__body">
-                  <div class="todo-block todo-block--sm"><b>채워야 할 내용</b><p>현재 진행 중인 구체적인 행동</p></div>
-                </div>
-              </div>
+        <section class="lq reveal" id="motivation" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title"><span class="lq__no">02</span>지원동기</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <p class="lq__question">왜 이런 회사인가</p>
+          <div class="lq__body essay__body">
+            <p class="lq__subtitle"><span class="todo">[소제목] 이 글을 한 줄로 요약하는 제목</span></p>
+            <div class="todo-block">
+              <b>채워야 할 내용 · 아래 순서로 문단을 나눠 이어서 작성</b>
+              <ol class="guide"><li><b>이런 회사를 찾는 이유</b> — 좋아하는 게임·장르, 공감하는 개발 방식 등 구체적인 근거</li><li><b>기여할 수 있는 지점</b> — 내 강점이 팀의 어떤 일에 쓰일 수 있는지</li><li><b>입사 후 포부</b> — 단기적으로 적응하고 기여할 것 → 장기적으로 성장할 방향</li></ol>
+              <p class="todo-block__note">공개 사이트이므로 회사 이름 없이 일반형으로 씁니다.</p>
             </div>
           </div>
         </section>
-      </div>
+
+        <section class="lq reveal" id="competency" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title"><span class="lq__no">03</span>개발자로서의 역량</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <p class="lq__question">무엇을 할 수 있는가</p>
+          <div class="lq__body essay__body">
+            <p class="lq__subtitle"><span class="todo">[소제목] 이 글을 한 줄로 요약하는 제목</span></p>
+            <div class="todo-block">
+              <b>채워야 할 내용 · 아래 순서로 문단을 나눠 이어서 작성</b>
+              <ol class="guide"><li><b>강점 한 줄</b> — 01 자기소개의 정체성과 이어지는 강점</li><li><b>문제 해결 사례</b> (가장 길게) — 문제 상황 → 가설 → 시도 → 원인 발견 → 해결과 결과 → 배운 점</li><li><b>협업 · AI 활용</b> — 사례 안에 녹이거나 짧게 덧붙이기. AI 결과를 어떻게 검증하고 판단했는지</li><li><b>약점과 보완 노력</b> — 짧게, 지금 하고 있는 노력까지</li></ol>
+              
+            </div>
+          </div>
+          <a class="lq__link" href="projects/project-1.html#work-1">관련 포트폴리오 보기 → <span class="todo todo--sm">연결할 프로젝트 · 작업</span></a>
+        </section>
+      </article>
     </div>
   </main>
 
