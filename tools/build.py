@@ -156,17 +156,6 @@ def page_index():
         skill_group('Tools · Collaboration', [('도구 (예: Git)', '한 줄'), ('도구', '한 줄')]),
     ])
 
-    cards = ''.join(f'''
-            <article class="approach__card reveal">
-              <span class="approach__step">{no}</span>
-              <h3>{h}</h3>
-              <p class="approach__desc">{desc}</p>
-            </article>''' for no, h, desc in [
-        ('01', '직접 써 보며 확인', '구현이 끝나면 직접 플레이하며 테스트하고, 의도와 다르게 동작하는 곳을 찾습니다.'),
-        ('02', '원인을 나눠서 찾기', '문제는 증상별로 나눠 원인을 하나씩 확인합니다. 모르는 부분은 AI와 분석하되, 원리를 이해한 뒤 적용합니다.'),
-        ('03', '함께 쓰는 코드 다듬기', '올리기 전에 팀 컨벤션과 버그를 AI 코드 리뷰로 점검합니다. 팀원이 쓰는 기능은 한 곳에서 쓸 수 있게 모읍니다.'),
-        ('04', '정리하고 기록하기', '작업을 마치면 문서로 정리하며 다른 방법은 없었는지 다시 확인하고, 한계와 다음 단계를 남깁니다.'),
-    ])
 
     main = f'''
   <main id="top">
@@ -218,8 +207,8 @@ def page_index():
         <p class="side-toc__title">목차</p>
         <ol>
           <li><a href="#education">학력 · 교육</a></li>
+          <li><a href="#projects">프로젝트</a></li>
           <li><a href="#skills">기술</a></li>
-          <li><a href="#approach">업무 방식</a></li>
         </ol>
       </aside>
 
@@ -242,18 +231,24 @@ def page_index():
               </ol>
             </div>
           </div>
+        </section>
 
-          <!-- 프로젝트 목록: assets/js/projects.js 내용으로 채워집니다 -->
-          <div class="edu-proj reveal">
-            <div class="edu-proj__head"><h3>프로젝트</h3><a href="projects.html">전체 보기 →</a></div>
+        <!-- 02 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
+        <section class="a-sec" id="projects">
+          <div class="section__head reveal">
+            <span class="section__no">02</span>
+            <h2 class="section__title">프로젝트</h2>
+            <a class="section__more" href="projects.html">전체 보기 →</a>
+          </div>
+          <div class="proj-box reveal">
             <ol class="prows" data-project-rows></ol>
           </div>
         </section>
 
-        <!-- 02 기술 -->
+        <!-- 03 기술 -->
         <section class="a-sec" id="skills">
           <div class="section__head reveal">
-            <span class="section__no">02</span>
+            <span class="section__no">03</span>
             <h2 class="section__title">기술</h2>
             <p class="section__desc">써 본 것보다, 써서 무엇을 해결했는지를 함께 적습니다.</p>
           </div>
@@ -261,17 +256,6 @@ def page_index():
           </div>
         </section>
 
-        <!-- 03 업무 방식 -->
-        <section class="a-sec" id="approach">
-          <div class="section__head reveal">
-            <span class="section__no">03</span>
-            <h2 class="section__title">업무 방식</h2>
-            <p class="section__desc">기능 하나를 맡았을 때 실제로 일하는 순서입니다.</p>
-          </div>
-
-          <div class="approach">{cards}
-          </div>
-        </section>
       </div>
     </div>
   </main>'''
@@ -326,7 +310,7 @@ def write_projects_js():
     return '''/*
   프로젝트 목록 — 여기 한 곳만 고치면 아래 두 곳에 함께 반영됩니다.
     1) 오른쪽 "프로젝트 바로가기" (모든 페이지)
-    2) About me > 학력 · 교육 > 프로젝트 목록
+    2) About me > 프로젝트
 
   - 순서는 최신순입니다. 새 프로젝트는 맨 앞에 넣어 주세요.
   - title   : 프로젝트 이름

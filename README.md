@@ -15,7 +15,7 @@
 ## 구조
 
 ```
-index.html                 About me — 메인 (인적사항 · 학력/교육 · 기술 · 업무 방식)
+index.html                 About me — 메인 (인적사항 · 학력/교육 · 프로젝트 · 기술)
 projects.html              프로젝트 목록 (최신순)
 cover-letter.html          자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
 projects/pomunculus.html   프로젝트 상세 — Pomunculus
@@ -33,7 +33,7 @@ tools/src/                 프로젝트 포트폴리오 원문 (md)
 CLAUDE.md                  작업 규칙
 ```
 
-- `assets/js/projects.js` 한 곳만 고치면 **오른쪽 프로젝트 바로가기**(모든 페이지, 화면 폭 1400px 이상)와 **About me > 학력 · 교육 > 프로젝트 목록**에 함께 반영됩니다.
+- `assets/js/projects.js` 한 곳만 고치면 **오른쪽 프로젝트 바로가기**(모든 페이지, 화면 폭 1400px 이상)와 **About me > 프로젝트**에 함께 반영됩니다.
 - 상단 메뉴와 연락처(footer)는 모든 페이지에 들어갑니다. `tools/build.py`에서 고친 뒤 다시 만들면 한 번에 바뀝니다.
 
 ## 페이지 다시 만들기

@@ -353,6 +353,8 @@ ol, ul { padding: 0; list-style: none; }
 .section__no { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
 .section__title { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; }
 .section__desc { grid-column: 2; color: var(--ink-2); font-size: 17px; }
+.section__more { grid-column: 2; justify-self: start; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.section__more:hover { color: var(--accent); }
 
 /* ---------- About me 본문 + 왼쪽 목차 ---------- */
 .about-layout, .letter-layout { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 48px; padding: 32px 0 120px; }
@@ -377,11 +379,7 @@ ol, ul { padding: 0; list-style: none; }
 .edu__body p { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
 
 /* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
-.edu-proj { margin-top: 20px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.edu-proj__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.edu-proj__head h3 { font-size: 18px; font-weight: 800; }
-.edu-proj__head a { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.edu-proj__head a:hover { color: var(--ink); }
+.proj-box { padding: 12px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .prow {
   display: grid; grid-template-columns: 148px 190px minmax(0, 1fr) auto; gap: 20px; align-items: center;
   padding: 14px 10px; margin: 0 -10px; border-top: 1px solid var(--line); border-radius: 12px;
@@ -406,26 +404,6 @@ ol, ul { padding: 0; list-style: none; }
 .pthumb__no { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--todo); }
 .prow:hover .pthumb { outline-color: var(--accent); }
 
-/* ---------- Approach ---------- */
-.approach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.approach__card {
-  position: relative;
-  padding: 32px 28px 28px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  display: flex; flex-direction: column;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-.approach__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.approach__step {
-  align-self: flex-start;
-  font-family: var(--mono); font-size: 13px; font-weight: 700;
-  padding: 4px 10px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent);
-}
-.approach__card h3 { margin-top: 18px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
-.approach__desc { margin-top: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; }
 
 /* ---------- Projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -579,8 +557,7 @@ ol, ul { padding: 0; list-style: none; }
   .nav__actions .btn { display: none; }
 
   .section { padding: 88px 0; }
-  .approach { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -591,10 +568,10 @@ ol, ul { padding: 0; list-style: none; }
   .photo { width: 240px; }
   .projects { grid-template-columns: 1fr; }
   .section__head { grid-template-columns: 1fr; }
-  .section__desc { grid-column: 1; }
+  .section__desc, .section__more { grid-column: 1; }
   .skill-group li { grid-template-columns: 1fr; gap: 6px; }
   .edu__item { grid-template-columns: 1fr; gap: 6px; }
-  .edu-proj { padding: 22px 20px; }
+  .proj-box { padding: 8px 20px; }
   .prow { grid-template-columns: 112px minmax(0, 1fr); row-gap: 6px; column-gap: 14px; }
   .prow .pthumb { grid-row: 1 / 4; align-self: start; }
   .prow__date, .prow__body, .prow__go { grid-column: 2; }
@@ -866,8 +843,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
   .lq__head, .lq__question, .lq__subtitle { break-after: avoid; }
   .lq__body { max-width: none; }
   .lq__body > p:not(.lq__subtitle) { font-size: 10.5pt; line-height: 1.8; orphans: 3; widows: 3; }
-  .approach__card, .skill-group, .edu__group, .project, .prow { break-inside: avoid; }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }

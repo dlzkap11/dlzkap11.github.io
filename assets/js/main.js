@@ -73,7 +73,7 @@
       : '<span class="' + cls + ' is-empty"><span class="' + cls + '__no">' + String(i + 1).padStart(2, '0') + '</span></span>';
   };
 
-  /* About me > 학력 · 교육 > 프로젝트 */
+  /* About me > 프로젝트 */
   var rows = document.querySelector('[data-project-rows]');
   if (rows && list.length) {
     rows.innerHTML = list.map(function (p, i) {
