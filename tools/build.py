@@ -545,7 +545,7 @@ def page_detail_placeholder(k):
 # =====================================================================
 # 자기소개서 (cover-letter.html) — 문항마다 하나의 글, 문단으로 구분
 # =====================================================================
-def letter_q(no, sid, title, question, guide_items, note='', after=''):
+def letter_q(no, sid, title, question, guide_items, note=''):
     guide = ''.join(f'<li>{g}</li>' for g in guide_items)
     note_html = f'<p class="todo-block__note">{note}</p>' if note else ''
     return f"""
@@ -562,7 +562,7 @@ def letter_q(no, sid, title, question, guide_items, note='', after=''):
               <ol class="guide">{guide}</ol>
               {note_html}
             </div>
-          </div>{after}
+          </div>
         </section>"""
 
 def page_letter():
@@ -582,8 +582,7 @@ def page_letter():
         '<b>문제 해결 사례</b> (가장 길게) — 문제 상황 → 가설 → 시도 → 원인 발견 → 해결과 결과 → 배운 점',
         '<b>협업 · AI 활용</b> — 사례 안에 녹이거나 짧게 덧붙이기. AI 결과를 어떻게 검증하고 판단했는지',
         '<b>약점과 보완 노력</b> — 짧게, 지금 하고 있는 노력까지',
-    ], after=f"""
-          <a class="lq__link" href="projects/pomunculus.html#work-1">관련 포트폴리오 보기 → {T('연결할 프로젝트 · 작업')}</a>""")
+    ])
 
     main = f"""
   <main id="top">
