@@ -193,23 +193,4 @@
   /* ---------- 인쇄 / PDF 저장 ---------- */
   var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
-
-  /* ---------- 이메일 복사 ---------- */
-  var toast = document.getElementById('toast');
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('is-show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { toast.classList.remove('is-show'); }, 1800);
-  }
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      if (!text) { showToast('이메일 주소를 먼저 채워 주세요'); return; }
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { showToast('복사했습니다'); });
-      }
-    });
-  });
 })();

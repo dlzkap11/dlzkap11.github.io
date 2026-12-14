@@ -302,8 +302,6 @@ ol, ul { padding: 0; list-style: none; }
 .profile > div { display: flex; align-items: center; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .profile dt { width: 52px; flex-shrink: 0; font-size: 14px; color: var(--ink-3); }
 .profile dd { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.copy-btn--light { border-color: var(--line); color: var(--ink-2); }
-.copy-btn--light:hover { color: var(--ink); border-color: var(--ink-3); }
 
 /* 증명사진 카드 */
 .photo {
@@ -505,11 +503,6 @@ ol, ul { padding: 0; list-style: none; }
 .footer__contact > div { display: flex; align-items: center; gap: 20px; padding: 8px 0; }
 .footer__contact dt { width: 48px; color: #7d828d; font-size: 14px; }
 .footer__contact dd { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
-.copy-btn {
-  height: 30px; padding: 0 12px; border-radius: 999px;
-  border: 1px solid #2c3038; background: transparent; color: #a9aeb8; font-size: 13px;
-}
-.copy-btn:hover { color: #fff; border-color: #6c717c; }
 .footer__links { display: flex; gap: 10px; flex-wrap: wrap; }
 .footer__links a {
   display: inline-flex; align-items: center; gap: 8px;
@@ -524,18 +517,6 @@ ol, ul { padding: 0; list-style: none; }
   font-size: 14px; color: #7d828d;
 }
 .to-top:hover { color: #fff; }
-
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed; left: 50%; bottom: 28px; z-index: 100;
-  transform: translate(-50%, 20px);
-  padding: 10px 18px; border-radius: 999px;
-  background: var(--ink); color: var(--bg);
-  font-size: 14px; font-weight: 600;
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease;
-}
-.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -828,7 +809,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
     --line: #cfcfcf; --line-strong: #111;
   }
   body { background: #fff; color: #111; font-size: 10.5pt; }
-  .nav, .footer, .quicknav, .side-toc, .letter-tools, .toast, .d-actions, .copy-btn, .lq__link, .lightbox, .d-banner__btns { display: none !important; }
+  .nav, .footer, .quicknav, .side-toc, .letter-tools, .d-actions, .lq__link, .lightbox, .d-banner__btns { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   * { box-shadow: none !important; }
   a { text-decoration: none; }

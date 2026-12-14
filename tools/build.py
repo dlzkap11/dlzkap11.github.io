@@ -97,7 +97,7 @@ def footer(root):
 
       <div class="footer__grid">
         <dl class="footer__contact">
-          <div><dt>이메일</dt><dd>{T('이메일 주소', sm=False, dark=True)} <button class="copy-btn" type="button" data-copy="" aria-label="이메일 복사">복사</button></dd></div>
+          <div><dt>이메일</dt><dd>{T('이메일 주소', sm=False, dark=True)}</dd></div>
           <div><dt>전화</dt><dd>{T('전화번호', sm=False, dark=True)}</dd></div>
         </dl>
         <ul class="footer__links">
@@ -113,7 +113,6 @@ def footer(root):
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="{root}assets/js/projects.js?v={asset_v('assets/js/projects.js')}"></script>
   <script src="{root}assets/js/main.js?v={asset_v('assets/js/main.js')}"></script>
 </body>
@@ -208,7 +207,7 @@ def page_index():
           </p>
 
           <dl class="profile reveal">
-            <div><dt>이메일</dt><dd>{T('이메일 주소')} <button class="copy-btn copy-btn--light" type="button" data-copy="" aria-label="이메일 복사">복사</button></dd></div>
+            <div><dt>이메일</dt><dd>{T('이메일 주소')}</dd></div>
             <div><dt>전화</dt><dd>{T('전화번호')}</dd></div>
           </dl>
 
