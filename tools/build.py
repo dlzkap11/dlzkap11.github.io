@@ -165,7 +165,7 @@ def page_index():
 
     skills = ''.join([
         skill_group('Engine', [
-            ('Unity 6', '두 프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
+            ('Unity 6', '프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
             ('에디터 확장', '인스펙터에서 포션 효과 조합', [('Pomunculus 01', P1 + '#work-1')]),
             ('물리 (Rigidbody · SphereCast)', '포물선 투척 · 착탄 오차 보정', [('Pomunculus 03', P1 + '#work-3')]),
             ('Tilemap · Rule Tile', '타일 기반 맵 구성', [('U.D.T.T 02', P2 + '#work-2')]),
