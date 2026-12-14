@@ -15,13 +15,17 @@ GitHub Pages로 배포되는 정적 포트폴리오 사이트입니다. 빌드 �
 ## 구조
 
 ```
-index.html              메인 (소개 · 일하는 방식 · 프로젝트 · 기술 · 경험 · 연락처)
+index.html              홈 (첫 화면 소개 + 연락처)
+about.html              About me (소개 · 일하는 방식 · 기술 · 경험)
+projects.html           프로젝트 목록 (팀/개인 필터)
 projects/project.html   프로젝트 상세 템플릿 (프로젝트마다 복사해서 사용)
 assets/css/style.css    전체 스타일 (라이트/다크 테마 변수 포함)
-assets/js/main.js       테마 전환, 메뉴, 스크롤 애니메이션, 프로젝트 필터
+assets/js/main.js       테마 전환, 스크롤 애니메이션, 목차 강조, 프로젝트 필터
 assets/fonts/pretendard Pretendard 폰트 (OFL)
 assets/img/             이미지·GIF를 넣을 폴더
 ```
+
+> 연락처(footer)와 상단 메뉴는 페이지마다 복사되어 있으므로, 수정할 때는 모든 HTML 파일에서 함께 바꿔 주세요.
 
 ## 내용 채우기
 

@@ -13,22 +13,6 @@
     });
   }
 
-  /* ---------- 모바일 메뉴 ---------- */
-  var menuBtn = document.getElementById('menuToggle');
-  var links = document.querySelector('.nav__links');
-  if (menuBtn && links) {
-    menuBtn.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    links.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        links.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
   /* ---------- 스크롤 시 내비게이션 테두리 ---------- */
   var nav = document.querySelector('.nav');
   function onScroll() {
