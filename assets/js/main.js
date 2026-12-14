@@ -121,6 +121,31 @@
     });
   });
 
+  /* ---------- 이미지 크게 보기 (프로젝트 상세) ---------- */
+  var zooms = document.querySelectorAll('[data-zoom]');
+  if (zooms.length) {
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<img alt="" /><p></p>';
+    document.body.appendChild(box);
+    var boxImg = box.querySelector('img'), boxCap = box.querySelector('p');
+    var close = function () { box.classList.remove('is-open'); };
+    zooms.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var img = a.querySelector('img');
+        boxImg.src = a.getAttribute('href');
+        boxImg.alt = img ? img.alt : '';
+        boxCap.textContent = img ? img.alt : '';
+        box.classList.add('is-open');
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
   /* ---------- 자기소개서: 글자 수 ---------- */
   var countables = document.querySelectorAll('[data-count]');
   if (countables.length) {

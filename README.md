@@ -15,19 +15,30 @@
 ## 구조
 
 ```
-index.html               About me — 메인 (인적사항 · 학력/교육 · 기술 · 일하는 방식)
-projects.html            프로젝트 목록
-cover-letter.html        자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
-projects/project-1.html  프로젝트 상세 (2, 3 동일 구조)
-assets/js/projects.js    프로젝트 목록 (이름 · 기간 · 한 줄 소개 · 썸네일 · 링크)
-assets/js/main.js        테마 전환, 스크롤 애니메이션, 목차 강조, 바로가기, 뒤로가기
-assets/css/style.css     전체 스타일 (라이트/다크 테마 변수 포함)
-assets/fonts/pretendard  Pretendard 폰트 (OFL)
-assets/img/              이미지·GIF를 넣을 폴더
+index.html                 About me — 메인 (인적사항 · 학력/교육 · 기술 · 일하는 방식)
+projects.html              프로젝트 목록 (최신순)
+cover-letter.html          자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
+projects/pomunculus.html   프로젝트 상세 — Pomunculus
+projects/udtt.html         프로젝트 상세 — U.D.T.T Tower Company
+projects/project-3.html    세 번째 프로젝트 자리 (채워야 할 내용)
+assets/js/projects.js      프로젝트 목록 (이름 · 기간 · 한 줄 소개 · 썸네일 · 링크)
+assets/js/main.js          테마 전환, 스크롤 애니메이션, 목차 강조, 바로가기, 뒤로가기, 이미지 크게 보기
+assets/css/style.css       전체 스타일 (라이트/다크 테마 변수 포함)
+assets/img/projects/       프로젝트 이미지 (프로젝트별 폴더)
+assets/pdf/                프로젝트별 포트폴리오 PDF
+assets/fonts/pretendard    Pretendard 폰트 (OFL)
 ```
 
 - `assets/js/projects.js` 한 곳만 고치면 **오른쪽 프로젝트 바로가기**(모든 페이지, 화면 폭 1400px 이상)와 **About me > 학력 · 교육 > 프로젝트 목록**에 함께 반영됩니다.
 - 상단 메뉴와 연락처(footer)는 페이지마다 들어 있으므로, 수정할 때는 모든 HTML 파일에서 함께 바꿔 주세요.
+
+## 프로젝트 페이지
+
+- 프로젝트 상세 페이지는 프로젝트별 포트폴리오 문서(md)를 웹 형식으로 옮긴 것입니다. 문장은 문서 그대로이고, 배치만 웹에 맞게 바꿨습니다.
+- 장마다 **기능 설명 → 구현 내용 → 기술 선택 이유 → 결과** 순서이고, 결과의 한계·다음 단계는 "Next patch" 상자로 묶었습니다.
+- 이미지는 클릭하면 크게 볼 수 있습니다.
+- **순서는 항상 최신순**입니다. 새 프로젝트는 `projects.js`, 프로젝트 목록, 상세 페이지의 이전/다음 링크에서 맨 앞에 넣어 주세요.
+- 상세 페이지의 `PDF로 보기`는 `assets/pdf/`의 프로젝트별 PDF를 엽니다.
 
 ## 자기소개서
 

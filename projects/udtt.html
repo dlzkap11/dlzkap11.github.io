@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U.D.T.T Tower Company | 포트폴리오</title>
+  <meta name="description" content="구현 다음의 불편까지 고민하는 게임 개발자 포트폴리오" />
+  <link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
+    (function () {
+      document.documentElement.classList.add('js');
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body data-root="../" data-page="detail" data-project="udtt">
+  <!--
+    ※ 편집 안내
+    - 보라색 점선 상자(class="todo", "todo-block", "ph-media")가 채워야 할 자리입니다.
+    - 내용을 채운 뒤에는 todo 관련 class를 지우고 일반 텍스트/이미지로 바꿔 주세요.
+    - 오른쪽 프로젝트 바로가기는 assets/js/projects.js 한 곳에서 관리합니다.
+  -->
+  <!-- ===== 상단 내비게이션 ===== -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo" aria-label="홈으로">
+        <span class="nav__mark">v1.1</span>
+        <span class="nav__name"><span class="todo todo--sm">이름</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="주요 메뉴">
+        <a href="../index.html">About me</a>
+        <a href="../projects.html" class="is-active" aria-current="page">프로젝트</a>
+        <a href="../cover-letter.html">자기소개서</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 뒤로가기 / Home -->
+    <div class="container d-actions">
+      <button class="btn btn--ghost btn--sm" type="button" data-back data-fallback="../projects.html">← 뒤로가기</button>
+      <a class="btn btn--ghost btn--sm" href="../index.html">⌂ Home</a>
+    </div>
+
+    <!-- 대표 배너 -->
+    <section class="container">
+      <div class="d-banner reveal">
+        <img class="d-banner__bg" src="../assets/img/projects/udtt/UDTT_InGameMap.webp" alt="" />
+        <div class="d-banner__inner">
+          <span class="d-banner__status">맵 에디터 · 맵 시스템 담당</span>
+          <h1 class="d-banner__title">U.D.T.T Tower Company</h1>
+          <p class="d-banner__summary">2D 협동 타워 디펜스. 1~4명이 타워를 구매·설치·합성해 공동 체력을 지키는 멀티플레이 게임</p>
+          <div class="d-banner__btns">
+            <a class="btn btn--light btn--sm" href="../assets/pdf/udtt.pdf" target="_blank" rel="noopener">PDF로 보기 ↗</a>
+            <a class="btn btn--glass btn--sm" href="#">GitHub <span class="todo todo--sm todo--dark">링크</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container d-layout">
+      <aside class="side-toc" aria-label="프로젝트 목차">
+        <p class="side-toc__title">목차</p>
+        <ol>
+          <li><a href="#overview">프로젝트 개요</a></li>
+          <li><a href="#work-1"><span class="toc-no">01</span>사용자 맵 에디터</a></li>
+          <li><a href="#work-2"><span class="toc-no">02</span>타일맵과 경로 탐색</a></li>
+          <li><a href="#work-3"><span class="toc-no">03</span>그 밖의 담당 기능</a></li>
+        </ol>
+      </aside>
+
+      <div class="d-content">
+        <!-- 프로젝트 개요 -->
+        <section class="d-sec" id="overview">
+          <h2 class="d-sec__title">프로젝트 개요</h2>
+          <dl class="facts facts--3 reveal">
+            <div><dt>기간</dt><dd>2026.10.07 – 2026.10.23</dd></div>
+            <div><dt>팀</dt><dd>프로그래밍 3인</dd></div>
+            <div><dt>환경</dt><dd>Unity 6 · C# · Photon PUN 2 · Firebase</dd></div>
+          </dl>
+          <div class="overview-rows reveal">
+            <div class="overview-row"><span class="overview-row__k">담당</span><div>맵 에디터 · 타일맵과 경로 탐색 · 맵 선택 동기화 · 계정·접속 · 로비와 방</div></div>
+            <div class="overview-row"><span class="overview-row__k">핵심 기술</span><ul class="tags"><li>맵 문자열 직렬화</li><li>A* 경로 탐색</li><li>방 속성 동기화</li></ul></div>
+            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="#">GitHub <span class="todo todo--sm">링크</span></a><a href="../assets/pdf/udtt.pdf" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
+          </div>
+          <div class="toc-cards reveal">
+            <a class="toc-card" href="#work-1">
+              <span class="toc-card__no">01</span>
+              <strong>사용자 맵 에디터</strong>
+              <span>맵 직렬화, 맵 검사, 방 속성 동기화</span>
+            </a>
+            <a class="toc-card" href="#work-2">
+              <span class="toc-card__no">02</span>
+              <strong>타일맵과 경로 탐색</strong>
+              <span>A* 경로 탐색, 팀원이 함께 쓰는 맵 정보</span>
+            </a>
+            <a class="toc-card" href="#work-3">
+              <span class="toc-card__no">03</span>
+              <strong>그 밖의 담당 기능</strong>
+              <span>계정·로그인, 로비와 방</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="d-sec" id="work-1">
+          <h2 class="d-sec__title"><span class="section__no">01</span>사용자 맵 에디터</h2>
+          <p class="d-sec__sub">직접 그린 맵으로 함께 플레이하기</p>
+          <div class="w-sub w-sub--feature"><h3 class="w-h">기능 설명</h3><p class="w-p">플레이어는 타일을 칠해 직접 맵을 만들고, 게시한 맵을 방에서 골라 함께 플레이한다. 그런데 길이 끊긴 맵이 게임에 들어오거나 플레이어마다 다른 맵이 열리면 게임이 성립하지 않는다. 그래서 <b>검사를 통과한 맵만 공개</b>하고, 방장이 고른 맵을 <b>모든 플레이어가 같은 내용으로 받게</b> 했다.</p>
+<div class="w-grid w-grid--2 reveal"><figure class="w-fig"><span class="w-fig__label">① 검사 실패</span><a class="w-img" href="../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" alt="맵 에디터에서 길이 끊긴 맵을 검사한 화면: 오른쪽 Map Info에 시작점 두 곳에서 도착점까지 길이 없다는 오류가 빨간 글씨로 나온다" loading="lazy" /></a><figcaption>시작점 두 곳 모두 도착점까지 길이 없어 오류가 난다</figcaption></figure><figure class="w-fig"><span class="w-fig__label">② 검사 통과</span><a class="w-img" href="../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" alt="같은 맵의 길을 도착점까지 이은 뒤 검사한 화면: Map Info에 &quot;OK! Map is valid.&quot;가 나온다" loading="lazy" /></a><figcaption>길을 이으면 검사를 통과하고 게시할 수 있다</figcaption></figure></div>
+<div class="w-grid w-grid--2 reveal"><figure class="w-fig"><span class="w-fig__label">③ 맵 선택</span><a class="w-img" href="../assets/img/projects/udtt/UDTT_MapSelect.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapSelect.webp" alt="방 화면의 맵 선택 드롭다운: Random, 기본 맵 Basic·Windmill과 함께 플레이어가 게시한 맵이 &quot;이름 (by 만든 사람)&quot; 형식으로 나온다" loading="lazy" /></a><figcaption>게시한 맵은 방의 맵 목록에 기본 맵과 함께 나온다</figcaption></figure><figure class="w-fig"><span class="w-fig__label">④ 실제 플레이</span><a class="w-img" href="../assets/img/projects/udtt/UDTT_UserMapPlay.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_UserMapPlay.webp" alt="에디터에서 만든 맵으로 실제 플레이하는 화면: 시작점 두 곳에서 나온 적들이 길을 따라 하나의 도착점으로 이동하고, 건설 칸에 타워가 설치되어 있다" loading="lazy" /></a><figcaption>에디터에서 만든 맵(시작점 2개)으로 실제 플레이한다</figcaption></figure></div></div>
+<div class="w-sub w-sub--impl"><h3 class="w-h">구현 내용</h3><p class="w-design reveal"><span class="w-design__k">설계</span><span>맵은 칸마다 글자 하나인 문자열로 저장한다. Firebase·방 속성·인게임이 모두 이 문자열 하나를 주고받는다.</span></p>
+<h4 class="w-h4">만들기: 그리기 → 검사 → 저장 · 게시</h4>
+<figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../assets/img/projects/udtt/UDTT_MapEditorFlow.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapEditorFlow.webp" alt="맵 에디터 흐름: ① 그리기 → ② 검사(게시할 때만) → ③ 문자열로 변환(칸당 1글자) → ④ 저장·게시. 저장은 내 맵 목록에 보관하고, 게시는 이름과 크기만 담아 공개 목록에 올린다" loading="lazy" /></a></figure>
+<ul class="w-list"><li><b>검사:</b> 시작점·도착점·건설 칸이 있는지, 시작점마다 도착점까지 길이 이어지는지 본다. 길 연결은 인게임과 같은 경로 탐색(2장)으로 확인한다.</li><li><b>저장과 게시:</b> 만들다 만 맵은 검사 없이 저장하고, 검사를 통과한 맵만 공개 목록에 올린다.</li></ul>
+<h4 class="w-h4">함께 플레이하기: 방에서 맵 고르기</h4>
+<figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../assets/img/projects/udtt/UDTT_MapSelectSync.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapSelectSync.webp" alt="맵 선택 동기화: 방장이 맵을 고르면 맵 Id와 칸 문자열을 방 속성에 기록하고, 모든 플레이어의 드롭다운이 같은 값으로 갱신된다. 게임을 시작하면 모두 같은 씬으로 이동해 칸 문자열로 맵을 만든다. 받아 오기나 검사가 실패하면 기록하지 않는다" loading="lazy" /></a></figure>
+<ul class="w-list"><li><b>방장이 방 속성에 기록한다:</b> 맵 Id와 칸 문자열을 방 속성에 넣으면, 모든 플레이어가 같은 값으로 같은 맵을 만든다.</li><li><b>실패하면 기록하지 않는다:</b> 받아 오기나 검사가 실패하면 방 속성을 바꾸지 않아, 이전 선택이 그대로 남는다.</li><li><b>무작위 맵은 반영을 확인하고 시작한다:</b> "Random"을 고른 채 시작하면 방장이 맵 하나를 뽑아 방 속성에 쓰고, 반영됐다는 알림을 받은 뒤에 씬을 넘긴다.</li></ul>
+<figure class="w-code reveal"><span class="w-code__lang">C#</span><pre><code><span class="c-com">// NetworkManager (발췌) — 무작위로 고른 맵이 방 속성에 반영된 뒤에 씬을 넘긴다</span>
+<span class="c-kw">public</span> <span class="c-kw">override</span> <span class="c-kw">void</span> <span class="c-type">OnRoomPropertiesUpdate</span>(<span class="c-type">Hashtable</span> changed)
+{
+    <span class="c-kw">if</span> (!isStarting || !<span class="c-type">PhotonNetwork</span>.<span class="c-type">IsMasterClient</span>) <span class="c-kw">return</span>;
+    <span class="c-kw">if</span> (changed.<span class="c-type">TryGetValue</span>(<span class="c-type">RoomProps</span>.<span class="c-type">MapIdKey</span>, <span class="c-kw">out</span> <span class="c-kw">object</span> v) &amp;&amp; v <span class="c-kw">is</span> <span class="c-kw">string</span> id &amp;&amp; id != <span class="c-type">RoomProps</span>.<span class="c-type">RandomId</span>)
+        <span class="c-type">PhotonNetwork</span>.<span class="c-type">LoadLevel</span>(<span class="c-str">&quot;GameScene&quot;</span>);
+}</code></pre></figure></div>
+<div class="w-sub w-sub--why"><h3 class="w-h">기술 선택 이유</h3><ul class="w-list"><li><b>문자열 하나로 저장한다.</b> 격자를 배열 그대로 Firebase에 넣으면 칸 하나하나가 따로 저장되고, 방 속성에 넣으려면 다시 변환해야 한다. 문자열 하나면 Firebase와 방 속성에 같은 값을 그대로 넣고, 한 번에 읽고 쓴다.</li><li><b>RPC 대신 방 속성을 쓴다.</b> 고른 맵은 "지금 선택된 값" 하나만 있으면 되는 상태라, 한 번 보내고 끝나는 RPC보다 서버에 남는 방 속성이 맞다. 대기 중에 방에 들어온 플레이어도, 씬이 바뀐 뒤의 게임 씬도 같은 값을 바로 읽는다.</li><li><b>반영을 기다린다.</b> 뽑은 맵을 쓰자마자 씬을 넘기면, 게임 씬이 아직 이전 값(Random)을 읽을 수 있다.</li></ul></div>
+<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>길이 끊긴 맵은 게임에 들어가지 않는다.</b> 게시할 때와 방장이 맵을 고를 때 두 번 검사한다.</li><li><b>플레이어가 만든 맵으로 모두가 같은 맵에서 플레이한다.</b></li></ul>
+<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Next patch</span><h4>한계와 다음 단계</h4></header><ul class="nx-list"><li><span class="nx-tag">한계</span><div>불러오기는 가장 최근에 저장한 맵 하나만 연다. 목록에서 고르는 화면은 만들지 못했다.</div></li><li><span class="nx-tag">한계</span><div>검사는 길이 이어졌는지만 본다. 게시 전에 만든 사람이 직접 클리어해야 공개되게 했다면, 유저 맵의 최소한의 품질을 보장할 수 있었다.</div></li></ul></aside></div>
+        </section>
+
+        <section class="d-sec" id="work-2">
+          <h2 class="d-sec__title"><span class="section__no">02</span>타일맵과 경로 탐색</h2>
+          <p class="d-sec__sub">팀원이 바로 쓰는 맵 만들기</p>
+          <div class="w-sub w-sub--feature"><h3 class="w-h">기능 설명</h3><p class="w-p">적은 시작점에서 도착점까지 길을 따라 움직이고, 타워는 건설 칸에만 지을 수 있다. 적·타워·카메라를 맡은 팀원들이 모두 맵 정보를 써야 했다. 그래서 칸의 종류를 타일 데이터로 정하고, 경로와 칸 종류를 물어볼 수 있는 함수를 <code>MapManager</code>에 모았다.</p>
+<figure class="w-fig w-fig--single reveal"><a class="w-img" href="../assets/img/projects/udtt/UDTT_InGameMap.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_InGameMap.webp" alt="게임 화면: 적이 길을 따라 이동하고, 렌치 표시가 있는 건설 칸에 타워가 설치되어 있다" loading="lazy" /></a><figcaption>길을 따라 오는 적과 건설 칸(렌치 표시)에 지은 타워.</figcaption></figure></div>
+<div class="w-sub w-sub--impl"><h3 class="w-h">구현 내용</h3><p class="w-design reveal"><span class="w-design__k">설계</span><span>보이는 타일과 규칙 타일을 나누고, 규칙 타일로 격자와 경로를 만든다.</span></p>
+<figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../assets/img/projects/udtt/UDTT_MapPathfinding.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapPathfinding.webp" alt="타일맵과 경로 탐색: 왼쪽은 시작점·길·건설 칸·도착점·막힌 칸으로 이뤄진 격자와, 꺾이는 지점 4개만 남긴 경로(칸 13개 → 지점 4개). 오른쪽은 타일맵 → 격자 → A* 경로 탐색 → 꺾이는 지점만 남김 → MapManager 순서" loading="lazy" /></a></figure>
+<ul class="w-list"><li><b>칸 종류는 타일에 둔다:</b> 규칙 타일맵의 타일마다 길·건설 칸 같은 종류를 갖는다.</li><li><b>경로는 꺾이는 지점만 남긴다:</b> A*로 찾은 경로에서 방향이 바뀌는 칸만 남기고 번호를 붙인다. 적을 만들 때는 이 번호만 보낸다.</li><li><b>팀원은 <code>MapManager</code>에 묻는다:</b> 적은 경로 번호로 경로를, 타워는 칸 좌표로 칸 종류를 받는다.</li></ul></div>
+<div class="w-sub w-sub--why"><h3 class="w-h">기술 선택 이유</h3><ul class="w-list"><li><b>A*로 경로를 찾는다.</b> 모든 길의 비용이 같아 칸마다 비용을 따지는 다익스트라는 필요 없고, BFS는 같은 최단 경로를 찾지만 사방으로 넓게 탐색한다. A*는 도착점까지의 거리(맨해튼 거리)로 도착점 쪽부터 탐색해 확인하는 칸이 적다.</li><li><b>규칙 타일맵과 그림 타일맵을 나눈다.</b> 하나로 쓰면 그림 타일마다 길·건설 칸 같은 종류를 붙여야 하고, 모서리·이음매처럼 그림이 여러 장인 길은 그림마다 종류를 맞춰야 한다. 나눠 두면 규칙은 5종류 타일로만 판단하고, 그림은 룰 타일이 주변 칸에 맞춰 알아서 고른다.</li></ul></div>
+<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>적·스테이지·타워·카메라가 모두 <code>MapManager</code> 하나에서 맵 정보를 받는다.</b></li><li><b>시작점이 여러 개인 맵도 지원한다.</b> 적이 여러 방향에서 들어온다.</li></ul>
+<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Next patch</span><h4>한계와 다음 단계</h4></header><ul class="nx-list"><li><span class="nx-tag nx-tag--next">다음 단계</span><div>작업을 정리하면서, 타워 디펜스에서는 최단 경로가 좋은 경로가 아니라는 것을 알게 됐다. 맵을 그린 사람이 길을 돌아가게 만들어도 A*는 지름길을 고른다.<ul><li>"직진하다가 막히면 꺾는다"처럼 길을 따라가면 그린 길이 곧 적의 경로가 된다. 다만 갈림길에서 꺾는 방향과 같은 길을 계속 도는 맵을 막는 규칙이 함께 필요하다.</li></ul></div></li></ul><figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../assets/img/projects/udtt/UDTT_PathCompare.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_PathCompare.webp" alt="같은 맵, 다른 경로: 왼쪽 A*는 교차로에서 바로 내려가 고리를 건너뛰어 9칸만 지난다. 오른쪽 길 따라가기는 고리를 한 바퀴 돈 뒤 교차로로 돌아와 내려가 27칸을 지나, 그린 길이 그대로 적의 경로가 된다" loading="lazy" /></a></figure></aside></div>
+        </section>
+
+        <section class="d-sec" id="work-3">
+          <h2 class="d-sec__title"><span class="section__no">03</span>그 밖의 담당 기능</h2>
+          
+          <div class="w-table reveal"><table><thead><tr><th>기능</th><th>내용</th></tr></thead><tbody><tr><td>회원가입 · 로그인</td><td>Firebase Authentication으로 이메일 가입·로그인·이메일 인증, 닉네임 중복 확인</td></tr><tr><td>접속</td><td>로그인한 Firebase UID를 Photon 사용자 Id로 써서 접속하고 로비에 들어간다</td></tr><tr><td>방 만들기 · 입장</td><td>방 목록, 비밀방, 잠기지 않은 방에만 들어가는 랜덤 입장</td></tr><tr><td>준비 · 시작</td><td>준비 상태를 플레이어 속성으로 공유하고, 모두 준비되면 방장만 시작할 수 있다</td></tr><tr><td>싱글 플레이</td><td>Photon 오프라인 모드로 방을 만들어, 멀티와 같은 게임 코드를 쓴다</td></tr></tbody></table></div>
+        </section>
+
+        <nav class="d-pager" aria-label="다른 프로젝트">
+          <a href="../projects/pomunculus.html" class="d-pager__item"><small>← 더 최근 프로젝트</small>Pomunculus</a>
+          <a href="../projects/project-3.html" class="d-pager__item d-pager__item--next"><small>이전 프로젝트 →</small><span class="todo todo--sm">프로젝트 이름</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== CONTACT / FOOTER ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p class="footer__kicker">Contact</p>
+
+      <div class="footer__grid">
+        <dl class="footer__contact">
+          <div><dt>이메일</dt><dd><span class="todo todo--dark">이메일 주소</span> <button class="copy-btn" type="button" data-copy="" aria-label="이메일 복사">복사</button></dd></div>
+          <div><dt>전화</dt><dd><span class="todo todo--dark">전화번호</span></dd></div>
+        </dl>
+        <ul class="footer__links">
+          <li><a href="#">GitHub <span class="todo todo--sm todo--dark">링크</span></a></li>
+          <li><a href="#">블로그 <span class="todo todo--sm todo--dark">링크</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 <span class="todo todo--sm todo--dark">이름</span></span>
+        <a href="#top" class="to-top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/projects.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
