@@ -6,15 +6,24 @@
     python3 tools/build.py . projects        프로젝트 목록 · 상세 · projects.js만
     python3 tools/build.py . about letter    About me, 자기소개서만
 
+CSS · JS를 고친 뒤에는 전체를 다시 만들어야 모든 페이지의 버전 표시(?v=)가 바뀝니다.
 주의: 다시 만든 페이지는 HTML을 직접 고친 내용이 덮어써집니다.
       HTML에서 직접 채운 페이지는 이 스크립트의 같은 자리도 함께 고치거나, 그 페이지는 빼고 실행하세요.
 필요: Python 3, Pillow (pip install pillow)"""
-import sys, os, re, html
+import sys, os, re, html, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdpage
 
 OUT = sys.argv[1]
 ONLY = set(sys.argv[2:]) or {'about', 'projects', 'letter'}
+
+def asset_v(rel):
+    """파일 내용으로 만든 버전 표시. 파일이 바뀌면 주소가 바뀌어 브라우저가 옛 캐시를 쓰지 않는다."""
+    if rel.endswith('projects.js'):
+        data = write_projects_js().encode('utf-8')
+    else:
+        data = open(os.path.join(OUT, rel), 'rb').read()
+    return hashlib.md5(data).hexdigest()[:8]
 
 def T(text, sm=True, dark=False):
     cls = 'todo' + (' todo--sm' if sm else '') + (' todo--dark' if dark else '')
@@ -29,7 +38,7 @@ def head(title, root):
   <title>{title}</title>
   <meta name="description" content="구현 다음의 불편까지 고민하는 게임 개발자 포트폴리오" />
   <link rel="stylesheet" href="{root}assets/fonts/pretendard/pretendard.css" />
-  <link rel="stylesheet" href="{root}assets/css/style.css" />
+  <link rel="stylesheet" href="{root}assets/css/style.css?v={asset_v('assets/css/style.css')}" />
   <script>
     // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
     (function () {{
@@ -105,8 +114,8 @@ def footer(root):
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="{root}assets/js/projects.js"></script>
-  <script src="{root}assets/js/main.js"></script>
+  <script src="{root}assets/js/projects.js?v={asset_v('assets/js/projects.js')}"></script>
+  <script src="{root}assets/js/main.js?v={asset_v('assets/js/main.js')}"></script>
 </body>
 </html>
 '''
@@ -156,24 +165,24 @@ def page_index():
 
     skills = ''.join([
         skill_group('Engine', [
-            ('Unity 6', '두 프로젝트의 클라이언트 개발. 플레이어 조작 · 포션 시스템, 맵 에디터 · 맵 시스템을 만들었습니다.', [('Pomunculus', P1), ('U.D.T.T', P2)]),
-            ('에디터 확장', '인스펙터에서 포션 효과를 골라 조합하는 [효과 추가] 메뉴를 만들어, 포션 52종 중 51종을 코드 수정 없이 완성했습니다.', [('Pomunculus 01', P1 + '#work-1')]),
-            ('물리 (Rigidbody · SphereCast)', '포물선 투척과 조준선. 조준선과 실제 착탄 지점의 오차를 원인별로 보정했습니다.', [('Pomunculus 03', P1 + '#work-3')]),
-            ('Tilemap · Rule Tile', '규칙 타일맵과 그림 타일맵을 나눠, 칸 종류는 규칙 타일로 판단하고 그림은 룰 타일이 고르게 했습니다.', [('U.D.T.T 02', P2 + '#work-2')]),
+            ('Unity 6', '두 프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
+            ('에디터 확장', '인스펙터에서 포션 효과 조합', [('Pomunculus 01', P1 + '#work-1')]),
+            ('물리 (Rigidbody · SphereCast)', '포물선 투척 · 착탄 오차 보정', [('Pomunculus 03', P1 + '#work-3')]),
+            ('Tilemap · Rule Tile', '타일 기반 맵 구성', [('U.D.T.T 02', P2 + '#work-2')]),
         ]),
         skill_group('Language · Design', [
-            ('C#', '추상 클래스와 SerializeReference로, 효과를 클래스 하나씩 추가하는 포션 효과 구조를 만들었습니다.', [('Pomunculus 01', P1 + '#work-1')]),
-            ('제네릭 FSM', '플레이어 6개 상태를 상태 머신으로 나누고, 그 위에 선입력과 후딜레이 캔슬을 얹었습니다.', [('Pomunculus 02', P1 + '#work-2')]),
-            ('MVP 패턴', '플레이어와 HUD를 분리해, UI를 고치거나 추가해도 플레이어 코드는 그대로 두게 했습니다.', [('Pomunculus 04', P1 + '#work-4')]),
-            ('A* 경로 탐색', '시작점에서 도착점까지 경로를 찾고, 꺾이는 지점만 남겨 적 이동에 썼습니다.', [('U.D.T.T 02', P2 + '#work-2')]),
+            ('C#', '추상 클래스 · SerializeReference 기반 효과 구조', [('Pomunculus 01', P1 + '#work-1')]),
+            ('제네릭 FSM', '플레이어 상태 · 선입력 · 캔슬', [('Pomunculus 02', P1 + '#work-2')]),
+            ('MVP 패턴', '플레이어와 HUD 분리', [('Pomunculus 04', P1 + '#work-4')]),
+            ('A* 경로 탐색', '적 이동 경로 탐색', [('U.D.T.T 02', P2 + '#work-2')]),
         ]),
         skill_group('Network · Backend', [
-            ('Photon PUN 2', '방장이 고른 맵을 방 속성으로 모든 플레이어에게 맞추고, 투사체는 발사 값만 보내 각 화면이 같은 궤적을 계산하게 했습니다.', [('U.D.T.T 01', P2 + '#work-1'), ('Pomunculus 03', P1 + '#work-3')]),
-            ('Firebase', 'Authentication으로 이메일 가입 · 로그인 · 인증을 만들고, 유저가 만든 맵을 문자열로 저장 · 게시했습니다.', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
+            ('Photon PUN 2', '맵 선택 · 투사체 동기화', [('U.D.T.T 01', P2 + '#work-1'), ('Pomunculus 03', P1 + '#work-3')]),
+            ('Firebase', '회원가입 · 로그인, 유저 맵 저장', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
         ]),
         skill_group('Tools · Collaboration', [
-            (T('도구 (예: Git)'), T('어떻게 썼는지 한 줄'), []),
-            (T('도구'), T('어떻게 썼는지 한 줄'), []),
+            (T('도구 (예: Git)'), T('짧은 설명'), []),
+            (T('도구'), T('짧은 설명'), []),
         ]),
     ])
 
@@ -271,7 +280,6 @@ def page_index():
           <div class="section__head reveal">
             <span class="section__no">03</span>
             <h2 class="section__title">기술</h2>
-            <p class="section__desc">써 본 것보다, 써서 무엇을 해결했는지를 함께 적습니다.</p>
           </div>
           <div class="skills">{skills}
           </div>

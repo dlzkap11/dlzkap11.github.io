@@ -6,7 +6,7 @@
   <title>About me | 구현 다음의 불편까지 고민하는 개발자</title>
   <meta name="description" content="구현 다음의 불편까지 고민하는 게임 개발자 포트폴리오" />
   <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=43fb3eac" />
   <script>
     // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
     (function () {
@@ -160,7 +160,6 @@
           <div class="section__head reveal">
             <span class="section__no">03</span>
             <h2 class="section__title">기술</h2>
-            <p class="section__desc">써 본 것보다, 써서 무엇을 해결했는지를 함께 적습니다.</p>
           </div>
           <div class="skills">
             <div class="skill-group reveal">
@@ -168,19 +167,19 @@
               <ul>
                 <li>
                   <div class="skill__top"><strong class="skill__name">Unity 6</strong><span class="skill__where"><a href="projects/pomunculus.html">Pomunculus</a><a href="projects/udtt.html">U.D.T.T</a></span></div>
-                  <p class="skill__use">두 프로젝트의 클라이언트 개발. 플레이어 조작 · 포션 시스템, 맵 에디터 · 맵 시스템을 만들었습니다.</p>
+                  <p class="skill__use">두 프로젝트 클라이언트 개발</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">에디터 확장</strong><span class="skill__where"><a href="projects/pomunculus.html#work-1">Pomunculus 01</a></span></div>
-                  <p class="skill__use">인스펙터에서 포션 효과를 골라 조합하는 [효과 추가] 메뉴를 만들어, 포션 52종 중 51종을 코드 수정 없이 완성했습니다.</p>
+                  <p class="skill__use">인스펙터에서 포션 효과 조합</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">물리 (Rigidbody · SphereCast)</strong><span class="skill__where"><a href="projects/pomunculus.html#work-3">Pomunculus 03</a></span></div>
-                  <p class="skill__use">포물선 투척과 조준선. 조준선과 실제 착탄 지점의 오차를 원인별로 보정했습니다.</p>
+                  <p class="skill__use">포물선 투척 · 착탄 오차 보정</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">Tilemap · Rule Tile</strong><span class="skill__where"><a href="projects/udtt.html#work-2">U.D.T.T 02</a></span></div>
-                  <p class="skill__use">규칙 타일맵과 그림 타일맵을 나눠, 칸 종류는 규칙 타일로 판단하고 그림은 룰 타일이 고르게 했습니다.</p>
+                  <p class="skill__use">타일 기반 맵 구성</p>
                 </li>
               </ul>
             </div>
@@ -189,19 +188,19 @@
               <ul>
                 <li>
                   <div class="skill__top"><strong class="skill__name">C#</strong><span class="skill__where"><a href="projects/pomunculus.html#work-1">Pomunculus 01</a></span></div>
-                  <p class="skill__use">추상 클래스와 SerializeReference로, 효과를 클래스 하나씩 추가하는 포션 효과 구조를 만들었습니다.</p>
+                  <p class="skill__use">추상 클래스 · SerializeReference 기반 효과 구조</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">제네릭 FSM</strong><span class="skill__where"><a href="projects/pomunculus.html#work-2">Pomunculus 02</a></span></div>
-                  <p class="skill__use">플레이어 6개 상태를 상태 머신으로 나누고, 그 위에 선입력과 후딜레이 캔슬을 얹었습니다.</p>
+                  <p class="skill__use">플레이어 상태 · 선입력 · 캔슬</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">MVP 패턴</strong><span class="skill__where"><a href="projects/pomunculus.html#work-4">Pomunculus 04</a></span></div>
-                  <p class="skill__use">플레이어와 HUD를 분리해, UI를 고치거나 추가해도 플레이어 코드는 그대로 두게 했습니다.</p>
+                  <p class="skill__use">플레이어와 HUD 분리</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">A* 경로 탐색</strong><span class="skill__where"><a href="projects/udtt.html#work-2">U.D.T.T 02</a></span></div>
-                  <p class="skill__use">시작점에서 도착점까지 경로를 찾고, 꺾이는 지점만 남겨 적 이동에 썼습니다.</p>
+                  <p class="skill__use">적 이동 경로 탐색</p>
                 </li>
               </ul>
             </div>
@@ -210,11 +209,11 @@
               <ul>
                 <li>
                   <div class="skill__top"><strong class="skill__name">Photon PUN 2</strong><span class="skill__where"><a href="projects/udtt.html#work-1">U.D.T.T 01</a><a href="projects/pomunculus.html#work-3">Pomunculus 03</a></span></div>
-                  <p class="skill__use">방장이 고른 맵을 방 속성으로 모든 플레이어에게 맞추고, 투사체는 발사 값만 보내 각 화면이 같은 궤적을 계산하게 했습니다.</p>
+                  <p class="skill__use">맵 선택 · 투사체 동기화</p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name">Firebase</strong><span class="skill__where"><a href="projects/udtt.html#work-1">U.D.T.T 01</a><a href="projects/udtt.html#work-3">U.D.T.T 03</a></span></div>
-                  <p class="skill__use">Authentication으로 이메일 가입 · 로그인 · 인증을 만들고, 유저가 만든 맵을 문자열로 저장 · 게시했습니다.</p>
+                  <p class="skill__use">회원가입 · 로그인, 유저 맵 저장</p>
                 </li>
               </ul>
             </div>
@@ -223,11 +222,11 @@
               <ul>
                 <li>
                   <div class="skill__top"><strong class="skill__name"><span class="todo todo--sm">도구 (예: Git)</span></strong><span class="skill__where"></span></div>
-                  <p class="skill__use"><span class="todo todo--sm">어떻게 썼는지 한 줄</span></p>
+                  <p class="skill__use"><span class="todo todo--sm">짧은 설명</span></p>
                 </li>
                 <li>
                   <div class="skill__top"><strong class="skill__name"><span class="todo todo--sm">도구</span></strong><span class="skill__where"></span></div>
-                  <p class="skill__use"><span class="todo todo--sm">어떻게 썼는지 한 줄</span></p>
+                  <p class="skill__use"><span class="todo todo--sm">짧은 설명</span></p>
                 </li>
               </ul>
             </div>
@@ -262,7 +261,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/projects.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js?v=dfa8bbdb"></script>
+  <script src="assets/js/main.js?v=925de9f8"></script>
 </body>
 </html>
