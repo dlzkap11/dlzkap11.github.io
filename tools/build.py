@@ -545,7 +545,7 @@ def page_detail_placeholder(k):
 # =====================================================================
 # 자기소개서 (cover-letter.html) — 문항마다 하나의 글, 문단으로 구분
 # =====================================================================
-def letter_q(no, sid, title, question, guide_items, note=''):
+def letter_q(no, sid, title, guide_items, note=''):
     guide = ''.join(f'<li>{g}</li>' for g in guide_items)
     note_html = f'<p class="todo-block__note">{note}</p>' if note else ''
     return f"""
@@ -554,7 +554,6 @@ def letter_q(no, sid, title, question, guide_items, note=''):
             <h2 class="lq__title"><span class="lq__no">{no}</span>{title}</h2>
             <span class="count" aria-live="polite"></span>
           </header>
-          <p class="lq__question">{question}</p>
           <div class="lq__body essay__body">
             <p class="lq__subtitle">{T('[소제목] 이 글을 한 줄로 요약하는 제목', sm=False)}</p>
             <div class="todo-block">
@@ -565,7 +564,7 @@ def letter_q(no, sid, title, question, guide_items, note=''):
           </div>
         </section>"""
 
-def letter_essay(no, sid, title, question, blocks, subtitle=''):
+def letter_essay(no, sid, title, blocks, subtitle=''):
     """작성한 문항: 문단 소제목(h3)과 문단(p)으로 이뤄진 글."""
     sub = f'\n            <p class="lq__subtitle">{subtitle}</p>' if subtitle else ''
     body = ''.join(f'\n            <h3 class="lq__h">{h}</h3>' + ''.join(f'\n            <p>{para}</p>' for para in paras) for h, paras in blocks)
@@ -575,7 +574,6 @@ def letter_essay(no, sid, title, question, blocks, subtitle=''):
             <h2 class="lq__title"><span class="lq__no">{no}</span>{title}</h2>
             <span class="count" aria-live="polite"></span>
           </header>
-          <p class="lq__question">{question}</p>
           <div class="lq__body essay__body">{sub}{body}
           </div>
         </section>"""
@@ -608,14 +606,14 @@ LETTER_COMPETENCY = [
 
 def page_letter():
     root = ''
-    q1 = letter_essay('01', 'intro-me', '자기소개', '나는 어떤 개발자인가', LETTER_INTRO,
+    q1 = letter_essay('01', 'intro-me', '자기소개', LETTER_INTRO,
                       subtitle='구현 다음의 불편까지 고민하는 개발자')
-    q2 = letter_q('02', 'motivation', '지원동기', '왜 이런 회사인가', [
+    q2 = letter_q('02', 'motivation', '지원동기', [
         '<b>이런 회사를 찾는 이유</b> — 좋아하는 게임·장르, 공감하는 개발 방식 등 구체적인 근거',
         '<b>기여할 수 있는 지점</b> — 내 강점이 팀의 어떤 일에 쓰일 수 있는지',
         '<b>입사 후 포부</b> — 단기적으로 적응하고 기여할 것 → 장기적으로 성장할 방향',
     ], note='공개 사이트이므로 회사 이름 없이 일반형으로 씁니다.')
-    q3 = letter_essay('03', 'competency', '개발자로서의 역량', '무엇을 할 수 있는가', LETTER_COMPETENCY)
+    q3 = letter_essay('03', 'competency', '개발자로서의 역량', LETTER_COMPETENCY)
 
     main = f"""
   <main id="top">
