@@ -60,6 +60,11 @@ def body_open(root, page, project_id=''):
     - 오른쪽 프로젝트 바로가기는 assets/js/projects.js 한 곳에서 관리합니다.
   -->'''
 
+# 인적사항 (공통)
+NAME = '권민수'
+EMAIL = 'dlzkap11@gmail.com'
+GITHUB = 'https://github.com/dlzkap11'
+
 def nav(root, active):
     def link(href, label, key):
         cur = ' class="is-active" aria-current="page"' if key == active else ''
@@ -70,7 +75,7 @@ def nav(root, active):
     <div class="nav__inner container">
       <a href="{root}index.html" class="nav__logo" aria-label="홈으로">
         <span class="nav__mark">v1.1</span>
-        <span class="nav__name">{T('이름')}</span>
+        <span class="nav__name">{NAME}</span>
       </a>
 
       <nav class="nav__links" aria-label="주요 메뉴">
@@ -97,18 +102,17 @@ def footer(root):
 
       <div class="footer__grid">
         <dl class="footer__contact">
-          <div><dt>이메일</dt><dd>{T('이메일 주소', sm=False, dark=True)}</dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
           <div><dt>전화</dt><dd>{T('전화번호', sm=False, dark=True)}</dd></div>
         </dl>
         <ul class="footer__links">
-          <li><a href="#">GitHub {T('링크', dark=True)}</a></li>
-          <li><a href="#">블로그 {T('링크', dark=True)}</a></li>
+          <li><a href="{GITHUB}" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </div>
 
       <div class="footer__bottom">
         <div class="footer__credit">
-          <span>© 2026 {T('이름', dark=True)}</span>
+          <span>© 2026 {NAME}</span>
           <span class="footer__made">이 사이트는 Claude Code와 함께 만들었습니다.</span>
         </div>
         <a href="#top" class="to-top">맨 위로 ↑</a>
@@ -123,26 +127,24 @@ def footer(root):
 '''
 
 GITHUB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .4 1 .2 1.9.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
-BLOG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2"/></svg>'
 
 # =====================================================================
 # About me (index.html)
 # =====================================================================
 def page_index():
     root = ''
-    # 학력 · 교육: 한 카드에 함께. (구분, 이름, 설명)
+    # 학력 · 교육: 한 카드에 함께. (기간, 구분, 이름, 설명)
     edu_rows = ''.join(f'''
               <li class="edu__item">
-                <span class="edu__date">{T('YYYY.MM – YYYY.MM')}</span>
+                <span class="edu__date">{date}</span>
                 <div class="edu__body">
                   <span class="edu__kind">{kind}</span>
-                  <strong>{T(name)}</strong>
-                  <p>{T(desc)}</p>
+                  <strong>{name}</strong>
+                  <p>{desc}</p>
                 </div>
-              </li>''' for kind, name, desc in [
-        ('학력', '학교 이름 · 전공', '졸업 / 재학 상태'),
-        ('교육', '교육 과정 이름', '기관 · 무엇을 배웠는지 한 줄'),
-        ('교육', '교육 과정 이름', '기관 · 무엇을 배웠는지 한 줄'),
+              </li>''' for date, kind, name, desc in [
+        ('2017.03 – 2024.08', '학력', '청운대학교 · 컴퓨터공학', '졸업'),
+        ('2026.06 – 2026.12', '교육', 'Unity 부트캠프', '디벨로켓 게임 아카데미 · 수료 예정'),
     ])
 
     # 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
@@ -201,20 +203,19 @@ def page_index():
             <span class="line">고민하는 개발자</span>
           </h1>
 
-          <p class="hero__who reveal">{T('이름', sm=False)} <span class="hero__role">/ 게임 개발자</span></p>
+          <p class="hero__who reveal">{NAME} <span class="hero__role">/ 게임 개발자</span></p>
           <p class="hero__lead reveal">
             기능이 동작하는 것에서 멈추지 않고,<br />
             그 기능을 <strong>쓰는 사람</strong>이 어디서 멈칫하는지까지 봅니다.
           </p>
 
           <dl class="profile reveal">
-            <div><dt>이메일</dt><dd>{T('이메일 주소')}</dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
             <div><dt>전화</dt><dd>{T('전화번호')}</dd></div>
           </dl>
 
           <ul class="link-row reveal" aria-label="외부 링크">
-            <li><a class="chip-link" href="#">{GITHUB_SVG}GitHub {T('링크')}</a></li>
-            <li><a class="chip-link" href="#">{BLOG_SVG}블로그 {T('링크')}</a></li>
+            <li><a class="chip-link" href="{GITHUB}" target="_blank" rel="noopener">{GITHUB_SVG}GitHub</a></li>
             <li><a class="chip-link chip-link--dark" href="cover-letter.html">자기소개서 읽기 →</a></li>
           </ul>
         </div>
@@ -224,7 +225,7 @@ def page_index():
           <span class="photo__sticker">v1.1</span>
           <div class="ph-media ph-media--portrait" data-label="증명사진 (3:4)"></div>
           <figcaption>
-            <strong>{T('이름')}</strong>
+            <strong>{NAME}</strong>
             <span>GAME DEVELOPER</span>
           </figcaption>
         </figure>
@@ -294,10 +295,13 @@ mdpage.IMG_DIR = os.path.join(OUT, 'assets/img/projects')
 PROJECTS = [
     dict(slug='pomunculus', md='pomunculus.md',
          thumb='Thumbnail', banner='PotionEffects_DelayedBurst_Gathered',
+         github='https://github.com/dlzkap11/Pomunculus',
+         itch='https://devel-rocket.itch.io/pomunculus',
          metrics={1: [('51 / 52종', '코드 수정 없이 데이터로 완성한 포션')],
                   3: [('12.7~20.9cm → 0.5cm', '평지 10m 착탄 오차 (빈 병, 각 5회 측정)')]}),
     dict(slug='udtt', md='udtt.md',
          thumb='UDTT_InGameMap', banner='UDTT_InGameMap',
+         github='https://github.com/dlzkap11/DEVELROCKET_NETWORK_TeamProject',
          metrics={}),
     None,  # 세 번째 프로젝트 자리 (projects/project-3.html)
 ]
@@ -451,6 +455,9 @@ def detail_shell(k, title, banner_html, toc_items, content):
 def page_detail(k):
     pr = PROJECTS[k]; d = pr['doc']; o = d['overview']; root = '../'
     ctx = mdpage.Ctx(pr['slug'], root)
+    itch = pr.get('itch')
+    itch_btn = f'\n            <a class="btn btn--glass btn--sm" href="{itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>' if itch else ''
+    itch_link = f'<a href="{itch}" target="_blank" rel="noopener">itch.io ↗</a>' if itch else ''
     banner = f'''<div class="d-banner reveal">
         <img class="d-banner__bg" src="{root}{p_img(pr, pr['banner'])}" alt="" />
         <div class="d-banner__inner">
@@ -459,7 +466,7 @@ def page_detail(k):
           <p class="d-banner__summary">{mdpage.inline(o.get('게임', ''))}</p>
           <div class="d-banner__btns">
             <a class="btn btn--light btn--sm" href="{root}{pr['pdf']}" target="_blank" rel="noopener">PDF로 보기 ↗</a>
-            <a class="btn btn--glass btn--sm" href="#">{GH_TODO(dark=True)}</a>
+            <a class="btn btn--glass btn--sm" href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_btn}
           </div>
         </div>
       </div>'''
@@ -482,7 +489,7 @@ def page_detail(k):
           <div class="overview-rows reveal">
             <div class="overview-row"><span class="overview-row__k">담당</span><div>{mdpage.inline(o.get('담당', ''))}</div></div>
             <div class="overview-row"><span class="overview-row__k">핵심 기술</span><ul class="tags">{tech}</ul></div>
-            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="#">{GH_TODO()}</a><a href="{root}{pr['pdf']}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
+            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_link}<a href="{root}{pr['pdf']}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
           </div>
           <div class="toc-cards reveal">{toc_cards}
           </div>
