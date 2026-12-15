@@ -149,12 +149,12 @@
   /* ---------- 자기소개서: 글자 수 ---------- */
   var countables = document.querySelectorAll('[data-count]');
   if (countables.length) {
-    // '채워야 할 내용' 표시는 빼고, 실제로 쓴 글만 셉니다.
+    // '채워야 할 내용' 표시와 소제목은 빼고, 본문만 셉니다.
     var measure = function (el) {
       var text = '';
       el.querySelectorAll('.essay__body').forEach(function (body) {
         var clone = body.cloneNode(true);
-        clone.querySelectorAll('.todo, .todo-block, .count').forEach(function (n) { n.remove(); });
+        clone.querySelectorAll('.todo, .todo-block, .count, .lq__subtitle, .lq__h').forEach(function (n) { n.remove(); });
         text += ' ' + clone.textContent;
       });
       return {
