@@ -776,7 +776,6 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
 .lq + .lq { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
 .lq__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .lq__title { display: flex; align-items: baseline; gap: 12px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
-.lq__no { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
 .lq__body { margin-top: 28px; max-width: 760px; }
 .lq__subtitle { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.5; margin-bottom: 18px; }
 .lq__body > p:not(.lq__subtitle) { font-size: 17px; line-height: 1.9; }

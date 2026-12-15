@@ -551,7 +551,7 @@ def letter_q(no, sid, title, guide_items, note=''):
     return f"""
         <section class="lq reveal" id="{sid}" data-count>
           <header class="lq__head">
-            <h2 class="lq__title"><span class="lq__no">{no}</span>{title}</h2>
+            <h2 class="lq__title">{title}</h2>
             <span class="count" aria-live="polite"></span>
           </header>
           <div class="lq__body essay__body">
@@ -571,7 +571,7 @@ def letter_essay(no, sid, title, blocks, subtitle=''):
     return f"""
         <section class="lq reveal" id="{sid}" data-count>
           <header class="lq__head">
-            <h2 class="lq__title"><span class="lq__no">{no}</span>{title}</h2>
+            <h2 class="lq__title">{title}</h2>
             <span class="count" aria-live="polite"></span>
           </header>
           <div class="lq__body essay__body">{sub}{body}
@@ -641,9 +641,9 @@ def page_letter():
       <aside class="side-toc" aria-label="목차">
         <p class="side-toc__title">목차</p>
         <ol>
-          <li><a href="#intro-me"><span class="toc-no">01</span>자기소개</a></li>
-          <li><a href="#motivation"><span class="toc-no">02</span>지원동기</a></li>
-          <li><a href="#competency"><span class="toc-no">03</span>개발자로서의 역량</a></li>
+          <li><a href="#intro-me">자기소개</a></li>
+          <li><a href="#motivation">지원동기</a></li>
+          <li><a href="#competency">개발자로서의 역량</a></li>
         </ol>
       </aside>
 
