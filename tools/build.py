@@ -555,9 +555,8 @@ def letter_q(no, sid, title, guide_items, note=''):
             <span class="count" aria-live="polite"></span>
           </header>
           <div class="lq__body essay__body">
-            <p class="lq__subtitle">{T('[소제목] 이 글을 한 줄로 요약하는 제목', sm=False)}</p>
             <div class="todo-block">
-              <b>채워야 할 내용 · 아래 순서로 문단을 나눠 이어서 작성</b>
+              <b>채워야 할 내용 · 아래 순서로 문단을 나누고, 문단마다 소제목을 붙여 작성</b>
               <ol class="guide">{guide}</ol>
               {note_html}
             </div>
@@ -608,9 +607,9 @@ def page_letter():
     root = ''
     q1 = letter_essay('01', 'intro-me', '자기소개', LETTER_INTRO)
     q2 = letter_q('02', 'motivation', '지원동기', [
-        '<b>이런 회사를 찾는 이유</b> — 좋아하는 게임·장르, 공감하는 개발 방식 등 구체적인 근거',
-        '<b>기여할 수 있는 지점</b> — 내 강점이 팀의 어떤 일에 쓰일 수 있는지',
-        '<b>입사 후 포부</b> — 단기적으로 적응하고 기여할 것 → 장기적으로 성장할 방향',
+        '<b>게임을 만들고 싶은 이유</b> — 게임 개발을 시작한 계기와, 앞으로 만들고 싶은 게임',
+        '<b>찾는 환경과 기여할 수 있는 것</b> — 1을 이루려면 어떤 팀이 필요한지(내 경험에서 나온 기준), 그 팀에서 내 강점이 쓰일 곳',
+        '<b>입사 후 포부</b> — 단기: 적응하고 맡을 일 → 장기: 성장하고 싶은 분야',
     ], note='공개 사이트이므로 회사 이름 없이 일반형으로 씁니다.')
     q3 = letter_essay('03', 'competency', '개발자로서의 역량', LETTER_COMPETENCY)
 
