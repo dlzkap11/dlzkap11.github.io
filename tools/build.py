@@ -606,8 +606,7 @@ LETTER_COMPETENCY = [
 
 def page_letter():
     root = ''
-    q1 = letter_essay('01', 'intro-me', '자기소개', LETTER_INTRO,
-                      subtitle='구현 다음의 불편까지 고민하는 개발자')
+    q1 = letter_essay('01', 'intro-me', '자기소개', LETTER_INTRO)
     q2 = letter_q('02', 'motivation', '지원동기', [
         '<b>이런 회사를 찾는 이유</b> — 좋아하는 게임·장르, 공감하는 개발 방식 등 구체적인 근거',
         '<b>기여할 수 있는 지점</b> — 내 강점이 팀의 어떤 일에 쓰일 수 있는지',
