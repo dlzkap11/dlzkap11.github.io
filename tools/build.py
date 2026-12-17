@@ -418,7 +418,7 @@ def detail_shell(k, title, banner_html, toc_items, content):
             return '<span class="d-pager__item d-pager__item--empty" aria-hidden="true"></span>'
         name = html.escape(PROJECTS[j]['doc']['title']) if PROJECTS[j] else T('프로젝트 이름')
         return f'<a href="{root}{p_href(j)}" class="d-pager__item{cls}"><small>{label}</small>{name}</a>'
-    toc = ''.join(f'\n          <li><a href="#{a}">{t}</a></li>' for a, t in toc_items)
+    toc = ''.join(f'\n          <li><a href="#{a}">{t}</a></li>' for a, t in toc_items + [('contact', 'Contact')])
     main = f'''
   <main id="top">
     <!-- 뒤로가기 / Home -->
