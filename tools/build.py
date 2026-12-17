@@ -570,10 +570,27 @@ def letter_q(no, sid, title, guide_items, note=''):
           </div>
         </section>"""
 
+# 자기소개서 문단 끝 "관련 작업" 링크. 문단에 키워드가 들어 있으면 그 문단 뒤에 붙는다.
+# (키워드, 프로젝트 slug, 프로젝트 이름, [(링크 글, 상세 페이지 장 id)])
+LETTER_REFS = [
+    ('후딜레이 캔슬', 'pomunculus', 'Pomunculus', [('플레이어 조작감', 'work-2'), ('UI 구조', 'work-4')]),
+    ('적분 오차', 'pomunculus', 'Pomunculus', [('포물선 투척과 조준선', 'work-3')]),
+    ('SerializeReference', 'pomunculus', 'Pomunculus', [('포션 효과 시스템', 'work-1')]),
+]
+
+def letter_ref(para):
+    """문단에 맞는 관련 작업 링크. ?from=에 돌아올 자리를 담아, 프로젝트 페이지에서 되돌아오기 버튼을 띄운다."""
+    for key, slug, name, links in LETTER_REFS:
+        if key in para:
+            rid = 'ref-' + slug + '-' + links[0][1]
+            items = '<span aria-hidden="true">·</span>'.join(f'<a href="projects/{slug}.html?from={rid}#{wid}">{name} · {t}</a>' for t, wid in links)
+            return f'\n            <p class="lq__ref" id="{rid}"><span class="lq__ref-k">관련 작업</span>{items}</p>'
+    return ''
+
 def letter_essay(no, sid, title, blocks, subtitle=''):
     """작성한 문항: 문단 소제목(h3)과 문단(p)으로 이뤄진 글."""
     sub = f'\n            <p class="lq__subtitle">{subtitle}</p>' if subtitle else ''
-    body = ''.join(f'\n            <h3 class="lq__h">{h}</h3>' + ''.join(f'\n            <p>{para}</p>' for para in paras) for h, paras in blocks)
+    body = ''.join(f'\n            <h3 class="lq__h">{h}</h3>' + ''.join(f'\n            <p>{para}</p>' + letter_ref(para) for para in paras) for h, paras in blocks)
     return f"""
         <section class="lq reveal" id="{sid}" data-count>
           <header class="lq__head">

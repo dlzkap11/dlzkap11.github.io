@@ -154,7 +154,7 @@
       var text = '';
       el.querySelectorAll('.essay__body').forEach(function (body) {
         var clone = body.cloneNode(true);
-        clone.querySelectorAll('.todo, .todo-block, .count, .lq__subtitle, .lq__h').forEach(function (n) { n.remove(); });
+        clone.querySelectorAll('.todo, .todo-block, .count, .lq__subtitle, .lq__h, .lq__ref').forEach(function (n) { n.remove(); });
         text += ' ' + clone.textContent;
       });
       return {
@@ -188,6 +188,20 @@
     };
     setCount(localStorage.getItem('showCount') === '1');
     if (toggle) toggle.addEventListener('click', function () { setCount(!document.body.classList.contains('show-count')); });
+  }
+
+  /* ---------- 자기소개서 "관련 작업"에서 왔을 때 되돌아가기 ---------- */
+  var from = new URLSearchParams(location.search).get('from');
+  if (from && /^ref-[\w-]+$/.test(from) && /\/projects\//.test(location.pathname)) {
+    var back = document.createElement('a');
+    back.className = 'back-to-letter';
+    back.href = new URL('../cover-letter.html#' + from, location.href).href;
+    back.innerHTML = '<span aria-hidden="true">←</span> 자기소개서로 돌아가기';
+    back.addEventListener('click', function (e) {
+      // 자기소개서에서 바로 왔으면 브라우저 뒤로 가기: 보던 스크롤 위치 그대로 돌아간다
+      if (/cover-letter\.html/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    document.body.appendChild(back);
   }
 
   /* ---------- 인쇄 / PDF 저장 ---------- */
