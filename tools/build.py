@@ -253,7 +253,6 @@ def page_index():
         <!-- 01 학력 · 교육 -->
         <section class="a-sec" id="education">
           <div class="section__head reveal">
-            <span class="section__no">01</span>
             <h2 class="section__title">학력 · 교육</h2>
           </div>
           <div class="edu reveal">
@@ -265,7 +264,6 @@ def page_index():
         <!-- 02 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
         <section class="a-sec" id="projects">
           <div class="section__head reveal">
-            <span class="section__no">02</span>
             <h2 class="section__title">프로젝트</h2>
             <a class="section__more" href="projects.html">전체 보기 →</a>
           </div>
@@ -277,7 +275,6 @@ def page_index():
         <!-- 03 자기소개서: 본문은 LETTER_* 에서 -->
         <section class="a-sec" id="letter">
           <div class="section__head reveal">
-            <span class="section__no">03</span>
             <h2 class="section__title">자기소개서</h2>
           </div>
           <article class="letter-paper reveal">{letter_essay('01', 'a-intro', '자기소개', LETTER_INTRO)}
@@ -289,7 +286,6 @@ def page_index():
         <!-- 04 기술 -->
         <section class="a-sec" id="skills">
           <div class="section__head reveal">
-            <span class="section__no">04</span>
             <h2 class="section__title">기술</h2>
           </div>
           <div class="skills">{skills}
