@@ -5,13 +5,13 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f6f5f1;
+  --bg: #fbfaf8;
   --surface: #ffffff;
-  --tint: #efede7;
+  --tint: #f3f2ee;
   --ink: #15171c;
   --ink-2: #4a4f5a;
   --ink-3: #8a8f99;
-  --line: #e2dfd7;
+  --line: #e7e5df;
   --line-strong: #15171c;
 
   --accent: #ff5b2e;          /* 불편(friction) */
