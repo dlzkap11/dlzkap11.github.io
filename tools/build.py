@@ -216,7 +216,6 @@ def page_index():
 
           <ul class="link-row reveal" aria-label="외부 링크">
             <li><a class="chip-link" href="{GITHUB}" target="_blank" rel="noopener">{GITHUB_SVG}GitHub</a></li>
-            <li><a class="chip-link chip-link--dark" href="cover-letter.html">자기소개서 읽기 →</a></li>
           </ul>
         </div>
 
@@ -239,6 +238,7 @@ def page_index():
         <ol>
           <li><a href="#education">학력 · 교육</a></li>
           <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#letter">자기소개서</a></li>
           <li><a href="#skills">기술</a></li>
         </ol>
       </aside>
@@ -268,10 +268,22 @@ def page_index():
           </div>
         </section>
 
-        <!-- 03 기술 -->
-        <section class="a-sec" id="skills">
+        <!-- 03 자기소개서: 본문은 LETTER_* 에서 -->
+        <section class="a-sec" id="letter">
           <div class="section__head reveal">
             <span class="section__no">03</span>
+            <h2 class="section__title">자기소개서</h2>
+          </div>
+          <article class="letter-paper reveal">{letter_essay('01', 'a-intro', '자기소개', LETTER_INTRO)}
+{letter_essay('02', 'a-competency', '개발자로서의 역량', LETTER_COMPETENCY)}
+{letter_essay('03', 'a-motivation', '지원동기', LETTER_MOTIVATION)}
+          </article>
+        </section>
+
+        <!-- 04 기술 -->
+        <section class="a-sec" id="skills">
+          <div class="section__head reveal">
+            <span class="section__no">04</span>
             <h2 class="section__title">기술</h2>
           </div>
           <div class="skills">{skills}
