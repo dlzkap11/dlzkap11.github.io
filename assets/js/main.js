@@ -38,12 +38,6 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
-    // 맨 아래(Contact)는 화면 가운데까지 올라오지 않으므로, 페이지 끝에 닿으면 마지막 항목을 강조
-    window.addEventListener('scroll', function () {
-      if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 2) return;
-      var last = navLinks[navLinks.length - 1];
-      if (last && last.getAttribute('href') === '#contact') navLinks.forEach(function (a) { a.classList.toggle('is-active', a === last); });
-    }, { passive: true });
   }
 
   /* ---------- 스크롤 등장 애니메이션 ---------- */
@@ -113,7 +107,10 @@
         '<span class="quicknav__thumb">' + thumb + '</span>' +
         '<span class="quicknav__title">' + title + '</span></a></li>';
     });
-    dock.innerHTML = html + '</ul>';
+    html += '</ul><a class="quicknav__contact" href="#contact">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>' +
+      '<span>Contact</span></a>';
+    dock.innerHTML = html;
     document.body.appendChild(dock);
   }
 
