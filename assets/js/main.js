@@ -198,11 +198,13 @@
   if (from && /^ref-[\w-]+$/.test(from) && /\/projects\//.test(location.pathname)) {
     var back = document.createElement('a');
     back.className = 'back-to-letter';
-    back.href = new URL('../cover-letter.html#' + from, location.href).href;
+    back.href = new URL('../index.html#' + from, location.href).href;
     back.innerHTML = '<span aria-hidden="true">←</span> 자기소개서로 돌아가기';
     back.addEventListener('click', function (e) {
       // 자기소개서에서 바로 왔으면 브라우저 뒤로 가기: 보던 스크롤 위치 그대로 돌아간다
-      if (/cover-letter\.html/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); }
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      var fromAbout = ref && ref.host === location.host && new URL('../index.html', location.href).pathname.replace(/index\.html$/, '') === ref.pathname.replace(/index\.html$/, '');
+      if (fromAbout && history.length > 1) { e.preventDefault(); history.back(); }
     });
     document.body.appendChild(back);
   }

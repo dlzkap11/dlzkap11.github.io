@@ -35,7 +35,6 @@
       <nav class="nav__links" aria-label="주요 메뉴">
         <a href="index.html" class="is-active" aria-current="page">About me</a>
         <a href="projects.html">프로젝트</a>
-        <a href="cover-letter.html">자기소개서</a>
       </nav>
 
       <div class="nav__actions">
@@ -73,7 +72,6 @@
 
           <ul class="link-row reveal" aria-label="외부 링크">
             <li><a class="chip-link" href="https://github.com/dlzkap11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .4 1 .2 1.9.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
-            <li><a class="chip-link chip-link--dark" href="cover-letter.html">자기소개서 읽기 →</a></li>
           </ul>
         </div>
 
@@ -96,6 +94,7 @@
         <ol>
           <li><a href="#education">학력 · 교육</a></li>
           <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#letter">자기소개서</a></li>
           <li><a href="#skills">기술</a></li>
         </ol>
       </aside>
@@ -141,10 +140,66 @@
           </div>
         </section>
 
-        <!-- 03 기술 -->
-        <section class="a-sec" id="skills">
+        <!-- 03 자기소개서: 본문은 LETTER_* 에서 -->
+        <section class="a-sec" id="letter">
           <div class="section__head reveal">
             <span class="section__no">03</span>
+            <h2 class="section__title">자기소개서</h2>
+          </div>
+          <article class="letter-paper reveal">
+        <section class="lq reveal" id="a-intro" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title">자기소개</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <div class="lq__body essay__body">
+            <h3 class="lq__h">즐기면서도 고칠 점을 찾는 플레이어</h3>
+            <p>저는 평소에도 불편한 게 보이면 더 편하게 바꿀 방법을 찾아보곤 합니다. 게임을 할 때도 마찬가지여서, 플레이하다 불편한 부분을 만나면 어떻게 바꾸면 좋을지 생각합니다. 그래서인지 업데이트 소식을 보면 편의성 패치를 먼저 보는 편입니다.</p>
+            <h3 class="lq__h">쓰는 사람의 불편까지 챙기는 개발자</h3>
+            <p>개발할 때도 기능이 동작하는 데서 멈추지 않고, 그 기능을 쓰는 사람이 겪을 불편까지 고민합니다. 팀 프로젝트로 만든 생존 액션 게임에서는 포션을 던진 뒤에도 바로 위험을 피할 수 있도록, 남은 동작을 끊고 회피할 수 있는 후딜레이 캔슬 기능을 넣었습니다. 또 팀원들이 각자 만든 팝업 UI를 한 곳에서 관리하도록 만들어, 어떤 팝업이든 같은 방식과 순서로 열리고 닫히도록 일관성을 맞췄습니다. 플레이어가 쓰는 기능이든 팀원이 쓰는 구조든, 쓰는 사람을 먼저 떠올리며 만들려고 합니다.</p>
+            <p class="lq__ref" id="ref-pomunculus-work-2"><span class="lq__ref-k">관련 작업</span><a href="projects/pomunculus.html?from=ref-pomunculus-work-2#work-2">Pomunculus · 플레이어 조작감</a><span aria-hidden="true">·</span><a href="projects/pomunculus.html?from=ref-pomunculus-work-2#work-4">Pomunculus · UI 구조</a></p>
+          </div>
+        </section>
+
+        <section class="lq reveal" id="a-competency" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title">개발자로서의 역량</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <div class="lq__body essay__body">
+            <h3 class="lq__h">원인을 끝까지 좁혀 가는 문제 해결</h3>
+            <p>문제가 생기면 원인을 하나씩 나눠 확인합니다. 포션 투척 기능을 테스트하던 중, 조준선은 벽을 넘어가는데 포션은 벽에 걸려 터지는 문제를 발견했습니다. 먼저 투사체의 콜라이더를 확인해 보니 박스 모양이라 구로 바꿨지만 어긋남이 남아, 나머지 원인은 AI와 함께 분석했습니다.</p>
+            <p>분석 결과, 원인은 물리 스텝마다 쌓이는 적분 오차와 충돌 검사의 두께 차이였습니다. 원리를 이해한 뒤 발사 속도를 반 스텝만큼 보정하고 충돌 검사를 SphereCast로 바꿔, 벽 근처에서도 조준선과 실제 포션이 같은 곳에서 끝나게 했습니다. 이후 작업을 정리하면서, 처음부터 투사체도 조준선과 같은 공식으로 판정했다면 문제 자체가 생기지 않았다는 것을 알게 됐습니다. 다음에 비슷한 기능을 만들 때는 이 방식을 먼저 검토하려고 합니다.</p>
+            <p class="lq__ref" id="ref-pomunculus-work-3"><span class="lq__ref-k">관련 작업</span><a href="projects/pomunculus.html?from=ref-pomunculus-work-3#work-3">Pomunculus · 포물선 투척과 조준선</a></p>
+            <h3 class="lq__h">재미를 기준으로 의견을 맞추는 협업</h3>
+            <p>협업할 때는 편의 기능도 게임의 재미를 해치지 않는지 팀원과 함께 확인합니다. 저희 포션 제작은 정해진 레시피가 아니라, 재료가 가진 원소 수치의 합으로 결과가 정해지는 방식이었습니다. 저는 한 번 만든 포션은 재료를 자동으로 골라 주자고 제안했지만, 팀원은 플레이어가 발견하지 않은 조합까지 자동으로 만들어지면 조합하는 재미가 줄어든다고 봤습니다. 논의 끝에, 플레이어가 직접 찾아낸 레시피만 저장해 다시 쓸 수 있게 하는 것으로 정했습니다.</p>
+            <h3 class="lq__h">배우는 데 쓰고 판단은 직접 하는 AI 활용</h3>
+            <p>조준선 문제에서처럼 AI는 답을 그대로 받기보다, 모르는 것을 배우고 판단할 재료를 얻는 데 씁니다. 포션 효과 설계를 묻다가 SerializeReference를 알게 됐습니다. 장판은 바닥에 남아 다른 효과를 계속 주는 효과라, 효과 안에 효과를 담을 수 있는 이 방식이 맞다고 판단해 구조를 바꿨습니다. 처음 써 본 커스텀 에디터도 동작 원리를 이해할 때까지 질문하며 익혔습니다.</p>
+            <p class="lq__ref" id="ref-pomunculus-work-1"><span class="lq__ref-k">관련 작업</span><a href="projects/pomunculus.html?from=ref-pomunculus-work-1#work-1">Pomunculus · 포션 효과 시스템</a></p>
+          </div>
+        </section>
+
+        <section class="lq reveal" id="a-motivation" data-count>
+          <header class="lq__head">
+            <h2 class="lq__title">지원동기</h2>
+            <span class="count" aria-live="polite"></span>
+          </header>
+          <div class="lq__body essay__body">
+            <h3 class="lq__h">즐기는 사람에서 만드는 사람으로</h3>
+            <p>고등학교 때 한 강연에서, 게임을 만드는 사람은 플레이어에게 즐거움을 주는 데서 즐거움을 느낀다는 말을 들었습니다. 그 말을 듣고, 제가 게임에서 느꼈던 재미를 이제는 누군가에게 주고 싶다고 생각했습니다. 그때부터 게임 개발자를 꿈꾸게 됐습니다.</p>
+            <h3 class="lq__h">플레이어의 즐거움에서 오는 즐거움</h3>
+            <p>직접 게임을 만들어 보면서, 그 재미를 주는 방법 중 하나가 플레이를 방해하는 불편을 줄이는 것이라고 느꼈습니다. 조작이 답답하거나 흐름이 끊기는 순간이 줄어들면, 플레이어가 게임의 재미에 더 집중할 수 있다고 생각합니다. 그래서 개발하면서 그런 부분을 찾아 해결할 때, 저 역시 플레이어에게 즐거움을 주는 즐거움을 느낍니다.</p>
+            <h3 class="lq__h">함께 고민하며 만드는 개발자</h3>
+            <p>입사 후에는 먼저 팀의 코드와 작업 방식을 익히고, 맡은 기능을 팀원이 이어 쓰기 쉬운 구조로 만드는 데 집중하겠습니다. 장기적으로는 주어진 일을 잘 해내는 데서 그치지 않고, 어떤 게임을 만들지 함께 고민하는 개발자가 되고 싶습니다. 기능이 무엇을 위해 필요한지 먼저 이해하고, 더 나은 방법이 보이면 기획과 이야기하며 게임을 만들어 가겠습니다. 플레이어가 불편 없이 즐기는 게임을 만들고 싶은 것처럼, 함께 일하는 사람에게도 일하기 편한 동료가 되는 것이 목표입니다.</p>
+          </div>
+        </section>
+          </article>
+        </section>
+
+        <!-- 04 기술 -->
+        <section class="a-sec" id="skills">
+          <div class="section__head reveal">
+            <span class="section__no">04</span>
             <h2 class="section__title">기술</h2>
           </div>
           <div class="skills">
@@ -249,6 +304,6 @@
   </footer>
 
   <script src="assets/js/projects.js?v=dfa8bbdb"></script>
-  <script src="assets/js/main.js?v=544b0d22"></script>
+  <script src="assets/js/main.js?v=06aa17b5"></script>
 </body>
 </html>
