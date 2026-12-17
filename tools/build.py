@@ -64,7 +64,6 @@ def body_open(root, page, project_id=''):
 NAME = '권민수'
 EMAIL = 'dlzkap11@gmail.com'
 PHONE = '010-3706-4513'
-PHONE_TEL = '+821037064513'
 GITHUB = 'https://github.com/dlzkap11'
 
 def nav(root, active):
@@ -104,7 +103,7 @@ def footer(root):
       <div class="footer__grid">
         <dl class="footer__contact">
           <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-          <div><dt>전화</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd></div>
+          <div><dt>전화</dt><dd>{PHONE}</dd></div>
         </dl>
         <ul class="footer__links">
           <li><a href="{GITHUB}" target="_blank" rel="noopener">GitHub ↗</a></li>
@@ -218,7 +217,7 @@ def page_index():
 
           <dl class="profile reveal">
             <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-            <div><dt>전화</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd></div>
+            <div><dt>전화</dt><dd>{PHONE}</dd></div>
           </dl>
 
           <ul class="link-row reveal" aria-label="외부 링크">
