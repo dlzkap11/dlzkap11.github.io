@@ -148,12 +148,18 @@ def page_index():
 
     # 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
     P1, P2 = 'projects/pomunculus.html', 'projects/udtt.html'
+    skill_no = [0]
     def skill_group(title, rows):
         lis = ''
         for n, u, where in rows:
-            chips = ''.join(f'<a href="{href}">{label}</a>' for label, href in where)
+            skill_no[0] += 1
+            sid = f'skill-{skill_no[0]}'
+            def with_from(href):
+                path, _, frag = href.partition('#')
+                return f'{path}?from={sid}' + (f'#{frag}' if frag else '')
+            chips = ''.join(f'<a href="{with_from(href)}">{label}</a>' for label, href in where)
             lis += f'''
-                <li>
+                <li id="{sid}">
                   <div class="skill__top"><strong class="skill__name">{n}</strong><span class="skill__where">{chips}</span></div>
                   <p class="skill__use">{u}</p>
                 </li>'''

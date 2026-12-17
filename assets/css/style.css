@@ -795,7 +795,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
 .lq__ref a { color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: color .2s ease, border-color .2s ease; }
 .lq__ref a::after { content: " →"; }
 .lq__ref a:hover { color: var(--accent); border-color: var(--accent); }
-.lq__ref:target { animation: ref-flash 1.6s ease; }
+.lq__ref:target, .skill-group li:target { animation: ref-flash 1.6s ease; }
 @keyframes ref-flash { 0%, 40% { background: var(--accent-soft); } 100% { background: transparent; } }
 
 /* 자기소개서 → 프로젝트로 왔을 때 되돌아가기 버튼 */
