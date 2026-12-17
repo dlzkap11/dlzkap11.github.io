@@ -81,7 +81,6 @@ def nav(root, active):
       <nav class="nav__links" aria-label="주요 메뉴">
         {link('index.html', 'About me', 'about')}
         {link('projects.html', '프로젝트', 'projects')}
-        {link('cover-letter.html', '자기소개서', 'letter')}
       </nav>
 
       <div class="nav__actions">
@@ -699,7 +698,19 @@ w = lambda rel, txt: open(os.path.join(OUT, rel), 'w', encoding='utf-8').write(t
 if 'about' in ONLY:
     w('index.html', page_index())
 if 'letter' in ONLY:
-    w('cover-letter.html', page_letter())
+    # 자기소개서는 About me(index.html#letter)로 합쳤다. 예전 주소는 그쪽으로 넘긴다.
+    w('cover-letter.html', '''<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>자기소개서 | 포트폴리오</title>
+  <meta http-equiv="refresh" content="0; url=index.html#letter" />
+  <link rel="canonical" href="index.html#letter" />
+  <script>location.replace('index.html' + (location.hash || '#letter'));</script>
+</head>
+<body><p><a href="index.html#letter">자기소개서는 About me 페이지로 옮겼습니다.</a></p></body>
+</html>
+''')
 if 'projects' in ONLY:
     w('projects.html', page_projects())
     w('assets/js/projects.js', write_projects_js())

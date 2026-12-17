@@ -16,9 +16,9 @@
 ## 구조
 
 ```
-index.html                 About me — 메인 (인적사항 · 학력/교육 · 프로젝트 · 기술)
+index.html                 About me — 메인 (인적사항 · 학력/교육 · 프로젝트 · 자기소개서 · 기술)
 projects.html              프로젝트 목록 (최신순)
-cover-letter.html          자기소개서 (자기소개 · 지원동기 · 역량, 글자 수 표시, 인쇄/PDF 저장)
+cover-letter.html          예전 자기소개서 주소 → index.html#letter 로 넘김
 projects/pomunculus.html   프로젝트 상세 — Pomunculus
 projects/udtt.html         프로젝트 상세 — U.D.T.T Tower Company
 projects/project-3.html    세 번째 프로젝트 자리 (채워야 할 내용)
