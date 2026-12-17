@@ -74,7 +74,7 @@ def nav(root, active):
   <header class="nav">
     <div class="nav__inner container">
       <a href="{root}index.html" class="nav__logo" aria-label="홈으로">
-        <span class="nav__mark">v1.1</span>
+        <span class="nav__mark" aria-hidden="true">🏠</span>
         <span class="nav__name">Home</span>
       </a>
 
