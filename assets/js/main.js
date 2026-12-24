@@ -65,11 +65,12 @@
   /* ---------- 프로젝트 목록 (assets/js/projects.js) ---------- */
   var list = window.PROJECTS || [];
   var base = document.body.getAttribute('data-root') || '';
+  var assets = document.body.getAttribute('data-assets') || base;
   var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var orTodo = function (v, label) { return v ? esc(v) : '<span class="todo todo--sm">' + label + '</span>'; };
   var thumbHtml = function (p, i, cls) {
     return p.thumb
-      ? '<span class="' + cls + '"><img src="' + base + esc(p.thumb) + '" alt="" loading="lazy" /></span>'
+      ? '<span class="' + cls + '"><img src="' + assets + esc(p.thumb) + '" alt="" loading="lazy" /></span>'
       : '<span class="' + cls + ' is-empty"><span class="' + cls + '__no">' + String(i + 1).padStart(2, '0') + '</span></span>';
   };
 
@@ -99,7 +100,7 @@
     list.forEach(function (p, i) {
       var id = (p.href.split('/').pop() || '').replace('.html', '');
       var thumb = p.thumb
-        ? '<img src="' + base + esc(p.thumb) + '" alt="" loading="lazy" />'
+        ? '<img src="' + assets + esc(p.thumb) + '" alt="" loading="lazy" />'
         : '<span class="quicknav__ph">' + String(i + 1).padStart(2, '0') + '</span>';
       var title = orTodo(p.title, '이름');
       html += '<li><a class="quicknav__item' + (id === current ? ' is-current' : '') + '" href="' + base + p.href + '"' +
@@ -195,11 +196,11 @@
 
   /* ---------- 자기소개서 "관련 작업" · 기술에서 왔을 때 되돌아가기 ---------- */
   var from = new URLSearchParams(location.search).get('from');
-  if (from && /^(ref|skill)-[\w-]+$/.test(from) && /\/projects\//.test(location.pathname)) {
+  if (from && /^(ref|skill|case)-[\w-]+$/.test(from) && /\/projects\//.test(location.pathname)) {
     var back = document.createElement('a');
     back.className = 'back-to-letter';
     back.href = new URL('../index.html#' + from, location.href).href;
-    back.innerHTML = '<span aria-hidden="true">←</span> ' + (from.indexOf('skill-') === 0 ? '기술로' : '자기소개서로') + ' 돌아가기';
+    back.innerHTML = '<span aria-hidden="true">←</span> ' + (from.indexOf('skill-') === 0 ? '기술로' : from.indexOf('case-') === 0 ? 'QA 관점으로 본 작업으로' : '자기소개서로') + ' 돌아가기';
     back.addEventListener('click', function (e) {
       // 자기소개서에서 바로 왔으면 브라우저 뒤로 가기: 보던 스크롤 위치 그대로 돌아간다
       var ref = document.referrer ? new URL(document.referrer) : null;

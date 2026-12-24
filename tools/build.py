@@ -5,6 +5,7 @@
     python3 tools/build.py .                 모든 페이지 다시 만들기
     python3 tools/build.py . projects        프로젝트 목록 · 상세 · projects.js만
     python3 tools/build.py . about letter    About me, 자기소개서만
+    python3 tools/build.py . qa              게임 QA 사이트(qa/)만
 
 CSS · JS를 고친 뒤에는 전체를 다시 만들어야 모든 페이지의 버전 표시(?v=)가 바뀝니다.
 주의: 다시 만든 페이지는 HTML을 직접 고친 내용이 덮어써집니다.
@@ -15,7 +16,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdpage
 
 OUT = sys.argv[1]
-ONLY = set(sys.argv[2:]) or {'about', 'projects', 'letter'}
+ONLY = set(sys.argv[2:]) or {'about', 'qa', 'projects', 'letter'}
+
+# 페이지 위치에서 저장소 루트(assets/)까지 더 올라갈 경로. 게임 QA 사이트(qa/)를 만들 때만 '../'.
+UP = ''
+DESC = '구현 다음의 불편까지 고민하는 게임 개발자 포트폴리오'
 
 def asset_v(rel):
     """파일 내용으로 만든 버전 표시. 파일이 바뀌면 주소가 바뀌어 브라우저가 옛 캐시를 쓰지 않는다."""
@@ -36,9 +41,9 @@ def head(title, root):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content="구현 다음의 불편까지 고민하는 게임 개발자 포트폴리오" />
-  <link rel="stylesheet" href="{root}assets/fonts/pretendard/pretendard.css" />
-  <link rel="stylesheet" href="{root}assets/css/style.css?v={asset_v('assets/css/style.css')}" />
+  <meta name="description" content="{DESC}" />
+  <link rel="stylesheet" href="{root}{UP}assets/fonts/pretendard/pretendard.css" />
+  <link rel="stylesheet" href="{root}{UP}assets/css/style.css?v={asset_v('assets/css/style.css')}" />
   <script>
     // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
     (function () {{
@@ -52,7 +57,7 @@ def head(title, root):
 
 def body_open(root, page, project_id=''):
     pid = f' data-project="{project_id}"' if project_id else ''
-    return f'''<body data-root="{root}" data-page="{page}"{pid}>
+    return f'''<body data-root="{root}" data-assets="{root}{UP}" data-page="{page}"{pid}>
   <!--
     ※ 편집 안내
     - 보라색 점선 상자(class="todo", "todo-block", "ph-media")가 채워야 할 자리입니다.
@@ -66,7 +71,7 @@ EMAIL = 'dlzkap11@gmail.com'
 PHONE = '010-3706-4513'
 GITHUB = 'https://github.com/dlzkap11'
 
-def nav(root, active):
+def nav(root, active, home='index.html'):
     def link(href, label, key):
         cur = ' class="is-active" aria-current="page"' if key == active else ''
         return f'<a href="{root}{href}"{cur}>{label}</a>'
@@ -74,13 +79,13 @@ def nav(root, active):
   <!-- ===== 상단 내비게이션 ===== -->
   <header class="nav">
     <div class="nav__inner container">
-      <a href="{root}index.html" class="nav__logo" aria-label="홈으로">
+      <a href="{root}{home}" class="nav__logo" aria-label="홈으로">
         <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9"/></svg>
         <span class="nav__name">Home</span>
       </a>
 
       <nav class="nav__links" aria-label="주요 메뉴">
-        {link('index.html', 'About me', 'about')}
+        {link(home, 'About me', 'about')}
         {link('projects.html', '프로젝트', 'projects')}
       </nav>
 
@@ -120,21 +125,20 @@ def footer(root):
     </div>
   </footer>
 
-  <script src="{root}assets/js/projects.js?v={asset_v('assets/js/projects.js')}"></script>
-  <script src="{root}assets/js/main.js?v={asset_v('assets/js/main.js')}"></script>
+  <script src="{root}{UP}assets/js/projects.js?v={asset_v('assets/js/projects.js')}"></script>
+  <script src="{root}{UP}assets/js/main.js?v={asset_v('assets/js/main.js')}"></script>
 </body>
 </html>
 '''
 
 GITHUB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .4 1 .2 1.9.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
 
-# =====================================================================
-# About me (index.html)
-# =====================================================================
-def page_index():
-    root = ''
-    # 학력 · 교육: 한 카드에 함께, 최신순. (기간, 구분, 이름, 설명)
-    edu_rows = ''.join(f'''
+# 학력 · 교육: 한 카드에 함께, 최신순. (기간, 구분, 이름, 설명)
+EDU = [
+    ('2026.06 – 2026.12', '교육', 'Unity 부트캠프', '디벨로켓 게임 아카데미 · 수료 예정'),
+    ('2017.03 – 2024.08', '학력', '청운대학교 · 컴퓨터공학', '졸업'),
+]
+EDU_ROWS = ''.join(f'''
               <li class="edu__item">
                 <span class="edu__date">{date}</span>
                 <div class="edu__body">
@@ -142,58 +146,67 @@ def page_index():
                   <strong>{name}</strong>
                   <p>{desc}</p>
                 </div>
-              </li>''' for date, kind, name, desc in [
-        ('2026.06 – 2026.12', '교육', 'Unity 부트캠프', '디벨로켓 게임 아카데미 · 수료 예정'),
-        ('2017.03 – 2024.08', '학력', '청운대학교 · 컴퓨터공학', '졸업'),
-    ])
+              </li>''' for date, kind, name, desc in EDU)
 
-    # 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
-    P1, P2 = 'projects/pomunculus.html', 'projects/udtt.html'
-    skill_no = [0]
-    def skill_group(title, rows):
+# 기술: 포트폴리오(tools/src/*.md)에 있는 내용만. where = (표시 이름, 링크)
+P1, P2 = 'projects/pomunculus.html', 'projects/udtt.html'
+DEV_SKILLS = [
+    ('Engine', [
+        ('Unity 6', '프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
+        ('에디터 확장', '인스펙터에서 포션 효과 조합', [('Pomunculus 01', P1 + '#work-1')]),
+        ('물리 (Rigidbody · SphereCast)', '포물선 투척 · 착탄 오차 보정', [('Pomunculus 03', P1 + '#work-3')]),
+        ('Tilemap · Rule Tile', '타일 기반 맵 구성', [('U.D.T.T 02', P2 + '#work-2')]),
+    ]),
+    ('Language · Design', [
+        ('C#', '추상 클래스 · SerializeReference 기반 효과 구조', [('Pomunculus 01', P1 + '#work-1')]),
+        ('제네릭 FSM', '플레이어 상태 · 선입력 · 캔슬', [('Pomunculus 02', P1 + '#work-2')]),
+        ('MVP 패턴', '플레이어와 HUD 분리', [('Pomunculus 04', P1 + '#work-4')]),
+        ('A* 경로 탐색', '적 이동 경로 탐색', [('U.D.T.T 02', P2 + '#work-2')]),
+    ]),
+    ('Network · Backend', [
+        ('Photon PUN 2', '맵 선택 · 투사체 동기화', [('U.D.T.T 01', P2 + '#work-1'), ('Pomunculus 03', P1 + '#work-3')]),
+        ('Firebase', '회원가입 · 로그인, 유저 맵 저장', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
+    ]),
+    ('Tools · Collaboration', [
+        ('Git · GitHub', '버전 관리', []),
+        ('Claude Code', '코드 리뷰 · 원인 분석', []),
+    ]),
+]
+
+def with_from(href, sid):
+    """프로젝트 링크에 ?from=을 붙여, 상세 페이지에서 돌아오기 버튼을 띄운다."""
+    path, _, frag = href.partition('#')
+    return f'{path}?from={sid}' + (f'#{frag}' if frag else '')
+
+def skills_html(prefix, groups):
+    """기술 목록. prefix는 항목 id 앞부분."""
+    no = 0; out = ''
+    for title, rows in groups:
         lis = ''
         for n, u, where in rows:
-            skill_no[0] += 1
-            sid = f'skill-{skill_no[0]}'
-            def with_from(href):
-                path, _, frag = href.partition('#')
-                return f'{path}?from={sid}' + (f'#{frag}' if frag else '')
-            chips = ''.join(f'<a href="{with_from(href)}">{label}</a>' for label, href in where)
+            no += 1
+            sid = f'{prefix}{no}'
+            chips = ''.join(f'<a href="{with_from(href, sid)}">{label}</a>' for label, href in where)
             lis += f'''
                 <li id="{sid}">
                   <div class="skill__top"><strong class="skill__name">{n}</strong><span class="skill__where">{chips}</span></div>
                   <p class="skill__use">{u}</p>
                 </li>'''
-        return f'''
+        out += f'''
             <div class="skill-group reveal">
               <h3>{title}</h3>
               <ul>{lis}
               </ul>
             </div>'''
+    return out
 
-    skills = ''.join([
-        skill_group('Engine', [
-            ('Unity 6', '프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
-            ('에디터 확장', '인스펙터에서 포션 효과 조합', [('Pomunculus 01', P1 + '#work-1')]),
-            ('물리 (Rigidbody · SphereCast)', '포물선 투척 · 착탄 오차 보정', [('Pomunculus 03', P1 + '#work-3')]),
-            ('Tilemap · Rule Tile', '타일 기반 맵 구성', [('U.D.T.T 02', P2 + '#work-2')]),
-        ]),
-        skill_group('Language · Design', [
-            ('C#', '추상 클래스 · SerializeReference 기반 효과 구조', [('Pomunculus 01', P1 + '#work-1')]),
-            ('제네릭 FSM', '플레이어 상태 · 선입력 · 캔슬', [('Pomunculus 02', P1 + '#work-2')]),
-            ('MVP 패턴', '플레이어와 HUD 분리', [('Pomunculus 04', P1 + '#work-4')]),
-            ('A* 경로 탐색', '적 이동 경로 탐색', [('U.D.T.T 02', P2 + '#work-2')]),
-        ]),
-        skill_group('Network · Backend', [
-            ('Photon PUN 2', '맵 선택 · 투사체 동기화', [('U.D.T.T 01', P2 + '#work-1'), ('Pomunculus 03', P1 + '#work-3')]),
-            ('Firebase', '회원가입 · 로그인, 유저 맵 저장', [('U.D.T.T 01', P2 + '#work-1'), ('U.D.T.T 03', P2 + '#work-3')]),
-        ]),
-        skill_group('Tools · Collaboration', [
-            ('Git · GitHub', '버전 관리', []),
-            ('Claude Code', '코드 리뷰 · 원인 분석', []),
-        ]),
-    ])
-
+# =====================================================================
+# About me (index.html)
+# =====================================================================
+def page_index():
+    root = ''
+    edu_rows = EDU_ROWS
+    skills = skills_html('skill-', DEV_SKILLS)
 
     main = f'''
   <main id="top">
@@ -378,7 +391,7 @@ def page_projects():
             cards.append(f'''
           <article class="project reveal">
             <a class="project__media" href="{href}" aria-label="{html.escape(d['title'])} 상세 보기">
-              <img src="{p_img(pr, pr['thumb'])}" alt="" loading="lazy" />
+              <img src="{UP}{p_img(pr, pr['thumb'])}" alt="" loading="lazy" />
             </a>
             <div class="project__body">
               <p class="project__label">{html.escape(d['role'])} · {html.escape(o.get('팀', ''))}</p>
@@ -468,18 +481,18 @@ def detail_shell(k, title, banner_html, toc_items, content):
 
 def page_detail(k):
     pr = PROJECTS[k]; d = pr['doc']; o = d['overview']; root = '../'
-    ctx = mdpage.Ctx(pr['slug'], root)
+    ctx = mdpage.Ctx(pr['slug'], root + UP)
     itch = pr.get('itch')
     itch_btn = f'\n            <a class="btn btn--glass btn--sm" href="{itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>' if itch else ''
     itch_link = f'<a href="{itch}" target="_blank" rel="noopener">itch.io ↗</a>' if itch else ''
     banner = f'''<div class="d-banner reveal">
-        <img class="d-banner__bg" src="{root}{p_img(pr, pr['banner'])}" alt="" />
+        <img class="d-banner__bg" src="{root}{UP}{p_img(pr, pr['banner'])}" alt="" />
         <div class="d-banner__inner">
           <span class="d-banner__status">{html.escape(d['role'])}</span>
           <h1 class="d-banner__title">{html.escape(d['title'])}</h1>
           <p class="d-banner__summary">{mdpage.inline(o.get('게임', ''))}</p>
           <div class="d-banner__btns">
-            <a class="btn btn--light btn--sm" href="{root}{pr['pdf']}" target="_blank" rel="noopener">PDF로 보기 ↗</a>
+            <a class="btn btn--light btn--sm" href="{root}{UP}{pr['pdf']}" target="_blank" rel="noopener">PDF로 보기 ↗</a>
             <a class="btn btn--glass btn--sm" href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_btn}
           </div>
         </div>
@@ -503,7 +516,7 @@ def page_detail(k):
           <div class="overview-rows reveal">
             <div class="overview-row"><span class="overview-row__k">담당</span><div>{mdpage.inline(o.get('담당', ''))}</div></div>
             <div class="overview-row"><span class="overview-row__k">핵심 기술</span><ul class="tags">{tech}</ul></div>
-            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_link}<a href="{root}{pr['pdf']}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
+            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_link}<a href="{root}{UP}{pr['pdf']}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
           </div>
           <div class="toc-cards reveal">{toc_cards}
           </div>
@@ -695,6 +708,200 @@ def page_letter():
   </main>"""
     return head('자기소개서 | 포트폴리오', root) + '\n' + body_open(root, 'letter') + nav(root, 'letter') + '\n' + main + '\n' + footer(root)
 
+# =====================================================================
+# 게임 QA 지원용 사이트 (qa/) — About me(qa/index.html), 프로젝트 목록, 상세 페이지를 따로 만든다.
+# 구성과 디자인은 개발자 사이트와 같고, About me에 'QA 관점으로 본 작업'을 맨 앞에 둔다.
+# 작업 카드의 문장은 포트폴리오 원문(tools/src/*.md) 그대로. 카드 제목만 붙였다.
+# =====================================================================
+# (id, 카드 제목, 프로젝트 slug, 장 번호, 원문 문장들, 덧붙일 것)
+#   덧붙일 것: ('table', 머리, 행들) · ('metric', 값, 설명) · ('figs', [(alt, src, 설명)])
+QA_CASES = [
+    ('case-1', '증상으로 원인 나누기', 'pomunculus', 3,
+     ['처음에는 조준선과 실제 포션이 조금씩, 일정하지 않게 어긋났다. 증상으로 원인을 나눠 각각 보정했다.'],
+     ('table', ['원인', '증상', '해결'], [
+         ['물리 적분 오차', '항상 조금 짧고, 멀수록 심하다', '발사 속도에서 반 스텝 중력을 뺀다'],
+         ['콜라이더 모양', '같은 곳을 조준해도 매번 다르다', '박스를 구 콜라이더로 교체'],
+         ['검사 두께', '벽 모서리를 스칠 때만 다르다', '`SphereCast`로 바꾸고 충돌 중심을 맞춘다'],
+     ])),
+    ('case-2', '고친 결과를 수치로 확인하기', 'pomunculus', 3,
+     ['평지 10m 착탄 오차를 **12.7~20.9cm → 0.5cm**로 줄였다 (빈 병, 각 5회 측정).'],
+     ('figs', [('보정 전: 노란 조준선은 벽을 넘지만 빨간 실제 경로는 벽에서 끝난다', 'AimCorrection_Before', '조준선은 벽을 넘어가는데 실제 포션(빨강)은 벽에 걸린다'),
+               ('보정 후: 초록 실제 경로가 조준선과 겹치고 둘 다 벽에서 끝난다', 'AimCorrection_After', '조준선과 실제 포션(초록)이 겹치고 같은 곳에서 끝난다')])),
+    ('case-3', '잘못된 데이터가 게임에 들어오지 않게 막기', 'udtt', 1,
+     ['**검사:** 시작점·도착점·건설 칸이 있는지, 시작점마다 도착점까지 길이 이어지는지 본다. 길 연결은 인게임과 같은 경로 탐색(2장)으로 확인한다.',
+      '**저장과 게시:** 만들다 만 맵은 검사 없이 저장하고, 검사를 통과한 맵만 공개 목록에 올린다.'],
+     ('figs', [('맵 에디터에서 길이 끊긴 맵을 검사한 화면: 오른쪽 Map Info에 시작점 두 곳에서 도착점까지 길이 없다는 오류가 빨간 글씨로 나온다', 'UDTT_MapEditor_Invalid', '시작점 두 곳 모두 도착점까지 길이 없어 오류가 난다'),
+               ('같은 맵의 길을 도착점까지 이은 뒤 검사한 화면: Map Info에 "OK! Map is valid."가 나온다', 'UDTT_MapEditor_Valid', '길을 이으면 검사를 통과하고 게시할 수 있다')])),
+    ('case-4', '실패해도 상태가 어긋나지 않게 하기', 'udtt', 1,
+     ['**실패하면 기록하지 않는다:** 받아 오기나 검사가 실패하면 방 속성을 바꾸지 않아, 이전 선택이 그대로 남는다.',
+      '**무작위 맵은 반영을 확인하고 시작한다:** "Random"을 고른 채 시작하면 방장이 맵 하나를 뽑아 방 속성에 쓰고, 반영됐다는 알림을 받은 뒤에 씬을 넘긴다.'],
+     None),
+    ('case-5', '남은 문제를 한계로 기록하기', 'pomunculus', 3,
+     ['한계: 벽을 아슬아슬하게 스치면 물리 엔진의 접촉 여유(`contactOffset`) 때문에 결과가 달라질 수 있다.'],
+     None),
+    ('case-6', '실행하기 전에 잡히는 구조', 'pomunculus', 1,
+     ['`Apply`를 구현하지 않은 효과는 컴파일 단계에서 잡힌다. 일반 상속에서 빈 `virtual`로 두었다면, 아무 일도 안 일어나는 버그를 실행해 봐야 알 수 있다.'],
+     None),
+]
+
+def qa_case(cid, title, slug, ch, paras, extra):
+    pr = next(x for x in PROJECTS if x and x['slug'] == slug)
+    chap = next(c for c in pr['doc']['chapters'] if c['no'] == ch)
+    src = f'<a class="qa-case__src" href="{with_from(pr["href"] + f"#work-{ch}", cid)}">{html.escape(pr["doc"]["title"].split(" ")[0])} · {ch:02d} {html.escape(chap["title"])}</a>'
+    body = ''.join(f'\n              <p class="qa-case__p">{mdpage.inline(t)}</p>' for t in paras)
+    more = ''
+    if extra and extra[0] == 'table':
+        th = ''.join(f'<th>{h}</th>' for h in extra[1])
+        trs = ''.join('<tr>' + ''.join(f'<td>{mdpage.inline(c)}</td>' for c in r) + '</tr>' for r in extra[2])
+        more = f'\n              <div class="w-table"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+    elif extra and extra[0] == 'figs':
+        ctx = mdpage.Ctx(slug, UP)
+        figs = ''.join(f'<figure class="w-fig">{ctx.img(alt, name)}<figcaption>{mdpage.inline(cap)}</figcaption></figure>' for alt, name, cap in extra[1])
+        more = f'\n              <div class="w-grid w-grid--2">{figs}</div>'
+    return f'''
+            <article class="qa-case reveal" id="{cid}">
+              <header class="qa-case__head">
+                <h3 class="qa-case__title">{title}</h3>
+                {src}
+              </header>{body}{more}
+            </article>'''
+
+# QA 기술: 아직 모르는 내용이라 '채워야 할 내용'으로 둔다. 개발 기술은 About me와 같다.
+QA_SKILLS = [
+    ('QA', [
+        (T('QA 도구 · 방법 (예: 이슈 관리 도구)'), T('어디에 썼는지'), []),
+        (T('QA 도구 · 방법'), T('어디에 썼는지'), []),
+    ]),
+] + DEV_SKILLS
+
+def page_qa():
+    root = ''
+    cases = ''.join(qa_case(*c) for c in QA_CASES)
+    letter = (
+        letter_q('01', 'qa-intro', '자기소개', [
+            '어떤 사람인지 (게임을 하며 불편을 찾는 습관 등)',
+            'QA라는 직무로 방향을 정하게 된 계기',
+        ]) + '\n' +
+        letter_q('02', 'qa-competency', 'QA로서의 역량', [
+            '문제를 재현하고 원인을 좁혀 간 경험 (예: 조준선과 실제 포션이 어긋난 문제)',
+            '결과를 수치나 기준으로 확인한 경험 (예: 착탄 오차 5회 측정)',
+            '발견한 문제를 팀원에게 전달하고 함께 정한 경험',
+        ], note='개발자용 자기소개서의 "원인을 끝까지 좁혀 가는 문제 해결" 문단을 재료로 쓸 수 있습니다.') + '\n' +
+        letter_q('03', 'qa-motivation', '지원동기', [
+            '게임 QA에 지원하는 이유',
+            '개발 경험이 QA 업무에 어떻게 도움이 되는지',
+            '입사 후 목표',
+        ], note='공개 사이트이므로 회사 이름 없는 일반형으로 씁니다.')
+    )
+    main = f'''
+  <main id="top">
+    <!-- ===== HERO: 인적사항 ===== -->
+    <section class="hero hero--profile" id="home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="dot"></span><span>게임 QA 포트폴리오</span></p>
+
+          <h1 class="hero__title reveal">
+            <span class="line">{T('헤드라인', sm=False)}</span>
+          </h1>
+
+          <p class="hero__who reveal">{NAME} <span class="hero__role">/ 게임 QA</span></p>
+          <p class="hero__lead reveal">{T('소개 두 줄')}</p>
+
+          <dl class="profile reveal">
+            <div><dt>이메일</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+            <div><dt>전화</dt><dd>{PHONE}</dd></div>
+          </dl>
+
+          <ul class="link-row reveal" aria-label="외부 링크">
+            <li><a class="chip-link" href="{GITHUB}" target="_blank" rel="noopener">{GITHUB_SVG}GitHub</a></li>
+          </ul>
+        </div>
+
+        <!-- 증명사진 -->
+        <figure class="photo reveal">
+          <span class="photo__sticker">v1.1</span>
+          <div class="ph-media ph-media--portrait" data-label="증명사진 (3:4)"></div>
+          <figcaption>
+            <strong>{NAME}</strong>
+            <span>GAME QA</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== 본문 + 왼쪽 목차 ===== -->
+    <div class="container about-layout">
+      <aside class="side-toc" aria-label="목차">
+        <p class="side-toc__title">목차</p>
+        <ol>
+          <li><a href="#qa-work">QA 관점으로 본 작업</a></li>
+          <li><a href="#education">학력 · 교육</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#letter">자기소개서</a></li>
+          <li><a href="#skills">기술</a></li>
+        </ol>
+      </aside>
+
+      <div class="about-content">
+        <!-- 01 QA 관점으로 본 작업: 문장은 포트폴리오 원문, 카드 제목만 붙임 (QA_CASES) -->
+        <section class="a-sec" id="qa-work">
+          <div class="section__head reveal">
+            <h2 class="section__title">QA 관점으로 본 작업</h2>
+          </div>
+          <div class="qa-cases">{cases}
+            <div class="todo-block reveal">
+              <b>채워야 할 내용 · QA 경험</b>
+              <p>테스트 케이스 작성, 버그 리포트, QA 교육·실무 경험이 있다면 여기에 카드로 추가</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 학력 · 교육 -->
+        <section class="a-sec" id="education">
+          <div class="section__head reveal">
+            <h2 class="section__title">학력 · 교육</h2>
+          </div>
+          <div class="edu reveal">
+            <ol>{EDU_ROWS}
+            </ol>
+          </div>
+        </section>
+
+        <!-- 03 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
+        <section class="a-sec" id="projects">
+          <div class="section__head reveal">
+            <h2 class="section__title">프로젝트</h2>
+            <a class="section__more" href="projects.html">전체 보기 →</a>
+          </div>
+          <div class="proj-box reveal">
+            <ol class="prows" data-project-rows></ol>
+          </div>
+        </section>
+
+        <!-- 04 자기소개서 (QA용) -->
+        <section class="a-sec" id="letter">
+          <div class="section__head reveal">
+            <h2 class="section__title">자기소개서</h2>
+          </div>
+          <article class="letter-paper reveal">{letter}
+          </article>
+        </section>
+
+        <!-- 05 기술 -->
+        <section class="a-sec" id="skills">
+          <div class="section__head reveal">
+            <h2 class="section__title">기술</h2>
+          </div>
+          <div class="skills">{skills_html('skill-', QA_SKILLS)}
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>'''
+    return head('About me | 게임 QA 포트폴리오', root) + '\n' + body_open(root, 'about') + nav(root, 'about') + '\n' + main + '\n' + footer(root)
+
 os.makedirs(os.path.join(OUT, 'projects'), exist_ok=True)
 
 w = lambda rel, txt: open(os.path.join(OUT, rel), 'w', encoding='utf-8').write(txt)
@@ -719,4 +926,13 @@ if 'projects' in ONLY:
     w('assets/js/projects.js', write_projects_js())
     for k, pr in enumerate(PROJECTS):
         w(p_href(k), page_detail(k) if pr else page_detail_placeholder(k))
+if 'qa' in ONLY:
+    # 게임 QA 사이트: 같은 페이지를 qa/ 아래에 만든다. assets/는 저장소 루트의 것을 함께 쓴다.
+    UP = '../'
+    DESC = '게임 QA 포트폴리오'
+    os.makedirs(os.path.join(OUT, 'qa/projects'), exist_ok=True)
+    w('qa/index.html', page_qa())
+    w('qa/projects.html', page_projects())
+    for k, pr in enumerate(PROJECTS):
+        w('qa/' + p_href(k), page_detail(k) if pr else page_detail_placeholder(k))
 print('ok:', ', '.join(sorted(ONLY)))

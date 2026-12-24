@@ -19,6 +19,7 @@
 
 ```
 index.html                 About me — 메인 (인적사항 · 학력/교육 · 프로젝트 · 자기소개서 · 기술)
+qa/                        게임 QA 지원용 사이트 (About me · 프로젝트 목록 · 상세 페이지를 따로 둔다. assets/는 함께 씀)
 projects.html              프로젝트 목록 (최신순)
 cover-letter.html          예전 자기소개서 주소 → index.html#letter 로 넘김
 projects/pomunculus.html   프로젝트 상세 — Pomunculus
@@ -48,7 +49,8 @@ pip install pillow
 python3 tools/build.py .
 ```
 
-- `python3 tools/build.py . projects`처럼 일부만 만들 수 있습니다 (`about`, `letter`, `projects`).
+- `python3 tools/build.py . projects`처럼 일부만 만들 수 있습니다 (`about`, `qa`, `letter`, `projects`).
+- 게임 QA 사이트(`qa/`) About me의 작업 카드는 `tools/build.py`의 `QA_CASES`에 있습니다. 문장은 포트폴리오 원문 그대로이고, 카드 제목만 붙였습니다.
 - 다시 만든 페이지는 HTML을 직접 고친 내용이 덮어써집니다. HTML에 직접 채운 페이지는 스크립트의 같은 자리도 함께 고치거나, 그 페이지는 빼고 실행해 주세요.
 
 ## 프로젝트 페이지
