@@ -4,6 +4,8 @@
 
 ### [🔗 홈페이지 바로가기](https://dlzkap11.github.io)
 
+### [🔗 게임 QA 지원용 페이지 바로가기](https://dlzkap11.github.io/qa/)
+
 입사지원서를 홈페이지로 옮긴 포트폴리오 사이트입니다. GitHub Pages로 배포됩니다.
 이 사이트는 Claude Code와 함께 만들었습니다.
 
