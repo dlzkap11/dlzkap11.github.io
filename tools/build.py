@@ -330,7 +330,7 @@ PROJECTS = [
          thumb='UDTT_InGameMap', banner='UDTT_InGameMap',
          github='https://github.com/dlzkap11/DEVELROCKET_NETWORK_TeamProject',
          metrics={}),
-    None,  # 세 번째 프로젝트 자리 (projects/project-3.html)
+    # None,  # 세 번째 프로젝트 자리. 지금은 내려 둠. 주석을 풀고 다시 만들면 projects/project-3.html로 돌아온다
 ]
 for pr in PROJECTS:
     if pr:
