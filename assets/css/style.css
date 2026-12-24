@@ -401,9 +401,6 @@ ol, ul { padding: 0; list-style: none; }
 .tech { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 12px; }
 .tech__item { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); }
 .tech__logo { flex: none; width: 32px; height: 32px; fill: currentColor; color: var(--ink); }
-/* 글자로 만든 로고 (C#): 바탕은 지정한 색, 글자는 흰색 */
-.tech__logo--text { display: grid; place-items: center; border-radius: 8px; background: currentColor; font-size: 0; }
-.tech__logo--text::before { content: "C#"; color: #fff; font-family: var(--mono); font-size: 13px; font-weight: 800; }
 .tech__text { display: grid; gap: 2px; }
 .tech__text small { font-size: 12px; font-weight: 700; color: var(--ink-3); }
 .tech__text strong { font-size: 16px; font-weight: 700; }

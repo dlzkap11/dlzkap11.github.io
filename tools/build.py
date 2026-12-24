@@ -755,19 +755,22 @@ def page_letter():
 # 구성과 디자인은 개발자 사이트와 같다. 기술은 QA와 관련된 항목만 둔다.
 # =====================================================================
 # QA 기술: 로고와 이름만 보여 준다. (분류, [(이름, 아이콘, 색, 도구 분류)])
-#   아이콘 모양은 tools/icons/*.path (Simple Icons, CC0). 색이 None이면 글자색(다크 모드에서 바뀜)
+#   아이콘은 tools/icons/: *.path는 Simple Icons(CC0) 모양, *.svg는 색이 든 로고 그대로(C#: Devicon, MIT).
+#   색이 None이면 글자색(다크 모드에서 바뀜)
 ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons')
 QA_TECH = [
-    ('기술', [('C#', 'csharp', '#68217A', ''), ('Unity', 'unity', None, '')]),
+    ('기술', [('C#', 'csharp', None, ''), ('Unity', 'unity', None, '')]),
     ('도구', [('GitHub', 'github', None, '버전 관리'), ('Jira', 'jira', '#0052CC', '이슈 관리'), ('Google Sheets', 'googlesheets', '#34A853', '문서 관리')]),
     ('AI', [('Claude', 'claude', '#D97757', '')]),
 ]
 
 def tech_icon(icon, color):
+    svg = os.path.join(ICON_DIR, icon + '.svg')
+    if os.path.exists(svg):
+        # 색이 들어 있는 로고 그대로 (C#: Devicon, MIT)
+        data = open(svg, encoding='utf-8').read().strip()
+        return data.replace('<svg ', '<svg class="tech__logo tech__logo--color" aria-hidden="true" ', 1)
     style = f' style="color:{color}"' if color else ''
-    if icon == 'csharp':
-        # Simple Icons에 C# 로고가 없어 글자로 만든 표시
-        return f'<span class="tech__logo tech__logo--text"{style} aria-hidden="true">C#</span>'
     d = open(os.path.join(ICON_DIR, icon + '.path'), encoding='utf-8').read().strip()
     return f'<svg class="tech__logo" viewBox="0 0 24 24"{style} aria-hidden="true"><path d="{d}" /></svg>'
 
