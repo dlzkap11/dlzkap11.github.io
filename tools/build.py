@@ -754,18 +754,35 @@ def page_letter():
 # 게임 QA 지원용 사이트 (qa/) — About me(qa/index.html), 프로젝트 목록, 상세 페이지를 따로 만든다.
 # 구성과 디자인은 개발자 사이트와 같다. 기술은 QA와 관련된 항목만 둔다.
 # =====================================================================
-# QA 기술: QA와 관련된 항목만. QA 도구 · 방법은 아직 모르는 내용이라 '채워야 할 내용'으로 둔다.
-QA_SKILLS = [
-    ('QA', [
-        (T('QA 도구 · 방법 (예: 이슈 관리 도구)'), T('어디에 썼는지'), []),
-        (T('QA 도구 · 방법'), T('어디에 썼는지'), []),
-    ]),
-    ('Tools · Collaboration', [
-        ('Unity 6', '프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
-        ('Git · GitHub', '버전 관리', []),
-        ('Claude Code', '코드 리뷰 · 원인 분석', []),
-    ]),
+# QA 기술: 로고와 이름만 보여 준다. (분류, [(이름, 아이콘, 색, 도구 분류)])
+#   아이콘 모양은 tools/icons/*.path (Simple Icons, CC0). 색이 None이면 글자색(다크 모드에서 바뀜)
+ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons')
+QA_TECH = [
+    ('기술', [('C#', 'csharp', '#68217A', ''), ('Unity', 'unity', None, '')]),
+    ('도구', [('GitHub', 'github', None, '버전 관리'), ('Jira', 'jira', '#0052CC', '이슈 관리'), ('Google Sheets', 'googlesheets', '#34A853', '문서 관리')]),
+    ('AI', [('Claude', 'claude', '#D97757', '')]),
 ]
+
+def tech_icon(icon, color):
+    style = f' style="color:{color}"' if color else ''
+    if icon == 'csharp':
+        # Simple Icons에 C# 로고가 없어 글자로 만든 표시
+        return f'<span class="tech__logo tech__logo--text"{style} aria-hidden="true">C#</span>'
+    d = open(os.path.join(ICON_DIR, icon + '.path'), encoding='utf-8').read().strip()
+    return f'<svg class="tech__logo" viewBox="0 0 24 24"{style} aria-hidden="true"><path d="{d}" /></svg>'
+
+def qa_tech_html():
+    out = ''
+    for title, items in QA_TECH:
+        lis = ''.join(f'''
+                <li class="tech__item">{tech_icon(icon, color)}<span class="tech__text">{f'<small>{kind}</small>' if kind else ''}<strong>{name}</strong></span></li>''' for name, icon, color, kind in items)
+        out += f'''
+            <div class="tech-group reveal">
+              <h3>{title}</h3>
+              <ul class="tech">{lis}
+              </ul>
+            </div>'''
+    return out
 
 def page_qa():
     root = ''
@@ -871,7 +888,7 @@ def page_qa():
           <div class="section__head reveal">
             <h2 class="section__title">기술</h2>
           </div>
-          <div class="skills">{skills_html('skill-', QA_SKILLS)}
+          <div class="techs">{qa_tech_html()}
           </div>
         </section>
 
