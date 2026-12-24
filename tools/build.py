@@ -814,7 +814,9 @@ def page_qa():
           <p class="eyebrow reveal"><span class="dot"></span><span>게임 QA 포트폴리오</span></p>
 
           <h1 class="hero__title reveal">
-            <span class="line">{T('헤드라인', sm=False)}</span>
+            <span class="line">게임의</span>
+            <span class="line"><mark class="friction">품질</mark>을</span>
+            <span class="line">책임지는 QA</span>
           </h1>
 
           <p class="hero__who reveal">{NAME} <span class="hero__role">/ 게임 QA</span></p>
