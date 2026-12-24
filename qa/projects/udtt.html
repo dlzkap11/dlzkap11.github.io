@@ -6,7 +6,7 @@
   <title>U.D.T.T Tower Company | 포트폴리오</title>
   <meta name="description" content="게임 QA 포트폴리오" />
   <link rel="stylesheet" href="../../assets/fonts/pretendard/pretendard.css" />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=ed2828a6" />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=e2e005ee" />
   <script>
     // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
     (function () {
@@ -62,7 +62,6 @@
           <h1 class="d-banner__title">U.D.T.T Tower Company</h1>
           <p class="d-banner__summary">2D 협동 타워 디펜스. 1~4명이 타워를 구매·설치·합성해 공동 체력을 지키는 멀티플레이 게임</p>
           <div class="d-banner__btns">
-            <a class="btn btn--light btn--sm" href="../../assets/pdf/udtt.pdf" target="_blank" rel="noopener">PDF로 보기 ↗</a>
             <a class="btn btn--glass btn--sm" href="https://github.com/dlzkap11/DEVELROCKET_NETWORK_TeamProject" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
@@ -92,7 +91,7 @@
           <div class="overview-rows reveal">
             <div class="overview-row"><span class="overview-row__k">담당</span><div>맵 에디터 · 타일맵과 경로 탐색 · 맵 선택 동기화 · 계정·접속 · 로비와 방</div></div>
             <div class="overview-row"><span class="overview-row__k">핵심 기술</span><ul class="tags"><li>맵 문자열 직렬화</li><li>A* 경로 탐색</li><li>방 속성 동기화</li></ul></div>
-            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="https://github.com/dlzkap11/DEVELROCKET_NETWORK_TeamProject" target="_blank" rel="noopener">GitHub ↗</a><a href="../../assets/pdf/udtt.pdf" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
+            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="https://github.com/dlzkap11/DEVELROCKET_NETWORK_TeamProject" target="_blank" rel="noopener">GitHub ↗</a></div></div>
           </div>
           <div class="toc-cards reveal">
             <a class="toc-card" href="#work-1">
@@ -116,9 +115,12 @@
         <section class="d-sec" id="work-1">
           <h2 class="d-sec__title"><span class="section__no">01</span>사용자 맵 에디터</h2>
           <p class="d-sec__sub">직접 그린 맵으로 함께 플레이하기</p>
+          <dl class="qa-sum reveal"><div><dt>문제</dt><dd>그런데 길이 끊긴 맵이 게임에 들어오거나 플레이어마다 다른 맵이 열리면 게임이 성립하지 않는다.</dd></div><div><dt>대응</dt><dd><b>길이 끊긴 맵은 게임에 들어가지 않는다.</b> 게시할 때와 방장이 맵을 고를 때 두 번 검사한다.</dd></div><div><dt>결과와 남은 한계</dt><dd>한계: 검사는 길이 이어졌는지만 본다. 게시 전에 만든 사람이 직접 클리어해야 공개되게 했다면, 유저 맵의 최소한의 품질을 보장할 수 있었다.</dd></div></dl>
           <div class="w-sub w-sub--feature"><h3 class="w-h">기능 설명</h3><p class="w-p">플레이어는 타일을 칠해 직접 맵을 만들고, 게시한 맵을 방에서 골라 함께 플레이한다. 그런데 길이 끊긴 맵이 게임에 들어오거나 플레이어마다 다른 맵이 열리면 게임이 성립하지 않는다. 그래서 <b>검사를 통과한 맵만 공개</b>하고, 방장이 고른 맵을 <b>모든 플레이어가 같은 내용으로 받게</b> 했다.</p>
 <div class="w-grid w-grid--2 reveal"><figure class="w-fig"><span class="w-fig__label">① 검사 실패</span><a class="w-img" href="../../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" alt="맵 에디터에서 길이 끊긴 맵을 검사한 화면: 오른쪽 Map Info에 시작점 두 곳에서 도착점까지 길이 없다는 오류가 빨간 글씨로 나온다" width="1920" height="1080" loading="lazy" /></a><figcaption>시작점 두 곳 모두 도착점까지 길이 없어 오류가 난다</figcaption></figure><figure class="w-fig"><span class="w-fig__label">② 검사 통과</span><a class="w-img" href="../../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" alt="같은 맵의 길을 도착점까지 이은 뒤 검사한 화면: Map Info에 &quot;OK! Map is valid.&quot;가 나온다" width="1920" height="1080" loading="lazy" /></a><figcaption>길을 이으면 검사를 통과하고 게시할 수 있다</figcaption></figure></div>
 <div class="w-grid w-grid--2 reveal"><figure class="w-fig"><span class="w-fig__label">③ 맵 선택</span><a class="w-img is-tall" href="../../assets/img/projects/udtt/UDTT_MapSelect.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_MapSelect.webp" alt="방 화면의 맵 선택 드롭다운: Random, 기본 맵 Basic·Windmill과 함께 플레이어가 게시한 맵이 &quot;이름 (by 만든 사람)&quot; 형식으로 나온다" width="430" height="675" loading="lazy" /></a><figcaption>게시한 맵은 방의 맵 목록에 기본 맵과 함께 나온다</figcaption></figure><figure class="w-fig"><span class="w-fig__label">④ 실제 플레이</span><a class="w-img" href="../../assets/img/projects/udtt/UDTT_UserMapPlay.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_UserMapPlay.webp" alt="에디터에서 만든 맵으로 실제 플레이하는 화면: 시작점 두 곳에서 나온 적들이 길을 따라 하나의 도착점으로 이동하고, 건설 칸에 타워가 설치되어 있다" width="1113" height="625" loading="lazy" /></a><figcaption>에디터에서 만든 맵(시작점 2개)으로 실제 플레이한다</figcaption></figure></div></div>
+<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>길이 끊긴 맵은 게임에 들어가지 않는다.</b> 게시할 때와 방장이 맵을 고를 때 두 번 검사한다.</li><li><b>플레이어가 만든 맵으로 모두가 같은 맵에서 플레이한다.</b></li></ul>
+<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Known issues</span><h4>알려진 이슈</h4></header><ul class="nx-list"><li><span class="nx-tag">한계</span><div>불러오기는 가장 최근에 저장한 맵 하나만 연다. 목록에서 고르는 화면은 만들지 못했다.</div></li><li><span class="nx-tag">한계</span><div>검사는 길이 이어졌는지만 본다. 게시 전에 만든 사람이 직접 클리어해야 공개되게 했다면, 유저 맵의 최소한의 품질을 보장할 수 있었다.</div></li></ul></aside></div>
 <div class="w-sub w-sub--impl"><h3 class="w-h">구현 내용</h3><p class="w-design reveal"><span class="w-design__k">설계</span><span>맵은 칸마다 글자 하나인 문자열로 저장한다. Firebase·방 속성·인게임이 모두 이 문자열 하나를 주고받는다.</span></p>
 <h4 class="w-h4">만들기: 그리기 → 검사 → 저장 · 게시</h4>
 <figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../../assets/img/projects/udtt/UDTT_MapEditorFlow.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_MapEditorFlow.webp" alt="맵 에디터 흐름: ① 그리기 → ② 검사(게시할 때만) → ③ 문자열로 변환(칸당 1글자) → ④ 저장·게시. 저장은 내 맵 목록에 보관하고, 게시는 이름과 크기만 담아 공개 목록에 올린다" width="1840" height="584" loading="lazy" /></a></figure>
@@ -133,22 +135,21 @@
     <span class="c-kw">if</span> (changed.<span class="c-type">TryGetValue</span>(<span class="c-type">RoomProps</span>.<span class="c-type">MapIdKey</span>, <span class="c-kw">out</span> <span class="c-kw">object</span> v) &amp;&amp; v <span class="c-kw">is</span> <span class="c-kw">string</span> id &amp;&amp; id != <span class="c-type">RoomProps</span>.<span class="c-type">RandomId</span>)
         <span class="c-type">PhotonNetwork</span>.<span class="c-type">LoadLevel</span>(<span class="c-str">&quot;GameScene&quot;</span>);
 }</code></pre></figure></div>
-<div class="w-sub w-sub--why"><h3 class="w-h">기술 선택 이유</h3><ul class="w-list"><li><b>문자열 하나로 저장한다.</b> 격자를 배열 그대로 Firebase에 넣으면 칸 하나하나가 따로 저장되고, 방 속성에 넣으려면 다시 변환해야 한다. 문자열 하나면 Firebase와 방 속성에 같은 값을 그대로 넣고, 한 번에 읽고 쓴다.</li><li><b>RPC 대신 방 속성을 쓴다.</b> 고른 맵은 "지금 선택된 값" 하나만 있으면 되는 상태라, 한 번 보내고 끝나는 RPC보다 서버에 남는 방 속성이 맞다. 대기 중에 방에 들어온 플레이어도, 씬이 바뀐 뒤의 게임 씬도 같은 값을 바로 읽는다.</li><li><b>반영을 기다린다.</b> 뽑은 맵을 쓰자마자 씬을 넘기면, 게임 씬이 아직 이전 값(Random)을 읽을 수 있다.</li></ul></div>
-<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>길이 끊긴 맵은 게임에 들어가지 않는다.</b> 게시할 때와 방장이 맵을 고를 때 두 번 검사한다.</li><li><b>플레이어가 만든 맵으로 모두가 같은 맵에서 플레이한다.</b></li></ul>
-<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Next patch</span><h4>한계와 다음 단계</h4></header><ul class="nx-list"><li><span class="nx-tag">한계</span><div>불러오기는 가장 최근에 저장한 맵 하나만 연다. 목록에서 고르는 화면은 만들지 못했다.</div></li><li><span class="nx-tag">한계</span><div>검사는 길이 이어졌는지만 본다. 게시 전에 만든 사람이 직접 클리어해야 공개되게 했다면, 유저 맵의 최소한의 품질을 보장할 수 있었다.</div></li></ul></aside></div>
+<details class="w-sub w-sub--why w-fold"><summary class="w-h">기술 선택 이유<span class="w-fold__hint">펼쳐 보기</span></summary><ul class="w-list"><li><b>문자열 하나로 저장한다.</b> 격자를 배열 그대로 Firebase에 넣으면 칸 하나하나가 따로 저장되고, 방 속성에 넣으려면 다시 변환해야 한다. 문자열 하나면 Firebase와 방 속성에 같은 값을 그대로 넣고, 한 번에 읽고 쓴다.</li><li><b>RPC 대신 방 속성을 쓴다.</b> 고른 맵은 "지금 선택된 값" 하나만 있으면 되는 상태라, 한 번 보내고 끝나는 RPC보다 서버에 남는 방 속성이 맞다. 대기 중에 방에 들어온 플레이어도, 씬이 바뀐 뒤의 게임 씬도 같은 값을 바로 읽는다.</li><li><b>반영을 기다린다.</b> 뽑은 맵을 쓰자마자 씬을 넘기면, 게임 씬이 아직 이전 값(Random)을 읽을 수 있다.</li></ul></details>
         </section>
 
         <section class="d-sec" id="work-2">
           <h2 class="d-sec__title"><span class="section__no">02</span>타일맵과 경로 탐색</h2>
           <p class="d-sec__sub">팀원이 바로 쓰는 맵 만들기</p>
+          <dl class="qa-sum reveal"><div><dt>문제</dt><dd>적·타워·카메라를 맡은 팀원들이 모두 맵 정보를 써야 했다.</dd></div><div><dt>대응</dt><dd>그래서 칸의 종류를 타일 데이터로 정하고, 경로와 칸 종류를 물어볼 수 있는 함수를 <code>MapManager</code>에 모았다.</dd></div><div><dt>결과와 남은 한계</dt><dd>다음 단계: 작업을 정리하면서, 타워 디펜스에서는 최단 경로가 좋은 경로가 아니라는 것을 알게 됐다. 맵을 그린 사람이 길을 돌아가게 만들어도 A*는 지름길을 고른다.</dd></div></dl>
           <div class="w-sub w-sub--feature"><h3 class="w-h">기능 설명</h3><p class="w-p">적은 시작점에서 도착점까지 길을 따라 움직이고, 타워는 건설 칸에만 지을 수 있다. 적·타워·카메라를 맡은 팀원들이 모두 맵 정보를 써야 했다. 그래서 칸의 종류를 타일 데이터로 정하고, 경로와 칸 종류를 물어볼 수 있는 함수를 <code>MapManager</code>에 모았다.</p>
 <figure class="w-fig w-fig--single reveal"><a class="w-img" href="../../assets/img/projects/udtt/UDTT_InGameMap.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_InGameMap.webp" alt="게임 화면: 적이 길을 따라 이동하고, 렌치 표시가 있는 건설 칸에 타워가 설치되어 있다" width="1920" height="1080" loading="lazy" /></a><figcaption>길을 따라 오는 적과 건설 칸(렌치 표시)에 지은 타워.</figcaption></figure></div>
+<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>적·스테이지·타워·카메라가 모두 <code>MapManager</code> 하나에서 맵 정보를 받는다.</b></li><li><b>시작점이 여러 개인 맵도 지원한다.</b> 적이 여러 방향에서 들어온다.</li></ul>
+<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Known issues</span><h4>알려진 이슈</h4></header><ul class="nx-list"><li><span class="nx-tag nx-tag--next">다음 단계</span><div>작업을 정리하면서, 타워 디펜스에서는 최단 경로가 좋은 경로가 아니라는 것을 알게 됐다. 맵을 그린 사람이 길을 돌아가게 만들어도 A*는 지름길을 고른다.<ul><li>"직진하다가 막히면 꺾는다"처럼 길을 따라가면 그린 길이 곧 적의 경로가 된다. 다만 갈림길에서 꺾는 방향과 같은 길을 계속 도는 맵을 막는 규칙이 함께 필요하다.</li></ul></div></li></ul><figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../../assets/img/projects/udtt/UDTT_PathCompare.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_PathCompare.webp" alt="같은 맵, 다른 경로: 왼쪽 A*는 교차로에서 바로 내려가 고리를 건너뛰어 9칸만 지난다. 오른쪽 길 따라가기는 고리를 한 바퀴 돈 뒤 교차로로 돌아와 내려가 27칸을 지나, 그린 길이 그대로 적의 경로가 된다" width="1840" height="940" loading="lazy" /></a></figure></aside></div>
 <div class="w-sub w-sub--impl"><h3 class="w-h">구현 내용</h3><p class="w-design reveal"><span class="w-design__k">설계</span><span>보이는 타일과 규칙 타일을 나누고, 규칙 타일로 격자와 경로를 만든다.</span></p>
 <figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../../assets/img/projects/udtt/UDTT_MapPathfinding.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_MapPathfinding.webp" alt="타일맵과 경로 탐색: 왼쪽은 시작점·길·건설 칸·도착점·막힌 칸으로 이뤄진 격자와, 꺾이는 지점 4개만 남긴 경로(칸 13개 → 지점 4개). 오른쪽은 타일맵 → 격자 → A* 경로 탐색 → 꺾이는 지점만 남김 → MapManager 순서" width="1840" height="720" loading="lazy" /></a></figure>
 <ul class="w-list"><li><b>칸 종류는 타일에 둔다:</b> 규칙 타일맵의 타일마다 길·건설 칸 같은 종류를 갖는다.</li><li><b>경로는 꺾이는 지점만 남긴다:</b> A*로 찾은 경로에서 방향이 바뀌는 칸만 남기고 번호를 붙인다. 적을 만들 때는 이 번호만 보낸다.</li><li><b>팀원은 <code>MapManager</code>에 묻는다:</b> 적은 경로 번호로 경로를, 타워는 칸 좌표로 칸 종류를 받는다.</li></ul></div>
-<div class="w-sub w-sub--why"><h3 class="w-h">기술 선택 이유</h3><ul class="w-list"><li><b>A*로 경로를 찾는다.</b> 모든 길의 비용이 같아 칸마다 비용을 따지는 다익스트라는 필요 없고, BFS는 같은 최단 경로를 찾지만 사방으로 넓게 탐색한다. A*는 도착점까지의 거리(맨해튼 거리)로 도착점 쪽부터 탐색해 확인하는 칸이 적다.</li><li><b>규칙 타일맵과 그림 타일맵을 나눈다.</b> 하나로 쓰면 그림 타일마다 길·건설 칸 같은 종류를 붙여야 하고, 모서리·이음매처럼 그림이 여러 장인 길은 그림마다 종류를 맞춰야 한다. 나눠 두면 규칙은 5종류 타일로만 판단하고, 그림은 룰 타일이 주변 칸에 맞춰 알아서 고른다.</li></ul></div>
-<div class="w-sub w-sub--result"><h3 class="w-h">결과</h3><ul class="w-list"><li><b>적·스테이지·타워·카메라가 모두 <code>MapManager</code> 하나에서 맵 정보를 받는다.</b></li><li><b>시작점이 여러 개인 맵도 지원한다.</b> 적이 여러 방향에서 들어온다.</li></ul>
-<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Next patch</span><h4>한계와 다음 단계</h4></header><ul class="nx-list"><li><span class="nx-tag nx-tag--next">다음 단계</span><div>작업을 정리하면서, 타워 디펜스에서는 최단 경로가 좋은 경로가 아니라는 것을 알게 됐다. 맵을 그린 사람이 길을 돌아가게 만들어도 A*는 지름길을 고른다.<ul><li>"직진하다가 막히면 꺾는다"처럼 길을 따라가면 그린 길이 곧 적의 경로가 된다. 다만 갈림길에서 꺾는 방향과 같은 길을 계속 도는 맵을 막는 규칙이 함께 필요하다.</li></ul></div></li></ul><figure class="w-fig w-fig--single reveal"><a class="w-img is-diagram" href="../../assets/img/projects/udtt/UDTT_PathCompare.webp" data-zoom><img src="../../assets/img/projects/udtt/UDTT_PathCompare.webp" alt="같은 맵, 다른 경로: 왼쪽 A*는 교차로에서 바로 내려가 고리를 건너뛰어 9칸만 지난다. 오른쪽 길 따라가기는 고리를 한 바퀴 돈 뒤 교차로로 돌아와 내려가 27칸을 지나, 그린 길이 그대로 적의 경로가 된다" width="1840" height="940" loading="lazy" /></a></figure></aside></div>
+<details class="w-sub w-sub--why w-fold"><summary class="w-h">기술 선택 이유<span class="w-fold__hint">펼쳐 보기</span></summary><ul class="w-list"><li><b>A*로 경로를 찾는다.</b> 모든 길의 비용이 같아 칸마다 비용을 따지는 다익스트라는 필요 없고, BFS는 같은 최단 경로를 찾지만 사방으로 넓게 탐색한다. A*는 도착점까지의 거리(맨해튼 거리)로 도착점 쪽부터 탐색해 확인하는 칸이 적다.</li><li><b>규칙 타일맵과 그림 타일맵을 나눈다.</b> 하나로 쓰면 그림 타일마다 길·건설 칸 같은 종류를 붙여야 하고, 모서리·이음매처럼 그림이 여러 장인 길은 그림마다 종류를 맞춰야 한다. 나눠 두면 규칙은 5종류 타일로만 판단하고, 그림은 룰 타일이 주변 칸에 맞춰 알아서 고른다.</li></ul></details>
         </section>
 
         <section class="d-sec" id="work-3">

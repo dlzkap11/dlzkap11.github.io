@@ -436,6 +436,43 @@ def page_projects():
     return head('프로젝트 | 포트폴리오', root) + '\n' + body_open(root, 'projects') + nav(root, 'projects') + '\n' + main + '\n' + footer(root)
 
 # =====================================================================
+# 게임 QA 사이트의 프로젝트 상세 페이지 — 문장은 원문 그대로, 순서와 강조만 바꾼다.
+#   order   : 장 순서 (장 번호는 PDF와 맞게 원래 번호를 그대로 쓴다)
+#   summary : 장 맨 위 요약 세 칸 (문제, 대응, 결과와 남은 한계). 원문에서 발췌한 문장
+# 장 안은 기능 설명 → 결과 → 구현 내용 순서이고, 기술 선택 이유는 접어 둔다.
+# =====================================================================
+QA_SUB_ORDER = ['기능 설명', '결과', '구현 내용', '기술 선택 이유']
+QA_SUB_FOLD = ('기술 선택 이유',)
+QA_NX_LABEL = ('Known issues', '알려진 이슈')
+QA_DETAIL = {
+    'pomunculus': dict(order=[3, 2, 1, 4], summary={
+        3: ['처음에는 조준선과 실제 포션이 조금씩, 일정하지 않게 어긋났다.',
+            '증상으로 원인을 나눠 각각 보정했다.',
+            '평지 10m 착탄 오차를 **12.7~20.9cm → 0.5cm**로 줄였다 (빈 병, 각 5회 측정).<br />한계: 벽을 아슬아슬하게 스치면 물리 엔진의 접촉 여유(`contactOffset`) 때문에 결과가 달라질 수 있다.'],
+        2: ['던지는 동작 중에 누른 입력이 버려지거나, 동작이 끝날 때까지 움직일 수 없으면 조작이 답답하게 느껴질 수 있다.',
+            '속박 등으로 움직일 수 없을 때는 이동 명령을 지워서, 풀린 뒤 갑자기 걷지 않게 한다.',
+            '한계: 타이밍이 애니메이션과 별개의 값이라, 애니메이션을 바꾸면 직접 맞춰야 한다.<br />한계: 발사 전에 피격되면 포션은 남지만 스태미나는 돌려받지 못한다.'],
+        1: ['포션마다 코드를 짜면 종류가 늘수록 감당하기 어렵다.',
+            '`Apply`를 구현하지 않은 효과는 컴파일 단계에서 잡힌다.',
+            '게임 포션 52종 중 **51종을 코드 수정 없이** 데이터로 완성했다. 나머지 1종은 기본 피해만 주는 빈 병이다.'],
+    }),
+    'udtt': dict(order=[1, 2, 3], summary={
+        1: ['그런데 길이 끊긴 맵이 게임에 들어오거나 플레이어마다 다른 맵이 열리면 게임이 성립하지 않는다.',
+            '**길이 끊긴 맵은 게임에 들어가지 않는다.** 게시할 때와 방장이 맵을 고를 때 두 번 검사한다.',
+            '한계: 검사는 길이 이어졌는지만 본다. 게시 전에 만든 사람이 직접 클리어해야 공개되게 했다면, 유저 맵의 최소한의 품질을 보장할 수 있었다.'],
+        2: ['적·타워·카메라를 맡은 팀원들이 모두 맵 정보를 써야 했다.',
+            '그래서 칸의 종류를 타일 데이터로 정하고, 경로와 칸 종류를 물어볼 수 있는 함수를 `MapManager`에 모았다.',
+            '다음 단계: 작업을 정리하면서, 타워 디펜스에서는 최단 경로가 좋은 경로가 아니라는 것을 알게 됐다. 맵을 그린 사람이 길을 돌아가게 만들어도 A\\*는 지름길을 고른다.'],
+    }),
+}
+QA = False  # 게임 QA 사이트를 만드는 중이면 True
+
+def qa_summary(lines):
+    ks = ['문제', '대응', '결과와 남은 한계']
+    cells = ''.join(f'<div><dt>{k}</dt><dd>{mdpage.inline(v).replace("&lt;br /&gt;", "<br />")}</dd></div>' for k, v in zip(ks, lines))
+    return f'<dl class="qa-sum reveal">{cells}</dl>'
+
+# =====================================================================
 # 프로젝트 상세 (projects/<slug>.html)
 # =====================================================================
 def detail_shell(k, title, banner_html, toc_items, content):
@@ -485,6 +522,12 @@ def page_detail(k):
     itch = pr.get('itch')
     itch_btn = f'\n            <a class="btn btn--glass btn--sm" href="{itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>' if itch else ''
     itch_link = f'<a href="{itch}" target="_blank" rel="noopener">itch.io ↗</a>' if itch else ''
+    pdf_btn = f'<a class="btn btn--light btn--sm" href="{root}{UP}{pr["pdf"]}" target="_blank" rel="noopener">PDF로 보기 ↗</a>\n            '
+    pdf_link = '' if QA else f'<a href="{root}{UP}{pr["pdf"]}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a>'
+    qa = QA_DETAIL.get(pr['slug']) if QA else None
+    chapters = d['chapters']
+    if qa:
+        chapters = sorted(chapters, key=lambda c: qa['order'].index(c['no']))
     banner = f'''<div class="d-banner reveal">
         <img class="d-banner__bg" src="{root}{UP}{p_img(pr, pr['banner'])}" alt="" />
         <div class="d-banner__inner">
@@ -492,8 +535,7 @@ def page_detail(k):
           <h1 class="d-banner__title">{html.escape(d['title'])}</h1>
           <p class="d-banner__summary">{mdpage.inline(o.get('게임', ''))}</p>
           <div class="d-banner__btns">
-            <a class="btn btn--light btn--sm" href="{root}{UP}{pr['pdf']}" target="_blank" rel="noopener">PDF로 보기 ↗</a>
-            <a class="btn btn--glass btn--sm" href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_btn}
+            {'' if QA else pdf_btn}<a class="btn btn--glass btn--sm" href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_btn}
           </div>
         </div>
       </div>'''
@@ -503,7 +545,7 @@ def page_detail(k):
               <span class="toc-card__no">{c['no']:02d}</span>
               <strong>{html.escape(c['title'])}</strong>
               <span>{mdpage.inline(d['toc'].get(c['no'], ''))}</span>
-            </a>''' for c in d['chapters'])
+            </a>''' for c in chapters)
     overview = f'''
         <!-- 프로젝트 개요 -->
         <section class="d-sec" id="overview">
@@ -516,7 +558,7 @@ def page_detail(k):
           <div class="overview-rows reveal">
             <div class="overview-row"><span class="overview-row__k">담당</span><div>{mdpage.inline(o.get('담당', ''))}</div></div>
             <div class="overview-row"><span class="overview-row__k">핵심 기술</span><ul class="tags">{tech}</ul></div>
-            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_link}<a href="{root}{UP}{pr['pdf']}" target="_blank" rel="noopener">포트폴리오 PDF ↗</a></div></div>
+            <div class="overview-row"><span class="overview-row__k">링크</span><div class="d-links"><a href="{pr['github']}" target="_blank" rel="noopener">GitHub ↗</a>{itch_link}{pdf_link}</div></div>
           </div>
           <div class="toc-cards reveal">{toc_cards}
           </div>
@@ -526,9 +568,9 @@ def page_detail(k):
         <section class="d-sec" id="work-{c['no']}">
           <h2 class="d-sec__title"><span class="section__no">{c['no']:02d}</span>{html.escape(c['title'])}</h2>
           {f'<p class="d-sec__sub">{mdpage.inline(c["sub"])}</p>' if c['sub'] else ''}
-          {mdpage.render_chapter(c, ctx, pr['metrics'].get(c['no']))}
-        </section>''' for c in d['chapters'])
-    toc_items = [('overview', '프로젝트 개요')] + [(f"work-{c['no']}", f'<span class="toc-no">{c["no"]:02d}</span>{html.escape(c["title"])}') for c in d['chapters']]
+          {qa_summary(qa['summary'][c['no']]) + chr(10) + ' ' * 10 if qa and c['no'] in qa['summary'] else ''}{mdpage.render_chapter(c, ctx, pr['metrics'].get(c['no']), **(dict(order=QA_SUB_ORDER, fold=QA_SUB_FOLD) if qa else {}))}
+        </section>''' for c in chapters)
+    toc_items = [('overview', '프로젝트 개요')] + [(f"work-{c['no']}", f'<span class="toc-no">{c["no"]:02d}</span>{html.escape(c["title"])}') for c in chapters]
     return detail_shell(k, d['title'], banner, toc_items, overview + works)
 
 
@@ -930,6 +972,8 @@ if 'qa' in ONLY:
     # 게임 QA 사이트: 같은 페이지를 qa/ 아래에 만든다. assets/는 저장소 루트의 것을 함께 쓴다.
     UP = '../'
     DESC = '게임 QA 포트폴리오'
+    QA = True
+    mdpage.NX_LABEL = QA_NX_LABEL
     os.makedirs(os.path.join(OUT, 'qa/projects'), exist_ok=True)
     w('qa/index.html', page_qa())
     w('qa/projects.html', page_projects())
