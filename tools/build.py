@@ -752,73 +752,23 @@ def page_letter():
 
 # =====================================================================
 # 게임 QA 지원용 사이트 (qa/) — About me(qa/index.html), 프로젝트 목록, 상세 페이지를 따로 만든다.
-# 구성과 디자인은 개발자 사이트와 같고, About me에 'QA 관점으로 본 작업'을 맨 앞에 둔다.
-# 작업 카드의 문장은 포트폴리오 원문(tools/src/*.md) 그대로. 카드 제목만 붙였다.
+# 구성과 디자인은 개발자 사이트와 같다. 기술은 QA와 관련된 항목만 둔다.
 # =====================================================================
-# (id, 카드 제목, 프로젝트 slug, 장 번호, 원문 문장들, 덧붙일 것)
-#   덧붙일 것: ('table', 머리, 행들) · ('metric', 값, 설명) · ('figs', [(alt, src, 설명)])
-QA_CASES = [
-    ('case-1', '증상으로 원인 나누기', 'pomunculus', 3,
-     ['처음에는 조준선과 실제 포션이 조금씩, 일정하지 않게 어긋났다. 증상으로 원인을 나눠 각각 보정했다.'],
-     ('table', ['원인', '증상', '해결'], [
-         ['물리 적분 오차', '항상 조금 짧고, 멀수록 심하다', '발사 속도에서 반 스텝 중력을 뺀다'],
-         ['콜라이더 모양', '같은 곳을 조준해도 매번 다르다', '박스를 구 콜라이더로 교체'],
-         ['검사 두께', '벽 모서리를 스칠 때만 다르다', '`SphereCast`로 바꾸고 충돌 중심을 맞춘다'],
-     ])),
-    ('case-2', '고친 결과를 수치로 확인하기', 'pomunculus', 3,
-     ['평지 10m 착탄 오차를 **12.7~20.9cm → 0.5cm**로 줄였다 (빈 병, 각 5회 측정).'],
-     ('figs', [('보정 전: 노란 조준선은 벽을 넘지만 빨간 실제 경로는 벽에서 끝난다', 'AimCorrection_Before', '조준선은 벽을 넘어가는데 실제 포션(빨강)은 벽에 걸린다'),
-               ('보정 후: 초록 실제 경로가 조준선과 겹치고 둘 다 벽에서 끝난다', 'AimCorrection_After', '조준선과 실제 포션(초록)이 겹치고 같은 곳에서 끝난다')])),
-    ('case-3', '잘못된 데이터가 게임에 들어오지 않게 막기', 'udtt', 1,
-     ['**검사:** 시작점·도착점·건설 칸이 있는지, 시작점마다 도착점까지 길이 이어지는지 본다. 길 연결은 인게임과 같은 경로 탐색(2장)으로 확인한다.',
-      '**저장과 게시:** 만들다 만 맵은 검사 없이 저장하고, 검사를 통과한 맵만 공개 목록에 올린다.'],
-     ('figs', [('맵 에디터에서 길이 끊긴 맵을 검사한 화면: 오른쪽 Map Info에 시작점 두 곳에서 도착점까지 길이 없다는 오류가 빨간 글씨로 나온다', 'UDTT_MapEditor_Invalid', '시작점 두 곳 모두 도착점까지 길이 없어 오류가 난다'),
-               ('같은 맵의 길을 도착점까지 이은 뒤 검사한 화면: Map Info에 "OK! Map is valid."가 나온다', 'UDTT_MapEditor_Valid', '길을 이으면 검사를 통과하고 게시할 수 있다')])),
-    ('case-4', '실패해도 상태가 어긋나지 않게 하기', 'udtt', 1,
-     ['**실패하면 기록하지 않는다:** 받아 오기나 검사가 실패하면 방 속성을 바꾸지 않아, 이전 선택이 그대로 남는다.',
-      '**무작위 맵은 반영을 확인하고 시작한다:** "Random"을 고른 채 시작하면 방장이 맵 하나를 뽑아 방 속성에 쓰고, 반영됐다는 알림을 받은 뒤에 씬을 넘긴다.'],
-     None),
-    ('case-5', '남은 문제를 한계로 기록하기', 'pomunculus', 3,
-     ['한계: 벽을 아슬아슬하게 스치면 물리 엔진의 접촉 여유(`contactOffset`) 때문에 결과가 달라질 수 있다.'],
-     None),
-    ('case-6', '실행하기 전에 잡히는 구조', 'pomunculus', 1,
-     ['`Apply`를 구현하지 않은 효과는 컴파일 단계에서 잡힌다. 일반 상속에서 빈 `virtual`로 두었다면, 아무 일도 안 일어나는 버그를 실행해 봐야 알 수 있다.'],
-     None),
-]
-
-def qa_case(cid, title, slug, ch, paras, extra):
-    pr = next(x for x in PROJECTS if x and x['slug'] == slug)
-    chap = next(c for c in pr['doc']['chapters'] if c['no'] == ch)
-    src = f'<a class="qa-case__src" href="{with_from(pr["href"] + f"#work-{ch}", cid)}">{html.escape(pr["doc"]["title"].split(" ")[0])} · {ch:02d} {html.escape(chap["title"])}</a>'
-    body = ''.join(f'\n              <p class="qa-case__p">{mdpage.inline(t)}</p>' for t in paras)
-    more = ''
-    if extra and extra[0] == 'table':
-        th = ''.join(f'<th>{h}</th>' for h in extra[1])
-        trs = ''.join('<tr>' + ''.join(f'<td>{mdpage.inline(c)}</td>' for c in r) + '</tr>' for r in extra[2])
-        more = f'\n              <div class="w-table"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
-    elif extra and extra[0] == 'figs':
-        ctx = mdpage.Ctx(slug, UP)
-        figs = ''.join(f'<figure class="w-fig">{ctx.img(alt, name)}<figcaption>{mdpage.inline(cap)}</figcaption></figure>' for alt, name, cap in extra[1])
-        more = f'\n              <div class="w-grid w-grid--2">{figs}</div>'
-    return f'''
-            <article class="qa-case reveal" id="{cid}">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">{title}</h3>
-                {src}
-              </header>{body}{more}
-            </article>'''
-
-# QA 기술: 아직 모르는 내용이라 '채워야 할 내용'으로 둔다. 개발 기술은 About me와 같다.
+# QA 기술: QA와 관련된 항목만. QA 도구 · 방법은 아직 모르는 내용이라 '채워야 할 내용'으로 둔다.
 QA_SKILLS = [
     ('QA', [
         (T('QA 도구 · 방법 (예: 이슈 관리 도구)'), T('어디에 썼는지'), []),
         (T('QA 도구 · 방법'), T('어디에 썼는지'), []),
     ]),
-] + DEV_SKILLS
+    ('Tools · Collaboration', [
+        ('Unity 6', '프로젝트 클라이언트 개발', [('Pomunculus', P1), ('U.D.T.T', P2)]),
+        ('Git · GitHub', '버전 관리', []),
+        ('Claude Code', '코드 리뷰 · 원인 분석', []),
+    ]),
+]
 
 def page_qa():
     root = ''
-    cases = ''.join(qa_case(*c) for c in QA_CASES)
     letter = (
         letter_q('01', 'qa-intro', '자기소개', [
             '어떤 사람인지 (게임을 하며 불편을 찾는 습관 등)',
@@ -877,7 +827,6 @@ def page_qa():
       <aside class="side-toc" aria-label="목차">
         <p class="side-toc__title">목차</p>
         <ol>
-          <li><a href="#qa-work">QA 관점으로 본 작업</a></li>
           <li><a href="#education">학력 · 교육</a></li>
           <li><a href="#projects">프로젝트</a></li>
           <li><a href="#letter">자기소개서</a></li>
@@ -886,20 +835,7 @@ def page_qa():
       </aside>
 
       <div class="about-content">
-        <!-- 01 QA 관점으로 본 작업: 문장은 포트폴리오 원문, 카드 제목만 붙임 (QA_CASES) -->
-        <section class="a-sec" id="qa-work">
-          <div class="section__head reveal">
-            <h2 class="section__title">QA 관점으로 본 작업</h2>
-          </div>
-          <div class="qa-cases">{cases}
-            <div class="todo-block reveal">
-              <b>채워야 할 내용 · QA 경험</b>
-              <p>테스트 케이스 작성, 버그 리포트, QA 교육·실무 경험이 있다면 여기에 카드로 추가</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 02 학력 · 교육 -->
+        <!-- 01 학력 · 교육 -->
         <section class="a-sec" id="education">
           <div class="section__head reveal">
             <h2 class="section__title">학력 · 교육</h2>
@@ -910,7 +846,7 @@ def page_qa():
           </div>
         </section>
 
-        <!-- 03 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
+        <!-- 02 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
         <section class="a-sec" id="projects">
           <div class="section__head reveal">
             <h2 class="section__title">프로젝트</h2>
@@ -921,7 +857,7 @@ def page_qa():
           </div>
         </section>
 
-        <!-- 04 자기소개서 (QA용) -->
+        <!-- 03 자기소개서 (QA용) -->
         <section class="a-sec" id="letter">
           <div class="section__head reveal">
             <h2 class="section__title">자기소개서</h2>
@@ -930,7 +866,7 @@ def page_qa():
           </article>
         </section>
 
-        <!-- 05 기술 -->
+        <!-- 04 기술 -->
         <section class="a-sec" id="skills">
           <div class="section__head reveal">
             <h2 class="section__title">기술</h2>

@@ -52,7 +52,7 @@ python3 tools/build.py .
 ```
 
 - `python3 tools/build.py . projects`처럼 일부만 만들 수 있습니다 (`about`, `qa`, `letter`, `projects`).
-- 게임 QA 사이트(`qa/`) About me의 작업 카드는 `tools/build.py`의 `QA_CASES`에 있습니다. 문장은 포트폴리오 원문 그대로이고, 카드 제목만 붙였습니다.
+- 게임 QA 사이트(`qa/`)의 상세 페이지 배치는 `tools/build.py`의 `QA_DETAIL`(장 순서 · 요약 세 칸)에 있습니다. 문장은 포트폴리오 원문 그대로입니다.
 - 다시 만든 페이지는 HTML을 직접 고친 내용이 덮어써집니다. HTML에 직접 채운 페이지는 스크립트의 같은 자리도 함께 고치거나, 그 페이지는 빼고 실행해 주세요.
 
 ## 프로젝트 페이지
