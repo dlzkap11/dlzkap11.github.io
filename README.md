@@ -23,7 +23,6 @@ projects.html              프로젝트 목록 (최신순)
 cover-letter.html          예전 자기소개서 주소 → index.html#letter 로 넘김
 projects/pomunculus.html   프로젝트 상세 — Pomunculus
 projects/udtt.html         프로젝트 상세 — U.D.T.T Tower Company
-projects/project-3.html    세 번째 프로젝트 자리 (채워야 할 내용)
 assets/js/projects.js      프로젝트 목록 (이름 · 기간 · 한 줄 소개 · 썸네일 · 링크)
 assets/js/main.js          테마 전환, 스크롤 애니메이션, 목차 강조, 바로가기, 뒤로가기, 이미지 크게 보기
 assets/css/style.css       전체 스타일 (라이트/다크 테마 변수 포함)
