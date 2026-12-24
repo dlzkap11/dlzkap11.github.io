@@ -467,42 +467,22 @@ QA_DETAIL = {
 }
 QA = False  # 게임 QA 사이트를 만드는 중이면 True
 
-# 게임 QA 사이트 Pomunculus 상세에 넣는 시스템 기획서 (기획서의 '시스템' 시트, 직접 작성한 부분).
-# 원문은 tools/src/pomunculus-system.json. 문장은 그대로, 담당·비고 열은 넣지 않는다.
-import json
-SYSTEM_SPEC = {'pomunculus': 'pomunculus-system.json'}
-STATUS_CLS = {'검증됨': 'ok', '가설': 'hyp', '팀 결정': 'team'}
+# 게임 QA 사이트 Pomunculus 상세의 시스템 기획서. 내용은 구글 시트에 두고 페이지에는 링크만 둔다.
+SYSTEM_SPEC = {'pomunculus': dict(
+    url='https://docs.google.com/spreadsheets/d/1l6Gx_N-6YNcan_yTtoWIh9j6qUNBobUqhF5KTIqQgq4/edit?usp=sharing',
+    desc='시스템 개요 11개와 규칙 33개. 규칙은 조건 → 결과 → 예외 · 실패 순서로 정리했다.')}
 
 def system_spec_html(slug):
-    data = json.load(open(os.path.join(SRC, SYSTEM_SPEC[slug]), encoding='utf-8'))
-    def cell(v):
-        return html.escape(v or '').replace('\n', '<br />')
-    def badge(v):
-        return f'<span class="st st--{STATUS_CLS.get(v, "etc")}">{cell(v)}</span>'
-    names = {x['id']: x['name'] for x in data['systems']}
-    srows = ''.join(f"<tr><td>{x['id']}</td><td>{cell(x['name'])}</td><td>{cell(x['goal'])}</td><td>{cell(x['action'])}</td><td>{badge(x['status'])}</td></tr>" for x in data['systems'])
-    groups = ''
-    for sid in [x['id'] for x in data['systems']]:
-        rs = [r for r in data['rules'] if r['sys'] == sid]
-        if not rs: continue
-        trs = ''.join(f"<tr><td>{r['id']}</td><td>{cell(r['cond'])}</td><td>{cell(r['result'])}</td><td>{cell(r['exc'])}</td><td>{cell(r['check'])}</td><td>{badge(r['status'])}</td></tr>" for r in rs)
-        groups += f'''
-            <details class="spec-group">
-              <summary><span class="spec-group__id">{sid}</span><strong>{cell(names[sid])}</strong><span class="spec-group__n">규칙 {len(rs)}개</span></summary>
-              <div class="w-table w-table--spec"><table><thead><tr><th>ID</th><th>조건 (만약)</th><th>결과 (이면)</th><th>예외 · 실패</th><th>검증</th><th>상태</th></tr></thead><tbody>{trs}</tbody></table></div>
-            </details>'''
+    sp = SYSTEM_SPEC[slug]
     return f'''
 
         <section class="d-sec" id="system">
           <h2 class="d-sec__title">시스템 기획서</h2>
-          <p class="d-sec__sub">프로젝트 기획서의 시스템 시트 (직접 작성)</p>
-          <div class="w-sub"><h3 class="w-h">시스템 개요</h3>
-            <div class="w-table w-table--spec reveal"><table><thead><tr><th>ID</th><th>시스템</th><th>목적</th><th>플레이어 행동</th><th>상태</th></tr></thead><tbody>{srows}</tbody></table></div>
-          </div>
-          <div class="w-sub"><h3 class="w-h">규칙 <small class="w-h__note">조건 → 결과 → 예외 · 실패</small></h3>
-            <div class="spec-groups reveal">{groups}
-            </div>
-          </div>
+          <a class="spec-link reveal" href="{sp['url']}" target="_blank" rel="noopener">
+            <span class="spec-link__icon" aria-hidden="true">{tech_icon('googlesheets', '#34A853')}</span>
+            <span class="spec-link__text"><strong>Pomunculus 시스템 기획서</strong><small>{sp['desc']}</small></span>
+            <span class="spec-link__go">Google 시트로 보기 ↗</span>
+          </a>
         </section>'''
 
 def qa_summary(lines):
