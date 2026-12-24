@@ -241,7 +241,7 @@ def page_index():
         <!-- 증명사진 -->
         <figure class="photo reveal">
           <span class="photo__sticker">v1.1</span>
-          <div class="ph-media ph-media--portrait" data-label="증명사진 (3:4)"></div>
+          <img class="photo__img" src="{root}{UP}assets/img/profile/photo.webp" alt="{NAME} 증명사진" width="257" height="343" />
           <figcaption>
             <strong>{NAME}</strong>
             <span>GAME DEVELOPER</span>
@@ -821,7 +821,7 @@ def page_qa():
         <!-- 증명사진 -->
         <figure class="photo reveal">
           <span class="photo__sticker">v1.1</span>
-          <div class="ph-media ph-media--portrait" data-label="증명사진 (3:4)"></div>
+          <img class="photo__img" src="{root}{UP}assets/img/profile/photo.webp" alt="{NAME} 증명사진" width="257" height="343" />
           <figcaption>
             <strong>{NAME}</strong>
             <span>GAME QA</span>
