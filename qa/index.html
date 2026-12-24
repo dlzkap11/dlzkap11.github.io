@@ -6,7 +6,7 @@
   <title>About me | 게임 QA 포트폴리오</title>
   <meta name="description" content="게임 QA 포트폴리오" />
   <link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=ed2828a6" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=095c56b5" />
   <script>
     // 페이지가 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
     (function () {
@@ -54,7 +54,9 @@
           <p class="eyebrow reveal"><span class="dot"></span><span>게임 QA 포트폴리오</span></p>
 
           <h1 class="hero__title reveal">
-            <span class="line"><span class="todo">헤드라인</span></span>
+            <span class="line">게임의</span>
+            <span class="line"><mark class="friction">품질</mark>을</span>
+            <span class="line">책임지는 QA</span>
           </h1>
 
           <p class="hero__who reveal">권민수 <span class="hero__role">/ 게임 QA</span></p>
@@ -87,7 +89,6 @@
       <aside class="side-toc" aria-label="목차">
         <p class="side-toc__title">목차</p>
         <ol>
-          <li><a href="#qa-work">QA 관점으로 본 작업</a></li>
           <li><a href="#education">학력 · 교육</a></li>
           <li><a href="#projects">프로젝트</a></li>
           <li><a href="#letter">자기소개서</a></li>
@@ -96,67 +97,7 @@
       </aside>
 
       <div class="about-content">
-        <!-- 01 QA 관점으로 본 작업: 문장은 포트폴리오 원문, 카드 제목만 붙임 (QA_CASES) -->
-        <section class="a-sec" id="qa-work">
-          <div class="section__head reveal">
-            <h2 class="section__title">QA 관점으로 본 작업</h2>
-          </div>
-          <div class="qa-cases">
-            <article class="qa-case reveal" id="case-1">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">증상으로 원인 나누기</h3>
-                <a class="qa-case__src" href="projects/pomunculus.html?from=case-1#work-3">Pomunculus · 03 포물선 투척과 조준선</a>
-              </header>
-              <p class="qa-case__p">처음에는 조준선과 실제 포션이 조금씩, 일정하지 않게 어긋났다. 증상으로 원인을 나눠 각각 보정했다.</p>
-              <div class="w-table"><table><thead><tr><th>원인</th><th>증상</th><th>해결</th></tr></thead><tbody><tr><td>물리 적분 오차</td><td>항상 조금 짧고, 멀수록 심하다</td><td>발사 속도에서 반 스텝 중력을 뺀다</td></tr><tr><td>콜라이더 모양</td><td>같은 곳을 조준해도 매번 다르다</td><td>박스를 구 콜라이더로 교체</td></tr><tr><td>검사 두께</td><td>벽 모서리를 스칠 때만 다르다</td><td><code>SphereCast</code>로 바꾸고 충돌 중심을 맞춘다</td></tr></tbody></table></div>
-            </article>
-            <article class="qa-case reveal" id="case-2">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">고친 결과를 수치로 확인하기</h3>
-                <a class="qa-case__src" href="projects/pomunculus.html?from=case-2#work-3">Pomunculus · 03 포물선 투척과 조준선</a>
-              </header>
-              <p class="qa-case__p">평지 10m 착탄 오차를 <b>12.7~20.9cm → 0.5cm</b>로 줄였다 (빈 병, 각 5회 측정).</p>
-              <div class="w-grid w-grid--2"><figure class="w-fig"><a class="w-img" href="../assets/img/projects/pomunculus/AimCorrection_Before.webp" data-zoom><img src="../assets/img/projects/pomunculus/AimCorrection_Before.webp" alt="보정 전: 노란 조준선은 벽을 넘지만 빨간 실제 경로는 벽에서 끝난다" width="860" height="453" loading="lazy" /></a><figcaption>조준선은 벽을 넘어가는데 실제 포션(빨강)은 벽에 걸린다</figcaption></figure><figure class="w-fig"><a class="w-img" href="../assets/img/projects/pomunculus/AimCorrection_After.webp" data-zoom><img src="../assets/img/projects/pomunculus/AimCorrection_After.webp" alt="보정 후: 초록 실제 경로가 조준선과 겹치고 둘 다 벽에서 끝난다" width="860" height="453" loading="lazy" /></a><figcaption>조준선과 실제 포션(초록)이 겹치고 같은 곳에서 끝난다</figcaption></figure></div>
-            </article>
-            <article class="qa-case reveal" id="case-3">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">잘못된 데이터가 게임에 들어오지 않게 막기</h3>
-                <a class="qa-case__src" href="projects/udtt.html?from=case-3#work-1">U.D.T.T · 01 사용자 맵 에디터</a>
-              </header>
-              <p class="qa-case__p"><b>검사:</b> 시작점·도착점·건설 칸이 있는지, 시작점마다 도착점까지 길이 이어지는지 본다. 길 연결은 인게임과 같은 경로 탐색(2장)으로 확인한다.</p>
-              <p class="qa-case__p"><b>저장과 게시:</b> 만들다 만 맵은 검사 없이 저장하고, 검사를 통과한 맵만 공개 목록에 올린다.</p>
-              <div class="w-grid w-grid--2"><figure class="w-fig"><a class="w-img" href="../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapEditor_Invalid.webp" alt="맵 에디터에서 길이 끊긴 맵을 검사한 화면: 오른쪽 Map Info에 시작점 두 곳에서 도착점까지 길이 없다는 오류가 빨간 글씨로 나온다" width="1920" height="1080" loading="lazy" /></a><figcaption>시작점 두 곳 모두 도착점까지 길이 없어 오류가 난다</figcaption></figure><figure class="w-fig"><a class="w-img" href="../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" data-zoom><img src="../assets/img/projects/udtt/UDTT_MapEditor_Valid.webp" alt="같은 맵의 길을 도착점까지 이은 뒤 검사한 화면: Map Info에 &quot;OK! Map is valid.&quot;가 나온다" width="1920" height="1080" loading="lazy" /></a><figcaption>길을 이으면 검사를 통과하고 게시할 수 있다</figcaption></figure></div>
-            </article>
-            <article class="qa-case reveal" id="case-4">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">실패해도 상태가 어긋나지 않게 하기</h3>
-                <a class="qa-case__src" href="projects/udtt.html?from=case-4#work-1">U.D.T.T · 01 사용자 맵 에디터</a>
-              </header>
-              <p class="qa-case__p"><b>실패하면 기록하지 않는다:</b> 받아 오기나 검사가 실패하면 방 속성을 바꾸지 않아, 이전 선택이 그대로 남는다.</p>
-              <p class="qa-case__p"><b>무작위 맵은 반영을 확인하고 시작한다:</b> "Random"을 고른 채 시작하면 방장이 맵 하나를 뽑아 방 속성에 쓰고, 반영됐다는 알림을 받은 뒤에 씬을 넘긴다.</p>
-            </article>
-            <article class="qa-case reveal" id="case-5">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">남은 문제를 한계로 기록하기</h3>
-                <a class="qa-case__src" href="projects/pomunculus.html?from=case-5#work-3">Pomunculus · 03 포물선 투척과 조준선</a>
-              </header>
-              <p class="qa-case__p">한계: 벽을 아슬아슬하게 스치면 물리 엔진의 접촉 여유(<code>contactOffset</code>) 때문에 결과가 달라질 수 있다.</p>
-            </article>
-            <article class="qa-case reveal" id="case-6">
-              <header class="qa-case__head">
-                <h3 class="qa-case__title">실행하기 전에 잡히는 구조</h3>
-                <a class="qa-case__src" href="projects/pomunculus.html?from=case-6#work-1">Pomunculus · 01 포션 효과 시스템</a>
-              </header>
-              <p class="qa-case__p"><code>Apply</code>를 구현하지 않은 효과는 컴파일 단계에서 잡힌다. 일반 상속에서 빈 <code>virtual</code>로 두었다면, 아무 일도 안 일어나는 버그를 실행해 봐야 알 수 있다.</p>
-            </article>
-            <div class="todo-block reveal">
-              <b>채워야 할 내용 · QA 경험</b>
-              <p>테스트 케이스 작성, 버그 리포트, QA 교육·실무 경험이 있다면 여기에 카드로 추가</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 02 학력 · 교육 -->
+        <!-- 01 학력 · 교육 -->
         <section class="a-sec" id="education">
           <div class="section__head reveal">
             <h2 class="section__title">학력 · 교육</h2>
@@ -183,7 +124,7 @@
           </div>
         </section>
 
-        <!-- 03 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
+        <!-- 02 프로젝트: assets/js/projects.js 내용으로 채워집니다 -->
         <section class="a-sec" id="projects">
           <div class="section__head reveal">
             <h2 class="section__title">프로젝트</h2>
@@ -194,7 +135,7 @@
           </div>
         </section>
 
-        <!-- 04 자기소개서 (QA용) -->
+        <!-- 03 자기소개서 (QA용) -->
         <section class="a-sec" id="letter">
           <div class="section__head reveal">
             <h2 class="section__title">자기소개서</h2>
@@ -244,91 +185,31 @@
           </article>
         </section>
 
-        <!-- 05 기술 -->
+        <!-- 04 기술 -->
         <section class="a-sec" id="skills">
           <div class="section__head reveal">
             <h2 class="section__title">기술</h2>
           </div>
-          <div class="skills">
-            <div class="skill-group reveal">
-              <h3>QA</h3>
-              <ul>
-                <li id="skill-1">
-                  <div class="skill__top"><strong class="skill__name"><span class="todo todo--sm">QA 도구 · 방법 (예: 이슈 관리 도구)</span></strong><span class="skill__where"></span></div>
-                  <p class="skill__use"><span class="todo todo--sm">어디에 썼는지</span></p>
-                </li>
-                <li id="skill-2">
-                  <div class="skill__top"><strong class="skill__name"><span class="todo todo--sm">QA 도구 · 방법</span></strong><span class="skill__where"></span></div>
-                  <p class="skill__use"><span class="todo todo--sm">어디에 썼는지</span></p>
-                </li>
+          <div class="techs">
+            <div class="tech-group reveal">
+              <h3>기술</h3>
+              <ul class="tech">
+                <li class="tech__item"><svg class="tech__logo tech__logo--color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#9B4F96" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z"/><path fill="#68217A" d="M10.7 95.3c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-.9-.1-1.9-.6-2.8l-106.6 62z"/><path fill="#fff" d="M85.3 76.1C81.1 83.5 73.1 88.5 64 88.5c-13.5 0-24.5-11-24.5-24.5s11-24.5 24.5-24.5c9.1 0 17.1 5 21.3 12.5l13-7.5c-6.8-11.9-19.6-20-34.3-20-21.8 0-39.5 17.7-39.5 39.5s17.7 39.5 39.5 39.5c14.6 0 27.4-8 34.2-19.8l-12.9-7.6zM97 66.2l.9-4.3h-4.2v-4.7h5.1L100 51h4.9l-1.2 6.1h3.8l1.2-6.1h4.8l-1.2 6.1h2.4v4.7h-3.3l-.9 4.3h4.2v4.7h-5.1l-1.2 6h-4.9l1.2-6h-3.8l-1.2 6h-4.8l1.2-6h-2.4v-4.7H97zm4.8 0h3.8l.9-4.3h-3.8l-.9 4.3z"/></svg><span class="tech__text"><strong>C#</strong></span></li>
+                <li class="tech__item"><svg class="tech__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z" /></svg><span class="tech__text"><strong>Unity</strong></span></li>
               </ul>
             </div>
-            <div class="skill-group reveal">
-              <h3>Engine</h3>
-              <ul>
-                <li id="skill-3">
-                  <div class="skill__top"><strong class="skill__name">Unity 6</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-3">Pomunculus</a><a href="projects/udtt.html?from=skill-3">U.D.T.T</a></span></div>
-                  <p class="skill__use">프로젝트 클라이언트 개발</p>
-                </li>
-                <li id="skill-4">
-                  <div class="skill__top"><strong class="skill__name">에디터 확장</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-4#work-1">Pomunculus 01</a></span></div>
-                  <p class="skill__use">인스펙터에서 포션 효과 조합</p>
-                </li>
-                <li id="skill-5">
-                  <div class="skill__top"><strong class="skill__name">물리 (Rigidbody · SphereCast)</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-5#work-3">Pomunculus 03</a></span></div>
-                  <p class="skill__use">포물선 투척 · 착탄 오차 보정</p>
-                </li>
-                <li id="skill-6">
-                  <div class="skill__top"><strong class="skill__name">Tilemap · Rule Tile</strong><span class="skill__where"><a href="projects/udtt.html?from=skill-6#work-2">U.D.T.T 02</a></span></div>
-                  <p class="skill__use">타일 기반 맵 구성</p>
-                </li>
+            <div class="tech-group reveal">
+              <h3>도구</h3>
+              <ul class="tech">
+                <li class="tech__item"><svg class="tech__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg><span class="tech__text"><small>버전 관리</small><strong>GitHub</strong></span></li>
+                <li class="tech__item"><svg class="tech__logo" viewBox="0 0 24 24" style="color:#0052CC" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z" /></svg><span class="tech__text"><small>이슈 관리</small><strong>Jira</strong></span></li>
+                <li class="tech__item"><svg class="tech__logo" viewBox="0 0 24 24" style="color:#34A853" aria-hidden="true"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z" /></svg><span class="tech__text"><small>문서 관리</small><strong>Google Sheets</strong></span></li>
               </ul>
             </div>
-            <div class="skill-group reveal">
-              <h3>Language · Design</h3>
-              <ul>
-                <li id="skill-7">
-                  <div class="skill__top"><strong class="skill__name">C#</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-7#work-1">Pomunculus 01</a></span></div>
-                  <p class="skill__use">추상 클래스 · SerializeReference 기반 효과 구조</p>
-                </li>
-                <li id="skill-8">
-                  <div class="skill__top"><strong class="skill__name">제네릭 FSM</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-8#work-2">Pomunculus 02</a></span></div>
-                  <p class="skill__use">플레이어 상태 · 선입력 · 캔슬</p>
-                </li>
-                <li id="skill-9">
-                  <div class="skill__top"><strong class="skill__name">MVP 패턴</strong><span class="skill__where"><a href="projects/pomunculus.html?from=skill-9#work-4">Pomunculus 04</a></span></div>
-                  <p class="skill__use">플레이어와 HUD 분리</p>
-                </li>
-                <li id="skill-10">
-                  <div class="skill__top"><strong class="skill__name">A* 경로 탐색</strong><span class="skill__where"><a href="projects/udtt.html?from=skill-10#work-2">U.D.T.T 02</a></span></div>
-                  <p class="skill__use">적 이동 경로 탐색</p>
-                </li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Network · Backend</h3>
-              <ul>
-                <li id="skill-11">
-                  <div class="skill__top"><strong class="skill__name">Photon PUN 2</strong><span class="skill__where"><a href="projects/udtt.html?from=skill-11#work-1">U.D.T.T 01</a><a href="projects/pomunculus.html?from=skill-11#work-3">Pomunculus 03</a></span></div>
-                  <p class="skill__use">맵 선택 · 투사체 동기화</p>
-                </li>
-                <li id="skill-12">
-                  <div class="skill__top"><strong class="skill__name">Firebase</strong><span class="skill__where"><a href="projects/udtt.html?from=skill-12#work-1">U.D.T.T 01</a><a href="projects/udtt.html?from=skill-12#work-3">U.D.T.T 03</a></span></div>
-                  <p class="skill__use">회원가입 · 로그인, 유저 맵 저장</p>
-                </li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Tools · Collaboration</h3>
-              <ul>
-                <li id="skill-13">
-                  <div class="skill__top"><strong class="skill__name">Git · GitHub</strong><span class="skill__where"></span></div>
-                  <p class="skill__use">버전 관리</p>
-                </li>
-                <li id="skill-14">
-                  <div class="skill__top"><strong class="skill__name">Claude Code</strong><span class="skill__where"></span></div>
-                  <p class="skill__use">코드 리뷰 · 원인 분석</p>
-                </li>
+            <div class="tech-group reveal">
+              <h3>AI</h3>
+              <ul class="tech">
+                <li class="tech__item"><svg class="tech__logo" viewBox="0 0 24 24" style="color:#D97757" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></svg><span class="tech__text"><strong>Claude</strong></span></li>
               </ul>
             </div>
           </div>
@@ -364,6 +245,6 @@
   </footer>
 
   <script src="../assets/js/projects.js?v=4b2d173e"></script>
-  <script src="../assets/js/main.js?v=4f563226"></script>
+  <script src="../assets/js/main.js?v=42a50f59"></script>
 </body>
 </html>

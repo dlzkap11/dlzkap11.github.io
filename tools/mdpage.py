@@ -229,8 +229,9 @@ def render_blocks(blocks, ctx, result=False):
             if prev not in ('image', 'table'):
                 emit(f'<p class="w-p">{inline(data)}</p>')
     if nextbox:
-        out.append('<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">Next patch</span>'
-                   '<h4>한계와 다음 단계</h4></header>' + ''.join(nextbox) + '</aside>')
+        ver, h4 = NX_LABEL
+        out.append(f'<aside class="nx reveal"><header class="nx__head"><span class="nx__ver">{ver}</span>'
+                   f'<h4>{h4}</h4></header>' + ''.join(nextbox) + '</aside>')
     return '\n'.join(out)
 
 
@@ -272,14 +273,21 @@ def parse(path):
     return doc
 
 
+# 결과 끝 한계·다음 단계 상자의 (작은 표시, 제목). 게임 QA 사이트는 build.py에서 바꾼다.
+NX_LABEL = ('Next patch', '한계와 다음 단계')
+
 SUB_CLS = {'기능 설명': 'feature', '구현 내용': 'impl', '기술 선택 이유': 'why', '결과': 'result'}
 
 
-def render_chapter(ch, ctx, metrics=None):
+def render_chapter(ch, ctx, metrics=None, order=None, fold=()):
+    """order: 소제목 순서 (없으면 원문 순서). fold: 접어 둘 소제목."""
     parts = []
     pre = render_blocks(parse_blocks(ch['pre']), ctx)
     if pre.strip(): parts.append(pre)
-    for s in ch['subs']:
+    subs = ch['subs']
+    if order:
+        subs = sorted(subs, key=lambda s: order.index(s['h']) if s['h'] in order else len(order))
+    for s in subs:
         is_res = s['h'] == '결과'
         body = render_blocks(parse_blocks(s['lines']), ctx, result=is_res)
         met = ''
@@ -287,5 +295,8 @@ def render_chapter(ch, ctx, metrics=None):
             met = '<div class="w-metrics reveal">' + ''.join(
                 f'<div class="w-metric"><strong>{inline(v)}</strong><span>{inline(l)}</span></div>' for v, l in metrics) + '</div>'
         cls = SUB_CLS.get(s['h'], 'etc')
-        parts.append(f'<div class="w-sub w-sub--{cls}"><h3 class="w-h">{inline(s["h"])}</h3>{met}{body}</div>')
+        if s['h'] in fold:
+            parts.append(f'<details class="w-sub w-sub--{cls} w-fold"><summary class="w-h">{inline(s["h"])}<span class="w-fold__hint">펼쳐 보기</span></summary>{met}{body}</details>')
+        else:
+            parts.append(f'<div class="w-sub w-sub--{cls}"><h3 class="w-h">{inline(s["h"])}</h3>{met}{body}</div>')
     return '\n'.join(parts)

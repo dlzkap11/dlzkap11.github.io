@@ -373,24 +373,38 @@ ol, ul { padding: 0; list-style: none; }
 .edu__body strong { display: block; font-weight: 700; }
 .edu__body p { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
 
-/* 게임 QA 페이지 > QA 관점으로 본 작업 (qa.html) */
-.qa-cases { display: grid; gap: 16px; }
-.qa-case { padding: 24px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); scroll-margin-top: 96px; }
-.qa-case__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
-.qa-case__title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.qa-case__src { font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--tint); color: var(--ink-2); }
-.qa-case__src::after { content: " →"; }
-.qa-case__src:hover { color: var(--accent); }
-.qa-case__p { font-size: 15.5px; line-height: 1.8; color: var(--ink-2); }
-.qa-case__p + .qa-case__p { margin-top: 6px; }
-.qa-case__p b { color: var(--ink); font-weight: 700; }
-.qa-case .w-table { margin: 16px 0 0; }
-.qa-case .w-grid { margin: 16px 0 0; }
-.qa-case:target { animation: ref-flash 1.6s ease; }
-@media (max-width: 640px) {
-  .qa-case { padding: 20px 18px; }
-  .qa-case .w-grid--2 { grid-template-columns: 1fr; }
+/* 게임 QA 사이트 > 프로젝트 상세: 장 맨 위 요약 세 칸, 접어 둔 소제목 */
+.qa-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 20px 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.qa-sum > div { padding: 16px 18px; border-left: 1px solid var(--line); }
+.qa-sum > div:first-child { border-left: 0; }
+.qa-sum dt { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.qa-sum > div:nth-child(2) dt { color: var(--fix); }
+.qa-sum > div:nth-child(3) dt { color: var(--ok); }
+.qa-sum dd { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.qa-sum dd b { color: var(--ink); font-weight: 700; }
+.w-fold > summary { cursor: pointer; list-style: none; }
+.w-fold > summary::-webkit-details-marker { display: none; }
+.w-fold__hint { margin-left: 4px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.w-fold__hint::after { content: " ▾"; }
+.w-fold[open] .w-fold__hint { display: none; }
+@media (max-width: 880px) {
+  .qa-sum { grid-template-columns: 1fr; }
+  .qa-sum > div { border-left: 0; border-top: 1px solid var(--line); }
+  .qa-sum > div:first-child { border-top: 0; }
 }
+
+/* 게임 QA 사이트 > 기술: 로고와 이름 */
+.techs { display: grid; gap: 20px; }
+.tech-group { padding: 22px 28px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.tech-group h3 { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin-bottom: 14px; }
+/* 모든 칸을 같은 크기로: 분류 글이 있든 없든 너비 · 높이가 같다 */
+.tech { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 12px; }
+.tech__item { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); }
+.tech__logo { flex: none; width: 32px; height: 32px; fill: currentColor; color: var(--ink); }
+.tech__text { display: grid; gap: 2px; }
+.tech__text small { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.tech__text strong { font-size: 16px; font-weight: 700; }
+@media (max-width: 640px) { .tech-group { padding: 18px; } .tech { grid-template-columns: 1fr; } }
 
 /* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
 .proj-box { padding: 12px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
@@ -675,7 +689,7 @@ a.d-pager__item:hover { border-color: var(--ink-3); transform: translateY(-2px);
 .w-list ul { margin-top: 6px; display: grid; gap: 4px; }
 .w-list ul li { position: relative; padding-left: 16px; font-size: 15px; }
 .w-list ul li::before { content: "–"; position: absolute; left: 0; color: var(--ink-3); }
-:is(.w-p, .qa-case__p, .w-list, .w-table, .w-design, .nx, figcaption, .w-grid__cap, .toc-card, .d-sec__sub, .d-banner__summary) code {
+:is(.w-p, .qa-sum dd, .w-list, .w-table, .w-design, .nx, figcaption, .w-grid__cap, .toc-card, .d-sec__sub, .d-banner__summary) code {
   font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radius: 5px; background: var(--tint); color: var(--ink);
 }
 .d-banner__summary code { background: rgba(255,255,255,.14); color: #fff; }
