@@ -406,6 +406,24 @@ ol, ul { padding: 0; list-style: none; }
 .tech__text strong { font-size: 16px; font-weight: 700; }
 @media (max-width: 640px) { .tech-group { padding: 18px; } .tech { grid-template-columns: 1fr; } }
 
+/* 게임 QA 사이트 > Pomunculus 시스템 기획서 */
+.w-table--spec td:first-child { min-width: 0; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.w-table--spec td { font-size: 14px; }
+.w-h__note { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.st { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--tint); color: var(--ink-2); }
+.st--ok { color: var(--ok); }
+.st--hyp { color: var(--fix); }
+.st--team { color: var(--accent); }
+.spec-groups { display: grid; gap: 10px; }
+.spec-group { border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); }
+.spec-group > summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; }
+.spec-group > summary::-webkit-details-marker { display: none; }
+.spec-group > summary::after { content: "▾"; margin-left: auto; color: var(--ink-3); transition: transform .2s ease; }
+.spec-group[open] > summary::after { transform: rotate(180deg); }
+.spec-group__id { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); }
+.spec-group__n { font-size: 13px; color: var(--ink-3); }
+.spec-group .w-table { margin: 0 14px 14px; }
+
 /* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
 .proj-box { padding: 12px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .prow {
