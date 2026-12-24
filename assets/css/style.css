@@ -397,8 +397,9 @@ ol, ul { padding: 0; list-style: none; }
 .techs { display: grid; gap: 20px; }
 .tech-group { padding: 22px 28px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .tech-group h3 { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin-bottom: 14px; }
-.tech { display: flex; flex-wrap: wrap; gap: 12px; }
-.tech__item { display: flex; align-items: center; gap: 12px; min-width: 200px; padding: 14px 18px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); }
+/* 모든 칸을 같은 크기로: 분류 글이 있든 없든 너비 · 높이가 같다 */
+.tech { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 12px; }
+.tech__item { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); }
 .tech__logo { flex: none; width: 32px; height: 32px; fill: currentColor; color: var(--ink); }
 /* 글자로 만든 로고 (C#): 바탕은 지정한 색, 글자는 흰색 */
 .tech__logo--text { display: grid; place-items: center; border-radius: 8px; background: currentColor; font-size: 0; }
@@ -406,7 +407,7 @@ ol, ul { padding: 0; list-style: none; }
 .tech__text { display: grid; gap: 2px; }
 .tech__text small { font-size: 12px; font-weight: 700; color: var(--ink-3); }
 .tech__text strong { font-size: 16px; font-weight: 700; }
-@media (max-width: 640px) { .tech-group { padding: 18px; } .tech__item { min-width: 0; flex: 1 1 100%; } }
+@media (max-width: 640px) { .tech-group { padding: 18px; } .tech { grid-template-columns: 1fr; } }
 
 /* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
 .proj-box { padding: 12px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
