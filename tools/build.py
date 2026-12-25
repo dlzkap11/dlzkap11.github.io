@@ -467,6 +467,24 @@ QA_DETAIL = {
 }
 QA = False  # 게임 QA 사이트를 만드는 중이면 True
 
+# 게임 QA 사이트 Pomunculus 상세의 시스템 기획서. 내용은 구글 시트에 두고 페이지에는 링크만 둔다.
+SYSTEM_SPEC = {'pomunculus': dict(
+    url='https://docs.google.com/spreadsheets/d/1l6Gx_N-6YNcan_yTtoWIh9j6qUNBobUqhF5KTIqQgq4/edit?usp=sharing',
+    desc='시스템 개요 11개와 규칙 33개. 규칙은 조건 → 결과 → 예외 · 실패 순서로 정리했다.')}
+
+def system_spec_html(slug):
+    sp = SYSTEM_SPEC[slug]
+    return f'''
+
+        <section class="d-sec" id="system">
+          <h2 class="d-sec__title">시스템 기획서</h2>
+          <a class="spec-link reveal" href="{sp['url']}" target="_blank" rel="noopener">
+            <span class="spec-link__icon" aria-hidden="true">{tech_icon('googlesheets', '#34A853')}</span>
+            <span class="spec-link__text"><strong>Pomunculus 시스템 기획서</strong><small>{sp['desc']}</small></span>
+            <span class="spec-link__go">Google 시트로 보기 ↗</span>
+          </a>
+        </section>'''
+
 def qa_summary(lines):
     ks = ['문제', '대응', '결과와 남은 한계']
     cells = ''.join(f'<div><dt>{k}</dt><dd>{mdpage.inline(v).replace("&lt;br /&gt;", "<br />")}</dd></div>' for k, v in zip(ks, lines))
@@ -570,8 +588,9 @@ def page_detail(k):
           {f'<p class="d-sec__sub">{mdpage.inline(c["sub"])}</p>' if c['sub'] else ''}
           {qa_summary(qa['summary'][c['no']]) + chr(10) + ' ' * 10 if qa and c['no'] in qa['summary'] else ''}{mdpage.render_chapter(c, ctx, pr['metrics'].get(c['no']), **(dict(order=QA_SUB_ORDER, fold=QA_SUB_FOLD) if qa else {}))}
         </section>''' for c in chapters)
-    toc_items = [('overview', '프로젝트 개요')] + [(f"work-{c['no']}", f'<span class="toc-no">{c["no"]:02d}</span>{html.escape(c["title"])}') for c in chapters]
-    return detail_shell(k, d['title'], banner, toc_items, overview + works)
+    spec = system_spec_html(pr['slug']) if QA and pr['slug'] in SYSTEM_SPEC else ''
+    toc_items = [('overview', '프로젝트 개요')] + ([('system', '시스템 기획서')] if spec else []) + [(f"work-{c['no']}", f'<span class="toc-no">{c["no"]:02d}</span>{html.escape(c["title"])}') for c in chapters]
+    return detail_shell(k, d['title'], banner, toc_items, overview + spec + works)
 
 
 def page_detail_placeholder(k):
@@ -787,6 +806,19 @@ def qa_tech_html():
             </div>'''
     return out
 
+# QA 사이트 자기소개서 "QA로서의 역량". (문단 소제목, [문단…])
+QA_LETTER_COMPETENCY = [
+    ('원인을 좁히고 고쳐진 것까지 확인하기', [
+        '팀 프로젝트 Pomunculus에서 포션 투척을 테스트하던 중, 조준선은 벽을 넘어가는데 포션은 벽에 걸려 터지는 문제를 발견했습니다. 포션의 충돌 모양을 바꿔도 어긋남이 남아 원인을 더 나눠 보니, 충돌 검사 두께의 차이와 멀리 던질수록 커지는 계산 오차가 함께 있었습니다. 각각 고친 뒤 같은 조건에서 여러 번 던져 조준선과 포션이 같은 곳에서 끝나는 것을 확인했습니다.',
+    ]),
+    ('예외까지 먼저 정리하기', [
+        '같은 프로젝트에서 시스템 기획서를 쓰며 기능의 규칙을 조건, 결과, 예외로 나눠 정리했습니다. "클릭하면 포션을 던진다"에서 끝내지 않고 장착한 포션이 없거나 스태미나가 부족하면 어떻게 되는지, 제작한 포션을 넣을 자리가 없으면 어디로 가는지까지 정했습니다. 이렇게 예외를 먼저 떠올리는 습관은 기획 문서를 검토하고 테스트 케이스를 만드는 일에도 도움이 될 것입니다.',
+    ]),
+    ('재미를 기준으로 의견 맞추기', [
+        '편리한 기능이 항상 더 재미있는 게임을 만드는 것은 아니라는 점도 배웠습니다. 저는 한 번 만든 포션의 재료를 자동으로 골라 주자고 제안했지만, 팀원은 조합을 발견하는 재미가 줄어든다고 봤습니다. 논의 끝에 플레이어가 직접 찾아낸 레시피만 저장하도록 정했습니다. QA로서도 게임이 주려는 재미를 기준으로 소통하겠습니다.',
+    ]),
+]
+
 def page_qa():
     root = ''
     letter = (
@@ -794,11 +826,7 @@ def page_qa():
             '어떤 사람인지 (게임을 하며 불편을 찾는 습관 등)',
             'QA라는 직무로 방향을 정하게 된 계기',
         ]) + '\n' +
-        letter_q('02', 'qa-competency', 'QA로서의 역량', [
-            '문제를 재현하고 원인을 좁혀 간 경험 (예: 조준선과 실제 포션이 어긋난 문제)',
-            '결과를 수치나 기준으로 확인한 경험 (예: 착탄 오차 5회 측정)',
-            '발견한 문제를 팀원에게 전달하고 함께 정한 경험',
-        ], note='개발자용 자기소개서의 "원인을 끝까지 좁혀 가는 문제 해결" 문단을 재료로 쓸 수 있습니다.') + '\n' +
+        letter_essay('02', 'qa-competency', 'QA로서의 역량', QA_LETTER_COMPETENCY) + '\n' +
         letter_q('03', 'qa-motivation', '지원동기', [
             '게임 QA에 지원하는 이유',
             '개발 경험이 QA 업무에 어떻게 도움이 되는지',

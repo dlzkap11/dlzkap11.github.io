@@ -406,6 +406,17 @@ ol, ul { padding: 0; list-style: none; }
 .tech__text strong { font-size: 16px; font-weight: 700; }
 @media (max-width: 640px) { .tech-group { padding: 18px; } .tech { grid-template-columns: 1fr; } }
 
+/* 게임 QA 사이트 > Pomunculus 시스템 기획서 링크 */
+.spec-link { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 20px 24px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); transition: border-color .2s ease, transform .2s ease; }
+.spec-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.spec-link__icon .tech__logo { width: 36px; height: 36px; }
+.spec-link__text { display: grid; gap: 4px; }
+.spec-link__text strong { font-size: 17px; font-weight: 700; }
+.spec-link__text small { font-size: 14px; color: var(--ink-3); }
+.spec-link__go { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.spec-link:hover .spec-link__go { color: var(--accent); }
+@media (max-width: 640px) { .spec-link { flex-wrap: wrap; } .spec-link__go { margin-left: 0; } }
+
 /* 학력 · 교육 > 프로젝트 목록 (projects.js로 채워짐) */
 .proj-box { padding: 12px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .prow {
